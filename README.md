@@ -44,6 +44,7 @@ claude plugin install token-zombie@token-zombie
 - 🛡️ **Stays safe:** stops risky commands like `rm -rf /` and false "done" claims.
 - 💾 **Never loses your place:** `tz handoff` saves it, `tz resume` continues in a fresh chat.
 - 🧭 **Plans and ships:** `tz code` plans, `tz split` finds parallel work, `tz pr` prepares pull requests.
+- 🌐 **Web research filter:** `tz web fetch URL --q "question"` fetches a page once (15 min cache) and keeps only the passages that answer it.
 - 🔍 **Honest numbers:** measured or estimated, always labelled.
 
 ## 🧩 All 69 things it does
