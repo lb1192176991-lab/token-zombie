@@ -42,7 +42,7 @@ S s3 >/dev/null; A=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import t
 ok "no answer yet -> AskUserQuestion asked once" '[[ "$A" == *"AskUserQuestion"* && "$A" == *"autotest"* ]]'
 python3 "$Z/bin/tzchoice.py" set autotest never >/dev/null; ok "never -> no test started, no ask" '[[ "$(S s4)" != *"running"* ]] && [ ! -f "$TZ_HOME/askauto-s4" ]'
 python3 "$Z/bin/tzchoice.py" set autotest always >/dev/null; ok "always -> test started" '[[ "$(S s5)" == *"running"* ]]'
-sleep 4; R=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.prompt({'session_id':'s5','cwd':'$T/q','prompt':'x'}))")
+for _ in $(seq 1 120); do [ -s "$TZ_HOME/autotest-s5" ] && break; sleep 0.5; done; R=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.prompt({'session_id':'s5','cwd':'$T/q','prompt':'x'}))")
 ok "result on next prompt (PASSED)" '[[ "$R" == *"auto-test"*PASSED* ]]'
 # subagent hint once
 H1=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.prompt({'session_id':'s6','cwd':'$T/q','prompt':'search all the files for foo'}))")

@@ -126,6 +126,8 @@ def _hooks(st, env=''):
     """TZ hooks from the plugin's hooks.json, state redirected to st (a temp HOME). Returns the settings file path."""
     import shlex
     d = json.load(open(os.path.join(Z, 'hooks', 'hooks.json')))['hooks']
+    # no detached jobs: one that outlives the run writes into st again after the temp cleanup (seen on slower CI runners)
+    env = 'TZ_FEAT_AUTO_NOTE=0 TZ_FEAT_TOOL_UPDATE=0 ' + env
     for gs in d.values():
         for g in gs:
             for x in g['hooks']:

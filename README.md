@@ -1,202 +1,82 @@
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="480" alt="TOKEN ZOMBIE"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="420" alt="TOKEN ZOMBIE"></picture></p>
 
-<h1 align="center">🧟 Stop wasting your Claude Code limit</h1>
+<h1 align="center">Waste less of your Claude Code limit.</h1>
 
-<p align="center">Claude Code re-reads the same things again and again and burns your usage.<br><b>TOKEN ZOMBIE stops that.</b> 💸 Free · 🔒 Stays on your computer · 🚫 No tracking</p>
+<p align="center">Long output gets trimmed. Your place gets saved. You get a warning before a chat grows too big.</p>
 
-<p align="center">Claude Code token optimization: context management, usage tracking and session handoff in one local plugin.</p>
+<p align="center"><b>Free for personal use</b> · Runs on your computer · No telemetry</p>
 
-<p align="center"><a href="NOTICE"><img src="https://img.shields.io/badge/Third--party%20parts-own%20licences-green.svg" alt="Third-party open-source parts keep their own licences; earlier releases stay MIT"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SUTRA%20INTELLIGENCE-NC-orange.svg" alt="SUTRA INTELLIGENCE originals: NC = non-commercial use only"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/Windows-beta-0078D6?logo=windows" alt="Windows (beta)"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/macOS-ok-000000?logo=apple" alt="macOS"></a> <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-built%20on-D97757" alt="Built on Claude Code"></a> <a href="https://github.com/rishavm713-create/token-zombie/stargazers"><img src="https://img.shields.io/github/stars/rishavm713-create/token-zombie?style=social" alt="Stars"></a> <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Frishavm713-create.github.io%2Ftoken-zombie%2Fclones-badge.json" alt="Git clones"></p>
+<p align="center"><a href="#install">Install</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
 
-## 🚀 Install (30 seconds)
+![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
 
-Paste these two lines into Claude Code (the chat box). That's it.
+## Install
+
+Paste these two lines into the Claude Code chat box.
 
 ```
 /plugin marketplace add rishavm713-create/token-zombie
 /plugin install token-zombie@token-zombie
 ```
 
-Or from a terminal:
+Prefer a terminal?
 
 ```
 claude plugin marketplace add rishavm713-create/token-zombie
 claude plugin install token-zombie@token-zombie
 ```
 
-**Our guarantee:** if it does not save you tokens, remove it in one command (`/plugin uninstall token-zombie`) and you have lost nothing.
+That's it. Keep using Claude Code as you did before. You need Claude Code and Python 3. Windows support is in beta.
 
-## What is new in this release
+## Why you might want it
 
-TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The board lists 77 features (`tz features`); the commands below exist in `tz help`.
+A long chat gets expensive: each new step sends the earlier chat again. TOKEN ZOMBIE helps you keep chats lighter.
 
-| Group | Command | What it does |
-|---|---|---|
-| Tokens | `tz web fetch URL --q "question"` | Web page in, only the passages that answer the question out; full text saved, `tz recall` gets it back |
-| Tokens | `tz graph q WORDS` | Project map built once, refreshed for changed files only (no LLM) |
-| Tokens | `tz tasks` | Context growth per task |
-| Coding | `tz diffcheck` | Dead or duplicate code, unused imports, secrets in added lines, oversized diffs; shortcuts logged to `handoffs/DEBT.md` (`tz debt`) |
-| Coding | `tz level`, `tz delegate`, `tz findway`, `tz buildflow` | Write-less levels, Opus plans / Sonnet builds / Haiku bulk, workaround search, build-first plan |
-| Speed | `tz sessions plan "A" "B"` | Independent tasks grouped by files, at most 4 in parallel |
-| Automation | `tz update` | Tool version check once a day, safe auto-update with rollback, otherwise asks in chat |
-| Automation | automatic handoff at 60k/100k tokens | Handoff written first; fresh sessions follow your `tz choice autosession` answer |
-| Automation | `tz loopguard status`, `tz gate` | Loop guard counters; release gate record |
+### Less noise
+Long, messy output is trimmed. The full text is saved, and you can ask for it back.
 
-**Proof:** savings are not yet measured end to end with `tz ab`; the only numbers here come from free local measures (for example `tests/measure_graph.sh`) and say what they measured. **Requirements:** Claude Code, Python 3. **Licence:** the TOKEN ZOMBIE glue code is under the SUTRA non-commercial licence; earlier releases and third-party parts are MIT/Apache with credits in `NOTICE`. See `LICENSE`, `LICENSE-MIT-earlier-releases` and `NOTICE`.
+### Fewer surprises
+You hear about it before a chat gets too big or starts going in circles.
 
-![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
+### Never lose your place
+It saves where you stopped, so a new chat can pick up from there.
 
-## 🤔 What do I get?
+### Honest numbers
+Numbers are labelled measured or estimated.
 
-| ✨ Feature | 💬 In plain words |
-|---|---|
-| ✂️ **Less noise** | Long, messy output is trimmed. Nothing is lost: ask for it back any time. |
-| ⚠️ **Early warnings** | Told before a chat gets too big or goes in circles. |
-| 💾 **Never lose your place** | One command saves where you stopped; a fresh chat picks it up. |
-| 🔍 **Honest numbers** | Every number says if it was measured or estimated. |
+### A safety net
+It blocks some destructive commands. With `tz trap`, you can plant fake secrets and get a block if an AI tool call names one. These checks help, but they can miss things.
 
-## ✨ Everything it does
+## What we can and can't prove
 
-- 💸 **Saves tokens:** trims noisy output (get it back any time with `tz recall`), spots repeated reads, suggests cheaper models, tracks cost.
-- ⚠️ **Warns early:** before a chat gets too big or loops. `tz budget` shows your limit.
-- 🛡️ **Stays safe:** stops risky commands like `rm -rf /` and false "done" claims.
-- 💾 **Never loses your place:** `tz handoff` saves it, `tz resume` continues in a fresh chat.
-- 🧭 **Plans and ships:** `tz code` plans, `tz split` finds parallel work, `tz pr` prepares pull requests.
-- 🌐 **Web research filter:** `tz web fetch URL --q "question"` fetches a page once (15 min cache) and keeps only the passages that answer it.
-- 🔍 **Honest numbers:** measured or estimated, always labelled.
+| Measured in one test session | Result |
+|---|---:|
+| Noise kept out | **54,852 characters** |
+| What TOKEN ZOMBIE itself added | 1,880 characters |
+| False alarms / misses | **0 / 0** |
 
-## 🧩 All 73 things it does
+These are characters from one session, not a promised saving. Full end-to-end token savings are **not yet measured**. See [how we measure](docs/BENCHMARK-METHOD.md).
 
-<details><summary>Show the full list</summary>
+## Your privacy
 
-**Understand**
+TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. By default it checks GitHub once a day for tool updates, and it asks before applying one. Some commands you run use the internet too. The [privacy notice](PRIVACY.md) lists what is stored and how to turn the daily check off.
 
-1. Understand the codebase
-2. Map files, folders, dependencies
-3. Remember conversations and decisions
-4. Retrieve project knowledge automatically
-5. Remember unfinished tasks
-6. Understand existing coding standards
-7. Avoid rediscovering what is known
+## Remove it
 
-**Save**
-
-8. Compress terminal output
-9. Remove irrelevant tool-result info
-10. Detect repeated commands and outputs
-11. Keep important errors and warnings
-12. Store big outputs, retrieve on demand
-13. Track every token (all logs, by model/day/category)
-14. Track actual and estimated cost
-15. Recommend cheaper models
-16. Measure whether savings are real
-
-**Execute**
-
-17. Understand large tasks
-18. Break tasks into smaller ones
-19. Step-by-step plans
-20. Find parallel tasks
-21. Assign work to coding agents
-22. Monitor agents
-23. Detect duplicated work
-24. Collect agent results
-25. Coordinate agents with each other
-26. Recover interrupted tasks
-
-**Build**
-
-27. Help build complete apps
-28. Coordinate frontend and backend
-29. Build APIs and integrations
-30. Database architecture
-31. Consistency across files
-32. Follow project architecture
-33. Find missing implementation pieces
-34. Continue across sessions
-
-**Test**
-
-35. Run relevant tests
-36. Detect bugs and failures
-37. Inspect code changes
-38. Find missing features
-39. Check security risks
-40. Help fix errors
-41. Re-run failed tests
-42. Verify fixes worked
-43. Block false completion claims
-
-**Keep**
-
-44. Auto checkpoints
-45. Preserve decisions
-46. Save unfinished work
-47. Recover earlier task states
-48. Detailed handoffs
-49. Continue after interruptions
-50. Prevent repetition
-
-**Workflow**
-
-51. Prepare Git commits
-52. Create and manage branches
-53. Prepare pull requests
-54. Implementation reports
-55. Track outstanding tasks
-56. Prepare projects for delivery
-57. Approval for sensitive operations
-58. Verify before declaring complete
-
-**Control**
-
-59. Show active agents
-60. Show current tasks
-61. Show token use
-62. Show cost and savings
-63. Show optimization activity
-64. Show test results
-65. Show checkpoint status
-66. Show outstanding work
-67. Show completion progress
-
-**Meta**
-
-68. Live status board of all 73 (this list)
-69. Test that fails if a DONE row has no real command
-70. Write-less intensity levels: `tz level lite|normal|strict`
-71. Model delegation rule: `tz delegate` (Opus plans, Sonnet executes, Haiku bulk)
-72. Markdown rule files that warn or block: `tz hookify new|list|test|on|off` (enforcement needs the hook snippet in docs/HOOK-SNIPPETS.md)
-73. Bounded repeat-until-done loop: `tz ralph start|status|cancel` (needs the Stop hook snippet)
-74. Impossible-looking task: `tz findway ask "TASK" "BLOCKER"` lists workarounds and asks you which to take (rule in the lean rules)
-75. Build first, test once: `tz buildflow plan --test CMD --part "name:files[:after=x]"`, then `show|done|test`; refuses two writers on one file
-76. Legal + security release record: `tz gate release run|record|list|status|require` (27 security items + licence/NOTICE/privacy/terms flags, not legal advice; first push exempt via `tz gate release exempt`; pre-push hook snippet in docs/HOOK-SNIPPETS.md)
-77. Loop guard (stops repeated calls/errors, retry storms, runaway subagents, then asks you): `tz loopguard status|reset|check` (needs the PostToolUse hook snippet)
-
-</details>
-
-### Compact long chats automatically (optional)
-```bash
-python3 bin/tz-autocompact.py        # shows the change, asks y/N, then applies; default 200000 tokens
+```
+/plugin uninstall token-zombie
 ```
 
-## 📊 In one test session
+This removes the plugin. To delete its saved data too, follow the [privacy notice](PRIVACY.md).
 
-| 📋 What we measured | Result |
-|---|---:|
-| 🧹 Noise kept out | **54,852 characters** |
-| ⚙️ Cost of TZ itself | 1,880 characters |
-| 🎯 False alarms / misses | **0 / 0** |
+## Licence
 
+There are two. **SUTRA INTELLIGENCE**, the original work here, is free for personal, non-commercial use; commercial use needs a written licence. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](TERMS.md).
 
-Noise is counted in characters, savings in tokens, and each number is labelled measured or estimated. Results vary by workflow, so no fixed saving is promised: see the [benchmark method](docs/BENCHMARK-METHOD.md).
+## More
 
-## 🧠 Built on SUTRA INTELLIGENCE
+[All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md) · [Test evidence](docs/TEST_EVIDENCE.md) · [Security](.github/SECURITY.md) · [Contribute](.github/CONTRIBUTING.md) · [About SUTRA INTELLIGENCE](SUTRA-INTELLIGENCE.md)
 
-TOKEN ZOMBIE runs on open-source parts plus SUTRA originals. [SUTRA INTELLIGENCE](SUTRA-INTELLIGENCE.md) is the mind that makes it work together: the design, the fine-tuning and the way the parts combine. SUTRA INTELLIGENCE (the glue code, skills and mods) is NON-COMMERCIAL: free for personal use, no commercial use without a written licence (see [LICENSE](LICENSE)). The third-party open-source parts keep their own licences ([NOTICE](NOTICE)) and can be used separately. Earlier releases published as MIT stay MIT. [All products and repos](SUTRA-INTELLIGENCE.md#products).
+---
 
-## 📚 Learn more
-
-🌐 [Website](https://rishavm713-create.github.io/token-zombie/) · 📖 [Full guide](docs/REFERENCE.md) · ✅ [Test evidence](docs/TEST_EVIDENCE.md) · 🔐 [Security](.github/SECURITY.md) · 🕶️ [Privacy](PRIVACY.md) · 📄 [Terms](TERMS.md) · 🤝 [Contribute](.github/CONTRIBUTING.md)
-
-A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · 🌐 [Portfolio](https://rishavm713-create.github.io/) · ✂️ [EditSutra](https://editsutra.github.io/)
+A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · [Portfolio](https://rishavm713-create.github.io/) · [EditSutra](https://editsutra.github.io/)
