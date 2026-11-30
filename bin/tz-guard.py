@@ -637,6 +637,11 @@ try:
         msg = (f'TOKEN ZOMBIE: chat is {k}k tokens past start. If this prompt continues the unfinished task, keep going until it is done, '
                'no big reads or images. If it is a NEW task: write the handoff first, then start it in a fresh session '
                '(mcp__ccd_session__start_session, context "fresh", short brief + handoff path; else tell the owner to open a new chat).')
+        try:  # auto handoff + standing-permission session start (tzsession); replaces the generic line when it fires
+            import tzsession
+            msg = tzsession.size_line(data, k) or msg
+        except Exception:
+            _diag('session', ev)
         if cont:
             msg += '\n' + cont
     emit(({'hookSpecificOutput': {'hookEventName': ev, 'additionalContext': msg}}))

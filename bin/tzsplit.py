@@ -24,6 +24,12 @@ BUDGET = ('Ship-fast time budget: hours, not days. State your time estimate in h
 
 def split_hint(ts):
     """Advice for a prompt holding several independent tasks. auto_split on (owner default): start them in parallel now."""
+    try:  # autosession policy + disjoint file groups (tzsession): max 4 parallel, overlapping tasks share a session
+        if feature('auto_session'):
+            import tzsession
+            return tzsession.split_text(ts)
+    except Exception:
+        pass
     plan = 'Plan: tz split ' + ' '.join('"' + t[:60].replace('"', "'") + '"' for t in ts[:4])
     if feature('auto_split'):
         return (f'TOKEN ZOMBIE (owner standing order, auto_split): {len(ts)} independent tasks in this prompt. Start them in parallel NOW, '
