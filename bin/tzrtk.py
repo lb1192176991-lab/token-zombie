@@ -278,7 +278,21 @@ def _dropper(pattern, label):
     return run
 
 
+def _cap(n, label):
+    """Keep the first n lines of a long listing; say how many were cut (original stays recoverable via tz recall)."""
+    def run(text, cmd=''):
+        lines = text.rstrip('\n').split('\n')
+        return '\n'.join(lines[:n] + ['[TZ: %d more %s lines omitted]' % (len(lines) - n, label)]) if len(lines) > n + 10 else None
+    return run
+
+
 FILTERS = {
+    # own rebuilds from observed behaviour of each CLI (no rtk source copied): progress/noise lines dropped, errors and results kept
+    'docker': _dropper(r'^#\d+ (?:\[.*\] )?(?:CACHED|DONE [\d.]+s|sha256:)|: (?:Pulling fs layer|Waiting|Verifying Checksum|Download complete|Pull complete)$|^\s*[0-9a-f]{12}: (?:Downloading|Extracting)|^\s*$', 'docker layer/progress'),
+    'pip': _dropper(r'^\s*(?:Collecting|Downloading|Using cached|Requirement already satisfied|Obtaining|Preparing metadata|Installing build dependencies|Getting requirements|Building wheel|Created wheel|Stored in directory)\b|^\s*[━─=#]+ .*(?:MB|kB|eta)|^\s*$', 'pip progress'),
+    'make': _dropper(r'^make\[\d+\]: (?:Entering|Leaving) directory|^make\[\d+\]: Nothing to be done|^\s*$', 'make directory/blank'),
+    'curl': _dropper(r'^\s*% Total|^\s*Dload|^\s*\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+|^\s*[ -]+(?:--:--:--|:)|^\s*$', 'curl progress-meter'),
+    'kubectl': _cap(60, 'kubectl'), 'ls': _cap(80, 'ls'), 'find': _cap(80, 'find'), 'grep': _cap(100, 'grep'),
     'pytest': pytest, 'git_status': git_status, 'git_log': git_log, 'tsc': tsc, 'mypy': mypy, 'ruff': ruff,
     'cargo': _dropper(r'^\s*(?:Compiling|Checking|Downloading|Downloaded|Updating|Locking|Adding|Blocking|Fresh|Documenting) '
                       r'|^test .+ \.\.\. (?:ok|ignored.*)$|^running \d+ tests?$|^\s*$', 'cargo progress/passing-test/blank'),
@@ -288,7 +302,10 @@ FILTERS = {
 }
 
 # command line -> filter name
-_CMDS = (('pytest', r'(?:(?:python[\d.]* -m|uv run|poetry run) )?(?:\S*/)?pytest\b'),
+_CMDS = (('docker', r'docker(?:-compose| compose)? (?:build|pull|push|compose)\b'), ('kubectl', r'kubectl (?:logs|describe|get)\b'),
+         ('pip', r'(?:(?:python[\d.]* -m|uv|poetry run) )?pip[\d.]* (?:install|download|uninstall)\b'), ('make', r'make\b'),
+         ('curl', r'curl\b(?!.* -s\b)(?!.* --silent)'), ('ls', r'ls\b'), ('find', r'find\b'), ('grep', r'(?:grep|rg|egrep)\b'),
+         ('pytest', r'(?:(?:python[\d.]* -m|uv run|poetry run) )?(?:\S*/)?pytest\b'),
          ('git_status', r'git (?:-C \S+ )?status\b'), ('git_log', r'git (?:-C \S+ )?log\b'),
          ('cargo', r'cargo (?:\+\S+ )?(?:test|build|check|clippy|nextest)\b'),
          ('tsc', r'(?:(?:npx|bunx|yarn|pnpm(?: exec)?) )?(?:\S*/)?tsc\b'),
