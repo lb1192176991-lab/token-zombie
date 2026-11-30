@@ -250,6 +250,9 @@ try:
                 LIVE[0] = (LIVE[0] + '\n' + tzauto.url_queue(data)).strip()
             if _tzl.feature('product_router'):
                 LIVE[0] = (LIVE[0] + '\n' + tzauto.product_router(data)).strip()
+            if _tzl.feature('tool_update'):  # a waiting tool update: one tz-choice question (update / skip / hold)
+                import tzupdate
+                LIVE[0] = (LIVE[0] + '\n' + tzupdate.ask_line()).strip()
         except Exception:
             _diag('auto', ev)
     if ev == 'Stop' and _tzl.feature('decision_capture'):  # owner's yes/no/never lines -> handoffs/YYYY-MM-DD.md (own code, transcript tail only)

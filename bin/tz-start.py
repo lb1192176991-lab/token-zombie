@@ -229,6 +229,12 @@ try:
         print(json.dumps(_o))
     elif _vis():
         print(json.dumps({'systemMessage': _vis()}))
+    if d.get('source') == 'startup' and _tzl.feature('tool_update') and os.environ.get('TZ_FRESH_BG') != '0':  # daily tool-version check, detached
+        try:
+            import tzupdate
+            tzupdate.start_job()
+        except Exception:
+            pass
     if d.get('source') != 'resume' and os.environ.get('TZ_FRESH_BG') != '0':  # panel's fresh-chat number; detached, never delays start
         import subprocess
         subprocess.Popen([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import tzopt, tzusage; tzopt.fresh_file(); tzusage.record(); import os, tzmemsearch; h = os.path.join(os.getcwd(), "handoffs"); os.path.isdir(h) and tzmemsearch.main(["index", h])',
