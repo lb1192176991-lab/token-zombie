@@ -108,7 +108,11 @@ HELP = """tz <command> [args]
   worker detect|list|default|add|test|run|rm             provider-independent workers: claude, codex, gemini, aider, opencode, local HTTP model
   hw                                             this machine's memory and which local model size fits (estimate)
   stack idea|design|web|off                      turn on the skill packs an idea-to-product build needs
-  features [--md]                                the 69-feature board: DONE / PARTIAL / MISSING, new ones highlighted
+  level [lite|normal|strict]                    write-less rules intensity, stored setting (rules text only)
+  delegate                                       model delegation rule: Opus plans, Sonnet executes, Haiku bulk, advisor hard steps
+  hookify new|list|test|on|off                   markdown rule files (warn/block patterns); enforcement snippet in docs/HOOK-SNIPPETS.md
+  ralph start|status|cancel                      bounded repeat-until-promise loop state for a Stop hook (never self-starts)
+  features [--md]                                the 73-feature board: DONE / PARTIAL / MISSING, new ones highlighted
   bench harbor [--dataset D] [--n N] [--run]     Harbor/Terminal-Bench control vs treatment commands (prints; --run executes)
   bench results [dir]                           A/B evidence into view
   bench replay [--days N] [--root DIR] [--json]  zero-cost proof: replays your real chat logs offline, net saving after TZ overhead
@@ -209,10 +213,12 @@ def main(argv):
         if c in ('skills', 'capabilities', 'security', 'audit', 'instructions', 'profile'):
             import tzcap
             return tzcap.main([c, *rest])
-        v21 = {'budget': 'tzbudget', 'ccusage': 'tzccu', 'claim': 'tzclaim', 'stale': 'tzclaw', 'clihelp': 'tzclihelp', 'debt': 'tzdebt', 'diag': 'tzdiag', 'facts': 'tzfacts', 'fast': 'tzfast', 'gitguard': 'tzgitguard', 'line': 'tzline', 'memsearch': 'tzmemsearch', 'obs': 'tzobs', 'sandbox': 'tzsandbox', 'scrub': 'tzscrub', 'sg': 'tzsg', 'spec': 'tzspec', 'squad': 'tzsquad', 'tbench': 'tztbench', 'team': 'tzteam', 'trace': 'tztrace', 'ts': 'tzts', 'depth': 'tzdepth'}
+        v21 = {'budget': 'tzbudget', 'ccusage': 'tzccu', 'claim': 'tzclaim', 'stale': 'tzclaw', 'clihelp': 'tzclihelp', 'debt': 'tzdebt', 'level': 'tzlevel', 'hookify': 'tzhookify', 'ralph': 'tzralph', 'diag': 'tzdiag', 'facts': 'tzfacts', 'fast': 'tzfast', 'gitguard': 'tzgitguard', 'line': 'tzline', 'memsearch': 'tzmemsearch', 'obs': 'tzobs', 'sandbox': 'tzsandbox', 'scrub': 'tzscrub', 'sg': 'tzsg', 'spec': 'tzspec', 'squad': 'tzsquad', 'tbench': 'tztbench', 'team': 'tzteam', 'trace': 'tztrace', 'ts': 'tzts', 'depth': 'tzdepth'}
         if c == 'sym' and rest and (len(rest) > 1 or '/' in rest[0] or rest[0].startswith('-')):  # name paths, flags, trees: serena-style tzsym; a plain name stays with tzmap
             import tzsym
             return tzsym.main(rest) or 0
+        if c == 'delegate':
+            return __import__('tzlevel').main(['delegate'])
         if c in v21:
             return __import__(v21[c]).main(rest) or 0
         mods = {'go': 'tzgo', 'gain': 'tzgo', 'scope': 'tzscope', 'planphase': 'tzhumanlayer', 'replayrank': 'tzreplayrank', 'delta': 'tztokopt', 'skill-lint': 'tzaskills', 'logc': 'tzlogc', 'rules': 'tzrules', 'learn': 'tzlearn', 'sup': 'tzsup', 'route': 'tzroute', 'adapters': 'tzadapters', 'reg': 'tzreg', 'dash': 'tzdash', 'companion': 'tzcompanion', 'mascot': 'tzmascot', 'hooks': 'tzhooks', 'live': 'tzlive', 'ledger': 'tzdb', 'compress': 'tzcompress', 'rework': 'tzrework', 'attr': 'tzattr', 'price': 'tzprice', 'policy': 'tzpolicy', 'reconcile': 'tzmore', 'export': 'tzmore', 'workflow': 'tzmore', 'worktree': 'tzmore', 'find': 'tzmore', 'doctor': 'tzmore', 'split': 'tzsplit', 'code': 'tzsplit', 'similar': 'tzsimilar', 'costly': 'tzcost', 'map': 'tzmap', 'sym': 'tzmap', 'rank': 'tzrank', 'impact': 'tzimpact', 'condense': 'tzcondense', 'exists': 'tzmap', 'agent': 'tzagent', 'xcheck': 'tzmap', 'noise': 'tzcost', 'lock': 'tzsplit', 'speed': 'tzsplit', 'hsize': 'tzsplit', 'vault-find': 'tzmore', 'overlap': 'tzmore', 'skills-outcome': 'tzmore', 'conflicts': 'tzattr', 'preflight': 'tzpreflight', 'recall': 'tzout', 'next': 'tznext', 'state': 'tzcont', 'replay': 'tzcont', 'expensive': 'tzcont', 'waste-audit': 'tzcont', 'ondemand': 'tzondemand', 'systems': 'tzsystems', 'shadow': 'tzout'}

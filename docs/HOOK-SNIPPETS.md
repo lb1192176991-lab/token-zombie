@@ -7,3 +7,38 @@ Goal: nudge Claude to use `tz web fetch` instead of raw WebFetch. Add to PreTool
 {"matcher": "WebFetch", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-guard.py"}]}
 ```
 and in the guard output for tool_name WebFetch: `TOKEN ZOMBIE: for page lookups run: tz web fetch URL --q "question" (keeps only relevant passages, 15 min cache).`
+# Hook snippets (not applied: hooks/ and bin/tz-start.py / tz-guard.py belong to the build session)
+Each snippet is small, fails open, and adds no import to the hot path unless its feature is on. Paste when ready.
+
+## 1. Write-less level at SessionStart (bin/tz-start.py)
+Replace the fixed "write less: ..." sentence inside `LEAN` with `tzlevel.text()` (shorten other text if the 4300-char cap is hit):
+```python
+try:
+    import tzlevel; WRITELESS = tzlevel.text()   # lite/normal/strict, stored via tz choice key writeless_level
+except Exception:
+    WRITELESS = 'write less: no dead code, unused imports or unasked features.'
+```
+Optional second line for delegation (off by default; ~420 chars): `tzlevel.DELEGATE`.
+
+## 2. hookify-style rules (bin/tz-guard.py, PreToolUse + UserPromptSubmit + Stop)
+Only when `.claude/hookify.*.local.md` files exist (glob first, so no cost otherwise):
+```python
+import glob, os
+if glob.glob(os.path.join(cwd, '.claude', 'hookify.*.local.md')):
+    import tzhookify
+    ev, f = ('bash', {'command': ti.get('command', '')}) if tool == 'Bash' else \
+            ('file', {'file_path': ti.get('file_path', ''), 'content': ti.get('content', '') or ti.get('new_string', ''), 'new_text': ti.get('new_string', ''), 'old_text': ti.get('old_string', '')})
+    block, msg = tzhookify.evaluate(ev, f, cwd)          # prompt event: ('prompt', {'user_prompt': prompt}); stop: ('stop', {'transcript': text})
+    if msg:
+        # PreToolUse: block -> {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": msg}}
+        #             warn  -> additionalContext = msg
+```
+
+## 3. ralph-style loop (Stop hook)
+```python
+import tzralph
+reason = tzralph.decide(last_assistant_text, cwd)       # None when no loop, promise seen, or max reached
+if reason:
+    print(json.dumps({'decision': 'block', 'reason': reason})); sys.exit(0)
+```
+Loop starts only by `tz ralph start "PROMPT" --max N [--promise TEXT]`; ask the owner first (tz-loop skill). Always bounded (default max 10).

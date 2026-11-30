@@ -481,5 +481,33 @@
 "Test that fails if a DONE row has no real command",
 "D",
 "features*"
+],
+[
+"70",
+"Execute",
+"Write-less intensity levels (lite/normal/strict)",
+"D",
+"level*"
+],
+[
+"71",
+"Execute",
+"Model delegation rule (plan big, execute cheap)",
+"D",
+"delegate*"
+],
+[
+"72",
+"Control",
+"Markdown rule files that warn or block (hookify-style)",
+"P",
+"hookify*"
+],
+[
+"73",
+"Execute",
+"Bounded repeat-until-done loop (ralph-style)",
+"P",
+"ralph*"
 ]
 ]
