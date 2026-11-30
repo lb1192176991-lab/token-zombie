@@ -32,7 +32,7 @@ All repositories: <https://github.com/rishavm713-create>
 
 - **SUTRA INTELLIGENCE is proprietary and not open source.** It may not be sold, resold or used commercially without a written commercial licence from Rishav Mishra. See [LICENSE-SUTRA-INTELLIGENCE.md](LICENSE-SUTRA-INTELLIGENCE.md).
 - **Some products ship an open or free part** (third-party open-source parts keep their own licences; TOKEN ZOMBIE runs with them for personal use; earlier MIT releases stay MIT). It does not open SUTRA INTELLIGENCE.
-- **Third-party components** keep their own licences and may be used commercially under those licences. See [NOTICE](NOTICE). Credit for the design and the way the parts fit together goes to SUTRA INTELLIGENCE.
+- **Third-party components** keep their own licences and may be used commercially under those licences. See [NOTICE](../../NOTICE). Credit for the design and the way the parts fit together goes to SUTRA INTELLIGENCE.
 - **Personal use is welcome.** Commercial use needs a written licence.
 
 ## Contact

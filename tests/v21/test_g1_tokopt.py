@@ -22,7 +22,7 @@ def pay(p=F, sid='s1', tool='Read', **ti):
 write(BASE)
 ok('first read allowed', T.delta(pay()) is None)
 ok('remember stores', T.remember(pay()))
-ok('snapshot is private', stat.S_IMODE(os.stat(T._path('s1')).st_mode) == 0o600)
+ok('snapshot is private', os.name == 'nt' or stat.S_IMODE(os.stat(T._path('s1')).st_mode) == 0o600)  # Windows has no mode bits
 ok('unchanged left to other guards', T.delta(pay()) is None)
 new = list(BASE)
 for i in (5, 90, 180):
@@ -52,6 +52,7 @@ ok('after reset allowed', T.delta(pay()) is None)
 small = os.path.join(H, 'small.py')
 write(['a = 1'], small)
 ok('small not stored', not T.remember(pay(small)))
+ok('secret rule: Windows-style paths', all(T._SECRET.search(p.replace('\\', '/')) for p in (r'C:\u\p\.env', r'C:\u\id_rsa', r'C:\u\.ssh\config')))
 for name in ('.env', 'secrets.yaml', 'server.pem', 'id_rsa'):
     p = os.path.join(H, name)
     write(BASE, p)

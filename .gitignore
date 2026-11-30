@@ -7,3 +7,6 @@ overlay/build/
 node_modules/
 handoffs/
 .claude/
+
+# personal working notes
+/handoffs/

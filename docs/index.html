@@ -250,6 +250,34 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <div class="card rv" style="--i:1"><div class="mb"><div class="zs" role="img" aria-label="Animated zombie mascot cycling through idle, working, excited, alert and asleep"></div><div class="zl"><b>idle</b><b>working</b><b>excited</b><b>alert</b><b>asleep</b></div></div><div class="cap"><h3>The zombie tells you the state</h3><p>Idle, working, excited, alert or asleep, so you know at a glance when to act.</p></div></div>
 </div></div></section>
 
+<section id="numbers"><div class="wrap">
+<h2>What the four numbers mean</h2>
+<style>
+.tzt{list-style:none;padding:0;margin:20px 0;max-width:640px}
+.tzt li{padding:10px 0;opacity:0;transform:translateY(8px);animation:tzt .5s ease forwards}
+.tzt li:nth-child(2){animation-delay:1.2s}.tzt li:nth-child(3){animation-delay:2.4s}.tzt li:nth-child(4){animation-delay:3.6s}.tzt li:nth-child(5){animation-delay:4.8s}
+.tzt b{display:block}
+@keyframes tzt{to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.tzt li{animation:tzt linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+@media (prefers-reduced-motion:reduce){.tzt li{animation:none;opacity:1;transform:none}}
+</style>
+<ol class="tzt">
+<li><b>CHAT SIZE</b>How big your current chat is now. Bigger chats send more text again at every step.</li>
+<li><b>WITHOUT TZ</b>An estimate of the tokens you would have used without TOKEN ZOMBIE.</li>
+<li><b>USED</b>The tokens counted in your chat logs. It includes re-reading cached text, so it grows fast. It is not your bill.</li>
+<li><b>TOKENS SAVED</b>An estimate of the difference.</li>
+<li><b>How they fit</b>WITHOUT TZ minus USED equals TOKENS SAVED. The bar in the plugin covers the last 24 hours.</li>
+</ol>
+<h3>One developer’s real numbers</h3>
+<table class="tzn">
+<tr><th></th><th>Last 24 hours</th><th>Total since 22 Nov 2026</th></tr>
+<tr><th>Without TZ (estimate)</th><td>about 412.5M</td><td>about 2.89B</td></tr>
+<tr><th>Used (counted from chat logs)</th><td>405.8M</td><td>2.83B</td></tr>
+<tr><th>Saved (estimate)</th><td>about 6.7M (1.6%)</td><td>about 54M (1.9%)</td></tr>
+</table>
+<p>Snapshot taken 30 Nov 2026. It does not update by itself. Most of the used tokens are cached re-reading. Savings are mainly an estimate from starting fresh chats. Your results will differ.</p>
+<style>.tzn{border-collapse:collapse;margin:12px 0}.tzn th,.tzn td{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;text-align:left}</style>
+</div></section>
 <section id="offer" style="background:#0a110c;border-block:1px solid var(--line)"><div class="wrap">
 <div class="head rv"><p class="eyebrow">What you get</p><h2>One install. Free for personal use.</h2><p class="lead">The goal: you stop hitting your limit and stop re-explaining your work. Five tools working together. Nothing to configure before it starts helping.</p></div>
 <div class="stack rv">

@@ -119,17 +119,6 @@ test('turn.complete accumulates tokens and agent time; spawns and tools show', a
   await ui.unmount()
 })
 
-test('cache window shows 1h when the turn created 1h cache', async ($, on) => {
-  world(on, {})
-  on('turn.complete', (_: any, e: any) => ({ text: e.answer }))
-  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  const usage = { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 1000, cache_creation_input_tokens: 5, cache_creation: { ephemeral_1h_input_tokens: 5 }, model: 'claude-x' }
-  await $.turn.complete({ answer: '', durationMs: 1000, isAborted: false, turnId: 't1', usage, reason: 'end_turn' } as any)
-  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
-  expect(await ui.find({ type: 'Text', text: /^1h$/ })).toBeDefined()
-  await ui.unmount()
-})
-
 test('buttons run the expected argv, copy and compact', async ($, on) => {
   const ran: string[][] = []
   const copies: string[] = []
@@ -206,7 +195,7 @@ test('slim bar: one row on terminal, no feed, unknowns as dashes', async ($, on)
   expect(await ui.find({ type: 'Text', text: /^TOKEN ZOMBIE$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^FULL$/ })).toBeUndefined() // owner: no mode chip on the bar
   expect(await ui.find({ type: 'Text', text: /— chat size/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /— cache window/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /cache window/ })).toBeUndefined() // removed from the bar (owner 2026-11-30)
   expect(await ui.find({ type: 'Text', text: /recent|none yet|supervisor|model/ })).toBeUndefined()
   expect(await ui.find({ type: 'Button', key: 'tz-expand' })).toBeDefined()
   await ui.unmount()
@@ -242,8 +231,9 @@ test('slim bar on desktop: real numbers, green saved, svg mascot, chevron opens 
     const i = all.findIndex(x => label.test(x.text))
     return all[i - 1]
   }
-  expect((await val(/^NEXT MSG$/))?.text).toBe('—')
-  expect((await val(/^CACHE WINDOW$/))?.text).toBe('—') // no turn yet: dashes, never made-up numbers
+  expect((await val(/^USED$/))?.text).toBe('—')
+  expect((await val(/^WITHOUT TZ$/))?.text).toBe('—')
+  expect(await val(/^CACHE WINDOW$/)).toBeUndefined() // removed from the bar (owner 2026-11-30)
   expect(await val(/^TOKENS SAVED$/)).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /24H|· EST/ })).toBeUndefined() // label has no 24H · EST suffix
   expect((await val(/^CHAT SIZE$/))?.text).toBe('—') // no turn yet: dash, never a made-up number
@@ -383,4 +373,37 @@ test('baseline row: without-TZ (EST) minus used (MEASURED) = saved (EST), labell
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   expect(await ui.find({ type: 'Text', text: /without TZ ~1\.5K \[EST\] - used 1\.0K \[MEASURED\] = saved 500 \[EST\]/ })).toBeDefined()
   await ui.unmount()
+  const bar = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  const all = await bar.findAll({ type: 'Text' })
+  const val = (l: RegExp) => all[all.findIndex(x => l.test(x.text)) - 1]?.text
+  expect([val(/^WITHOUT TZ$/), val(/^USED$/), val(/^TOKENS SAVED$/)]).toEqual(['~1.5K', '1.0K', '~500'])
+  await bar.unmount()
+})
+
+// 2026-11-30: a turn's usage is summed over all its requests; the bar showed that sum as chat size and counted the next
+// smaller turn as tokens saved. Size comes from $.session.usage() (latest request) alone.
+test('CHAT SIZE is the latest request, not the turn sum; no fake saving', async ($, on) => {
+  const fs: Record<string, string> = {}
+  world(on, fs)
+  let size = 397000
+  on('session.usage', () => ({ value: { startedAt: 0, context: { tokens: size, window: 500000 }, rateLimits: [] } }))
+  on('turn.complete', (_: any, e: any) => ({ text: e.answer }))
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  const turn = (n: number) => $.turn.complete({ answer: '', durationMs: 1000, isAborted: false, turnId: `t${n}`, usage: { input_tokens: 0, output_tokens: 1, cache_read_input_tokens: n, cache_creation_input_tokens: 0, model: 'm' }, reason: 'end_turn' } as any)
+  const read = async () => {
+    const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+    const all = await ui.findAll({ type: 'Text' })
+    const val = (l: RegExp) => all[all.findIndex(x => l.test(x.text)) - 1]?.text
+    const out = { size: val(/^CHAT SIZE$/), saved: val(/^TOKENS SAVED$/), label: await ui.find({ type: 'Text', text: /New chat/ }) }
+    await ui.unmount()
+    return out
+  }
+  await turn(2360000)
+  expect((await read()).size).toBe('397K')
+  size = 398000
+  await turn(290000)
+  expect(await read()).toEqual({ size: '398K', saved: '~0', label: undefined })
+  size = 136000 // a real compact: counted once, from real sizes
+  await turn(1020000)
+  expect(await read()).toEqual({ size: '136K', saved: '~262K', label: undefined })
 })

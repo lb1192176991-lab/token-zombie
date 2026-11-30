@@ -1,10 +1,3 @@
-# Development state (2026-11-26 21:11)
+# Development state (2026-11-30 15:45)
 | state | item |
 |---|---|
-| done | handoff integrity layer |
-| PARTIAL | JS/TS AST (brace skeleton) |
-| PARTIAL | multi-agent attribution |
-| PARTIAL | real adapters |
-| PARTIAL | pricing table |
-| not started | policy engine |
-| not started | quality-adjusted optimization |

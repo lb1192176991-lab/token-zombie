@@ -261,6 +261,14 @@ def smoke(evidence, yes=False):
         for d in tmp:  # retry: a just-killed child can still hold or recreate files for a moment (macOS/Windows runners)
             for _ in range(8):
                 shutil.rmtree(d, ignore_errors=True)
+                if os.path.exists(d):  # Windows will not delete read-only files (Git objects)
+                    for base, dirs, files in os.walk(d):
+                        for n in dirs + files:
+                            try:
+                                os.chmod(os.path.join(base, n), 0o700)
+                            except OSError:
+                                pass  # the next rmtree reports it through temp_removed
+                    shutil.rmtree(d, ignore_errors=True)
                 if not os.path.exists(d):
                     break
                 time.sleep(0.25)

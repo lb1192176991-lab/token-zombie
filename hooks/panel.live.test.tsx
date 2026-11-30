@@ -50,7 +50,7 @@ test('bar numbers follow agent.list, skills invoked this session and ledger.json
     const all = await ui.findAll({ type: 'Text' })
     return all[all.findIndex(x => label.test(x.text)) - 1]?.text
   }
-  expect(await val(/^CACHE WINDOW$/)).toBe('—')
+  expect(await val(/^CACHE WINDOW$/)).toBeUndefined()
   expect(await val(/^CHAT SIZE$/)).toBeDefined()
   expect(JSON.parse(w.writes['/h/.claude/token-zombie/agents-s1.json']!).running).toBe(1)
 
@@ -85,4 +85,46 @@ test('a value stored under an older shape tag is declined, not misread', async (
   expect(await ui.find({ type: 'Text', text: /TOKEN ZOMBIE/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /bad/ })).toBeUndefined()
   await ui.unmount()
+})
+
+test('compact_after (opt-in): a finished turn past it compacts on an idle poll, then continues once', async ($, on) => {
+  const clock = mock.clock(on, { now: NOW })
+  const w: W = { files: {}, agents: 0, skills: [], writes: {} }
+  world(on, w)
+  let size = 460000
+  const sent: string[] = []
+  let compacted = 0
+  on('session.usage', () => ({ value: { startedAt: 0, context: { tokens: size, window: 500000 }, rateLimits: [] } }))
+  on('session.compact', () => {
+    compacted++
+    return { messages: [{ role: 'user', text: 'summary', toolUses: [] }] }
+  })
+  on('prompt.submit', (_: any, e: any) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  on('turn.complete', (_: any, e: any) => ({ text: e.answer }))
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  const turn = (reason: string) => $.turn.complete({ answer: '', durationMs: 1, isAborted: false, turnId: reason, usage: { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, model: 'm' }, reason } as any)
+  await turn('answer') // no compact_after in config: off
+  await clock.advance(6000)
+  expect(compacted).toBe(0)
+  w.files['config.json'] = JSON.stringify({ compact_after: 450000 })
+  await turn('aborted') // the owner stopped it: leave the chat alone
+  await clock.advance(6000)
+  expect(compacted).toBe(0)
+  await turn('answer')
+  await clock.advance(6000)
+  expect(compacted).toBe(1)
+  expect(sent.length).toBe(1)
+  expect(sent[0]).toMatch(/not an approval/)
+  await turn('answer') // summary still past the limit: no second round
+  await clock.advance(12000)
+  expect([compacted, sent.length]).toEqual([1, 1])
+  size = 90000
+  await turn('answer')
+  size = 470000
+  await turn('answer') // grew past it again
+  await clock.advance(6000)
+  expect(compacted).toBe(2)
 })

@@ -1,5 +1,14 @@
 # Changelog
 ## Unreleased
+- Windows: the re-read cache now skips secret files such as `.env` and `id_rsa` (it only matched `/` paths); smoke runs now delete their temp folders; a new chat reads the newest handoff note, not `MASTER.md` or `STATE.md`.
+- Fix: the bar showed a turn's summed usage as chat size, and counted the next smaller turn as tokens saved. It now reads the latest request's real size, refreshed every 5 seconds.
+- Bar: `Without TZ`, `Used` and `Tokens saved` with the share of use cut (last 24 h; Used is measured, the other two are estimates). Removed the "New chat · saved" label and the duplicate "Next msg" number.
+- Opt-in `compact_after` (tokens) in the TZ config: after a finished turn past it, the chat is compacted and unfinished work continues once.
+- `tz trap`: decoy secrets; a tool call that names one is blocked and logged.
+- `decision_capture` and `url_queue` are now off by default (turn on in `~/.claude/token-zombie/config.json`).
+- Tool updates ask before applying unless `tool_auto_update` is turned on.
+- Added PRIVACY and TERMS drafts; corrected licence labels, "no network" wording and feature counts.
+- Shorter README with real examples; the committed overlay program was removed (build with `bash overlay/build.sh`).
 - `tz update`: registry of external tools (catalog/tools.json: repo, licence hash, pinned scan); daily detached check at SessionStart, offline-safe. Auto-applies only a same-major, licence-unchanged, no-new-hooks/telemetry/network/install-script update whose tests pass, with a rollback copy; otherwise asks once in chat (update / skip / hold); copied code only gets a diff. Proven by tests/test_update.sh with a simulated upstream (no network). Registry versions are not pinned yet (`tz update pin`), so nothing auto-updates until a baseline is pinned.
 - `tz graph`: project map built once, refreshed for changed files only (detached at SessionStart), own parser, no LLM; `tz graph q` and `tz graph dup`. Free measure on this repo (tests/measure_graph.sh, chars/4 estimate): 5 queries, grep output ~72k tokens vs graph answer ~1.2k tokens (file names and definitions only, not an end-to-end saving).
 - Lean code pack: write-less rule at session start; Stop diff checks (unused imports/deps, never-referenced and same-name definitions, secrets in added lines, spread, oversized diff); `shortcut:` comments logged to handoffs/DEBT.md; `tz tasks` per-task token growth; false-done auto-test only after the owner's one-time choice; bulk-read subagent hint; rtk filters for docker, pip, make, curl, ls, find, grep, kubectl.

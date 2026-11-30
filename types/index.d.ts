@@ -7,6 +7,10 @@ export type Stats = {
   turns: number
   spawns: number
   model: string
+  last?: number // chat size now: input of the latest request
+  at?: number
+  ttl?: number
+  drops?: [number, number][] // [ms, tokens] measured chat-size drops
 }
 // Files the panel reads: raw text kept to skip redraws when nothing changed.
 export type Files = {

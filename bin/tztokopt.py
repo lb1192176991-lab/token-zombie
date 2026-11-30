@@ -50,7 +50,7 @@ def _target(payload):
         return None
     if any(ti.get(k) not in (None, '') for k in ('offset', 'limit', 'pages')) or payload.get('agent_id'):
         return None  # partial reads; sub-agents have their own context and never saw the parent's copy
-    if _SECRET.search(fp) or _SECRET.search(os.path.realpath(fp)):
+    if any(_SECRET.search(p.replace('\\', '/')) for p in (fp, os.path.realpath(fp))):  # Windows paths use backslashes
         return None
     return str(sid), fp
 

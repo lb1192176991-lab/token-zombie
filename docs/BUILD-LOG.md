@@ -37,3 +37,10 @@
 - 2026-11-25 17:11 [ctx 70%] main@cf1861b: done 1, partial 4, not started 2, uncommitted 5
 - 2026-11-25 17:32 [ctx 70%] main@cf1861b: done 1, partial 4, not started 2, uncommitted 5
 - 2026-11-26 21:11 [ctx 70%] main@01d0a11: done 1, partial 4, not started 2, uncommitted 5
+- 2026-11-30 15:12 [EMERGENCY 99%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 17
+- 2026-11-30 15:20 [ctx 80%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 27
+- 2026-11-30 15:21 [EMERGENCY 99%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 27
+- 2026-11-30 15:24 [ctx 80%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 28
+- 2026-11-30 15:27 [ctx 80%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 29
+- 2026-11-30 15:43 [ctx 80%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 29
+- 2026-11-30 15:45 [ctx 80%] growth-distribution@90dbb33: done 0, partial 0, not started 0, uncommitted 37

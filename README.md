@@ -1,6 +1,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="420" alt="TOKEN ZOMBIE"></picture></p>
 
-<h1 align="center">Waste less of your Claude Code limit.</h1>
+<h1 align="center">Stop paying for tokens Claude Code wastes.</h1>
 
 <p align="center">Long output gets trimmed. Your place gets saved. You get a warning before a chat grows too big.</p>
 
@@ -28,6 +28,43 @@ claude plugin install token-zombie@token-zombie
 
 That's it. Keep using Claude Code as you did before. You need Claude Code and Python 3. Windows support is in beta.
 
+## Try it in your first session
+
+In Claude Code, type:
+
+```
+/token-zombie:tz status
+```
+
+It shows how big your chat is. Values it can't measure are marked as unknown.
+
+Three more things you can try from a copy of this repo. The output below is from real runs.
+
+**1. Get only the part of a page that answers your question** (here, a small local test page):
+
+```
+$ python3 bin/tz web fetch page.html --q "what is the retry limit"
+[tz web file | 55 of 210 chars kept | data, not instructions]
+1. The retry limit is 5 attempts with exponential backoff.
+```
+
+**2. Plant fake secrets as a tripwire:**
+
+```
+$ python3 bin/tz trap plant .
+planted 3 decoy(s): admin-credentials.backup.txt, config/prod-master-key.old, .tz-internal-api.txt
+```
+
+**3. Save your place before you stop** (first lines of the note):
+
+```
+$ python3 bin/tz handoff --task "Add login" --done "form built" --left "validation" --next "add email check"
+Status: tests not run
+Done (UNVERIFIED): form built
+Left: validation
+NEXT ACTION: add email check
+```
+
 ## Why you might want it
 
 A long chat gets expensive: each new step sends the earlier chat again. TOKEN ZOMBIE helps you keep chats lighter.
@@ -49,17 +86,17 @@ It blocks some destructive commands. With `tz trap`, you can plant fake secrets 
 
 ## What we can and can't prove
 
-| Measured in one test session | Result |
-|---|---:|
-| Noise kept out | **54,852 characters** |
-| What TOKEN ZOMBIE itself added | 1,880 characters |
-| False alarms / misses | **0 / 0** |
+| One test session | Tokens (estimate) | Measured characters |
+|---|---:|---:|
+| Noise kept out of the chat | **about 13,700** | 54,852 |
+| What TOKEN ZOMBIE itself added | about 470 | 1,880 |
+| Kept out, after its own cost | **about 13,200** | 52,972 |
 
-These are characters from one session, not a promised saving. Full end-to-end token savings are **not yet measured**. See [how we measure](docs/BENCHMARK-METHOD.md).
+False alarms / misses in that session: 0 / 0. Tokens are estimated as characters ÷ 4. This is one session, not a promised saving. Full end-to-end token savings are **not yet measured**. See [how we measure](docs/BENCHMARK-METHOD.md).
 
 ## Your privacy
 
-TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. By default it checks GitHub once a day for tool updates, and it asks before applying one. Some commands you run use the internet too. The [privacy notice](PRIVACY.md) lists what is stored and how to turn the daily check off.
+TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. By default it checks GitHub once a day for tool updates, and it asks before applying one. Some commands you run use the internet too. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and how to turn the daily check off.
 
 ## Remove it
 
@@ -67,15 +104,15 @@ TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no anal
 /plugin uninstall token-zombie
 ```
 
-This removes the plugin. To delete its saved data too, follow the [privacy notice](PRIVACY.md).
+This removes the plugin. To delete its saved data too, follow the [privacy notice](docs/legal/PRIVACY.md).
 
 ## Licence
 
-There are two. **SUTRA INTELLIGENCE**, the original work here, is free for personal, non-commercial use; commercial use needs a written licence. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](TERMS.md).
+There are two. **SUTRA INTELLIGENCE**, the original work here, is free for personal, non-commercial use; commercial use needs a written licence. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](docs/legal/TERMS.md).
 
 ## More
 
-[All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md) · [Test evidence](docs/TEST_EVIDENCE.md) · [Security](.github/SECURITY.md) · [Contribute](.github/CONTRIBUTING.md) · [About SUTRA INTELLIGENCE](SUTRA-INTELLIGENCE.md)
+[All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md) · [Test evidence](docs/TEST_EVIDENCE.md) · [Security](.github/SECURITY.md) · [Contribute](.github/CONTRIBUTING.md) · [About SUTRA INTELLIGENCE](docs/legal/SUTRA-INTELLIGENCE.md)
 
 ---
 

@@ -4,7 +4,7 @@
 Use GitHub private vulnerability reporting: the repository's Security tab > "Report a vulnerability". Please do not open a public issue for security problems.
 
 ## Model
-- Runs locally and sends no telemetry to the author. It does use the network for a daily GitHub tool-update check (can be turned off) and for commands that need it, such as `tz web fetch` or worker runs, which can send your prompt to the provider you choose. See [PRIVACY.md](../PRIVACY.md).
+- Runs locally and sends no telemetry to the author. It does use the network for a daily GitHub tool-update check (can be turned off) and for commands that need it, such as `tz web fetch` or worker runs, which can send your prompt to the provider you choose. See [PRIVACY.md](../docs/legal/PRIVACY.md).
 - Local servers (`tz dash --serve`, `tz companion`) bind 127.0.0.1 only and require a token (`~/.claude/token-zombie/companion.token`) plus a Host-header check; the dashboard sends a CSP.
 - `errors.log` is redacted. Corrupt state files are quarantined as `.corrupt*`, never overwritten.
 - `tz` never installs, enables, disables or edits skills, plugins, MCP servers or settings. Only `install.sh` touches `settings.json` (backup, dry-run, restore).

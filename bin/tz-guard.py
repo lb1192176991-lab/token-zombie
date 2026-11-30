@@ -304,7 +304,6 @@ try:
         try:
             import tzcont
             _u = used_tokens(data)
-            tzcont.newchat_flag(data, _u)  # bar: "start a new chat" past the limit
             m = tzcont.compact_hint(data, _u)
             pc = tzcont.pack_cleanup(data)
             m = '\n'.join(x for x in (m, pc, tzcont.untested_advice(data), claim) if x)
@@ -336,6 +335,13 @@ try:
                 tzopt.fresh_file()
         except Exception:
             _diag('fresh', ev)
+        try:  # the bar's USED 24H, kept current (at most once a minute)
+            import tzusage
+            uj = os.path.expanduser('~/.claude/token-zombie/usage.json')
+            if not os.path.exists(uj) or time.time() - os.path.getmtime(uj) > 60:
+                tzusage.record()
+        except Exception:
+            _diag('usage', ev)
     if ev == 'SessionEnd':  # opt-in (micro_skills): learn facts from the finished transcript
         try:
             import tzfacts

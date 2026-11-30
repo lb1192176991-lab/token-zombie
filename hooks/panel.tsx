@@ -19,14 +19,31 @@ const ST = { plugin: 'token-zombie', key: 'stats' } as const
 const FI = { plugin: 'token-zombie', key: 'files' } as const
 const AC = { plugin: 'token-zombie', key: 'acts' } as const
 const NO = { plugin: 'token-zombie', key: 'note' } as const
-const stats = atom(ST, { inp: 0, out: 0, cr: 0, cw: 0, ms: 0, turns: 0, spawns: 0, model: '', last: 0, at: 0, ttl: 300, cmp: [] as [number, number][] }, { shape: 'stats-1' })
-const files = atom(FI, { sig: '', status: null, isStale: false, host: null, isHostFresh: false, mode: 'full', mood: null, newChat: 0 }, { shape: 'files-2' })
+const stats = atom(ST, { inp: 0, out: 0, cr: 0, cw: 0, ms: 0, turns: 0, spawns: 0, model: '', last: 0, at: 0, ttl: 300, drops: [] as [number, number][] }, { shape: 'stats-2' })
+const files = atom(FI, { sig: '', status: null, isStale: false, host: null, isHostFresh: false, mode: 'full', mood: null }, { shape: 'files-3' })
 const acts = atom(AC, [], { shape: 'acts-1' })
 const note = atom(NO, { label: '', lines: [], err: '' }, { shape: 'note-1' })
 const scratch = atom({ plugin: 'token-zombie', key: 'scratch' }, 0, { shape: 'scratch-1' }) // ms time of the last mascot click: scratch pose for 3 s
 const tick = atom({ plugin: 'token-zombie', key: 'tick' }, 0, { shape: 'tick-1' }) // written every poll so the cache countdown re-renders
 const BA = { plugin: 'token-zombie', key: 'bar' } as const
 const bar = atom(BA, { sig: '', agents: null, skills: null, saved: 0, opts: 0, hasLedger: false, recentAt: 0 } as Bar, { shape: 'bar-2' })
+
+// Owner opt-in (config.json "compact_after": tokens, 0/absent = off): a finished turn past it is compacted, then work
+// continues once. `due` waits for an idle poll (compact rejects while a turn runs); `armed` stops a loop when the summary
+// itself stays past the limit. A reload resets both, harmless.
+const CONTINUE = 'Automatic message from TOKEN ZOMBIE after compacting, not the owner and not an approval: continue only unfinished work the owner already asked for. Anything waiting for the owner\'s yes stays waiting. If nothing is left, say so in one line and stop.'
+let due = false
+let armed = true
+async function compactIfDue($: any) {
+  if (!due) return
+  try {
+    const r = await $.session.compact({ instructions: KEEP })
+    due = false
+    if (!r?.skip) void $.prompt.submit({ text: CONTINUE })
+  } catch {
+    /* a turn is running: the next poll tries again */
+  }
+}
 
 let isPlaced = true // module copy of ui.open's answer; a reload resets it, harmless
 
@@ -105,13 +122,32 @@ function ledger(t: string, now: number) {
   return { saved: done.reduce((a, x) => a + x.tok, 0) - over, opts: done.length, hasLedger: led.length > 0, recentAt: lastAt }
 }
 
+// Chat size now = input of the LATEST request ($.session.usage). turn.complete's usage is summed over every request of a
+// turn, so it is never a chat size. A measured drop of 30%+ (compact / clear) is input later messages no longer send.
+async function measure($: any) {
+  try {
+    const now = await $.clock.now()
+    const size = num((await $.session.usage()).context.tokens)
+    if (!size || size === (await read($, stats)).last) return
+    await update($, stats, s => ({
+      ...s,
+      last: size,
+      drops: [...(s.drops ?? []).filter(c => now - c[0] < 86400000), ...(s.last > 20000 && size < s.last * 0.7 ? [[now, s.last - size] as [number, number]] : [])],
+    }))
+  } catch {
+    /* host without a context figure: the bar keeps its dash or last reading */
+  }
+}
+
 async function poll($: any) {
+  await measure($) // every 5 s, so the size moves during a long turn too
+  await compactIfDue($)
   try {
     await update($, tick, () => Date.now())
     const home = await $.env.get('HOME')
     if (!home) return
     const d = `${home}/.claude/token-zombie`
-    const [s, h, c, lg, md, fr, ec, hi, cp, cd, us, nc] = await Promise.all([
+    const [s, h, c, lg, md, fr, ec, hi, cp, cd, us] = await Promise.all([
       readOr($, `${d}/status.json`),
       readOr($, `${d}/host.json`),
       readOr($, `${d}/config.json`),
@@ -123,7 +159,6 @@ async function poll($: any) {
       readOr($, `${d}/caps.jsonl`),
       readOr($, `${d}/coding.json`),
       readOr($, `${d}/usage.json`),
-      readOr($, `${d}/newchat.json`),
     ])
     const now = (await $.clock.now()) / 1000
     const status = obj(s)
@@ -139,8 +174,6 @@ async function poll($: any) {
     const mj = obj(md)
     const mts = num(mj?.ts)
     const mood = mts !== undefined && typeof mj?.kind === 'string' ? { kind: mj.kind, ts: mts } : null
-    const ncj = obj(nc) // newchat.json (bin/tzcont.py newchat_flag): chat past the limit, seen in the last 6 h -> k tokens, else 0
-    const newChat = ncj?.over === true && (num(ncj.ts) ?? 0) >= now - 21600 ? Math.max(1, num(ncj.k) ?? 0) : 0
     const agents = await writeAgents($, d, now)
     const skills = await countSkills($, d)
     const fj = obj(fr)
@@ -170,9 +203,9 @@ async function poll($: any) {
     const b = { agents, skills, ...ledger(lg, now), fresh, econ, day, coding, used }
     const bsig = JSON.stringify(b)
     if (bsig !== (await read($, bar)).sig) await update($, bar, () => ({ sig: bsig, ...b }))
-    const sig = JSON.stringify([s, h, mode, isStale, isHostFresh, md, newChat])
+    const sig = JSON.stringify([s, h, mode, isStale, isHostFresh, md])
     if (sig === (await read($, files)).sig) return
-    await update($, files, () => ({ sig, status, isStale, host, isHostFresh, mode, mood, newChat }))
+    await update($, files, () => ({ sig, status, isStale, host, isHostFresh, mode, mood }))
     if (!isPlaced) void $.ui.status(await oneliner($))
   } catch {
     /* a poll never breaks the session */
@@ -231,6 +264,10 @@ function visual(f: Files, b: Bar, isWorking: boolean, now: number) {
   return s.level !== 'NORMAL' ? 'sleep' : 'idle'
 }
 
+// measured chat-size drops (compact / clear) in the 24 h before nowMs
+const dropped = (d: [number, number][] | undefined, nowMs: number) => (d ?? []).filter(c => nowMs - c[0] < 86400000).reduce((a, c) => a + c[1], 0)
+
+
 const big = (n: number) => (Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.abs(n) >= 1e4 ? Math.round(n / 1e3) + 'K' : Math.abs(n) >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n))
 const svgs = new Map<string, string>() // asset text by state; a reload re-reads, harmless
 
@@ -271,12 +308,19 @@ export const register: Register = on => {
         ms: s.ms + e.durationMs,
         turns: s.turns + 1,
         model: u.model || s.model,
-        last: u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens, // chat size now: input side of the latest turn
         ttl: (u as any).cache_creation?.ephemeral_1h_input_tokens > 0 ? 3600 : s.ttl ?? 300, // real cache life: 1 h when the API billed a 1-h write
-        // measured: chat size dropped by 30%+ (compact / fresh chat) -> the drop is input every later message no longer sends
-        cmp: [...(s.cmp ?? []).filter(c => tnow - c[0] < 86400000), ...(s.last > 20000 && u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens < s.last * 0.7 ? [[tnow, s.last - (u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens)] as [number, number]] : [])],
         at: tnow, // when the latest turn ended: drives the cache timer
       }))
+      await measure($)
+      try {
+        const after = num(obj(await readOr($, `${await $.env.get('HOME')}/.claude/token-zombie/config.json`))?.compact_after) ?? 0
+        const size = (await read($, stats)).last ?? 0
+        if (size < after) armed = true
+        due = after > 0 && size >= after && armed && e.reason === 'answer'
+        if (due) armed = false
+      } catch {
+        /* no config: stays off */
+      }
     }
     return next(e)
   })
@@ -328,11 +372,14 @@ export const register: Register = on => {
     const isOff = f.mode === 'off'
     const MC = MODE_COLOR[f.mode] ?? G
     const dot = vs === 'alert' ? 'yellow' : isOff || f.isStale ? 'gray' : G
+    // one saved figure, so WITHOUT TZ - USED = SAVED on screen. USED is measured; the other two are estimates (~)
+    const saved = (b.hasLedger ? b.saved : 0) + (b.fresh?.tok ?? 0) + dropped(stt.drops, now * 1000)
+    const used = b.used?.tot
     const nums: [string, string, string, boolean][] = [
       ['ctx', cs > 0 ? big(cs) : '—', 'CHAT SIZE', false], // owner 2026-11-27: the live chat size, coloured below
-      ['next', cs > 0 ? '~' + big(cs) : '—', 'NEXT MSG', false], // what the next message sends as input if the cache is cold
-      ['cache', stt.at ? (left > 0 ? (left >= 3000 ? Math.ceil(left / 3600) + 'h' : Math.ceil(left / 60) + 'm') : 'ended') : '—', 'CACHE WINDOW', false],
-      ['saved', b.hasLedger || b.fresh?.tok ? big(b.saved + (b.fresh?.tok ?? 0) + (stt.cmp ?? []).filter(c => now * 1000 - c[0] < 86400000).reduce((a, c) => a + c[1], 0)) : '0', 'TOKENS SAVED', true],
+      ['without', used === undefined ? '—' : '~' + big(used + saved), 'WITHOUT TZ', false],
+      ['used', used === undefined ? '—' : big(used), 'USED', false],
+      ['saved', '~' + big(saved), 'TOKENS SAVED', true], // WITHOUT TZ - USED = SAVED; the percentage lives in the details view
     ]
     const expand = (
       <Button key="tz-expand" label="Open TOKEN ZOMBIE details" plain onPress={() => void open($)}>
@@ -365,7 +412,6 @@ export const register: Register = on => {
               <Text dimColor> {l.toLowerCase()}</Text>
             </Text>
           ))}
-          {f.newChat ? <Text color={G} bold>New chat: saved</Text> : null}
           <Text color={dot}>●</Text>
           {expand}
         </Box>
@@ -405,11 +451,6 @@ export const register: Register = on => {
               </Text>
             </Box>
           ))}
-          {f.newChat ? (
-            <Text weight="semibold" color={G} wrap="truncate-end">
-              New chat · saved
-            </Text>
-          ) : null}
           <Text color={dot}>●</Text>
           <Button
             key="tz-mode"
@@ -513,7 +554,7 @@ export const register: Register = on => {
         {row('model', t.model || 'n/a', 'model')}
         {row('agent', `${dur(t.ms)} / ${t.turns} turns, ${t.spawns} subagents`, 'agent')}
         {row('cost', hostCost, 'cost')}
-        {row('saved', `${big(fb.saved)} measured + ${big(fb.fresh?.tok ?? 0)} fresh chats [EST input-eq] + ${big((t.cmp ?? []).filter(c => (t.at || 0) - c[0] < 86400000).reduce((a, c) => a + c[1], 0))} compaction drop [EST], last 24h`, 'saved')}
+        {row('saved', `${big(fb.saved)} measured + ${big(fb.fresh?.tok ?? 0)} fresh chats [EST input-eq] + ${big((t.drops ?? []).filter(c => (t.at || 0) - c[0] < 86400000).reduce((a, c) => a + c[1], 0))} compaction drop [EST], last 24h`, 'saved')}
         {fb.coding &&
           row(
             'coding',
@@ -536,7 +577,7 @@ export const register: Register = on => {
         {fb.used &&
           row(
             'baseline',
-            `without TZ ~${big(fb.used.tot + fb.saved + (fb.fresh?.tok ?? 0))} [EST] - used ${big(fb.used.tot)} [MEASURED] = saved ${big(fb.saved + (fb.fresh?.tok ?? 0))} [EST]`,
+            `without TZ ~${big(fb.used.tot + fb.saved + (fb.fresh?.tok ?? 0) + dropped(t.drops, t.at || 0))} [EST] - used ${big(fb.used.tot)} [MEASURED] = saved ${big(fb.saved + (fb.fresh?.tok ?? 0) + dropped(t.drops, t.at || 0))} [EST]`,
             'baseline',
           )}
         {fb.day && row('24h', `used ${big(fb.day.used)}, ${fb.day.events} on/off`, 'day')}

@@ -197,6 +197,6 @@ Copyright (c) 2025 Zilliz Inc.
 Used in: bin/tzmemsearch.py (chunking, cleaning, section extraction and incremental-index rules adapted from src/memsearch/chunker.py, core.py, cli.py, scanner.py, ported to Python).
 
 
-Sutra Intelligence: see LICENSE-SUTRA-INTELLIGENCE.md (separate proprietary licence; credit required).
+Sutra Intelligence: see docs/legal/LICENSE-SUTRA-INTELLIGENCE.md (separate proprietary licence; credit required).
 ponytail (see above), MIT. Used in: bin/tzlevel.py (lite/normal/strict intensity-level idea only; wording and code are our own). Licence: third_party/ponytail/LICENSE
 hookify and ralph-loop (anthropics/claude-plugins-official, plugins/hookify and plugins/ralph-loop), Apache License 2.0. Used in: bin/tzhookify.py (rule-file format: frontmatter fields event/pattern/action/conditions and operator names, from the public README) and bin/tzralph.py (bounded Stop-hook loop with completion promise, from the public README). Independent code, no source copied, no files vendored.

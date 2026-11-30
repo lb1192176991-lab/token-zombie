@@ -183,7 +183,7 @@ try:
     master = os.path.join(cwd, 'HANDOFF.md')
     if os.path.isfile(master):
         parts.append(f'## {master} (top block only)\n' + head(master, TOP, True))
-    daily = sorted(glob.glob(os.path.join(cwd, 'handoffs', '*.md')), key=os.path.getmtime)
+    daily = sorted((p for p in glob.glob(os.path.join(cwd, 'handoffs', '*.md')) if os.path.basename(p) not in ('MASTER.md', 'STATE.md')), key=os.path.getmtime)
     if daily:
         parts.append(f'## {daily[-1]} (newest handoff)\n' + head(daily[-1], DAILY, False))
     st = os.path.join(cwd, 'handoffs', 'STATE.md')

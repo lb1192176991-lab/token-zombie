@@ -823,18 +823,6 @@ def compact_hint(data, used):
             + (f'\nPaste this: {line}' if line else ''))
 
 
-def newchat_flag(data, used):
-    """Stop: tiny state file the bar reads. over=True once the chat passed the limit; a fresh chat rewrites it to False."""
-    from tzlib import cfg
-    from tzopt import STATE
-    try:
-        os.makedirs(STATE, exist_ok=True)
-        open(os.path.join(STATE, 'newchat.json'), 'w').write(json.dumps(
-            {'ts': int(time.time()), 'k': used // 1000, 'over': used >= cfg('limit'), 'sid': data.get('session_id', 'x')}))
-    except OSError:
-        pass
-
-
 # Loop detection, claim board, idle-cache and cleanup advice (advice only, never blocks).
 LOOP_N, LOOP_WIN = 3, 10   # same tool+input N times within the last WIN calls
 CLAIM_TTL = 7200           # seconds a file claim by another chat stays a warning
