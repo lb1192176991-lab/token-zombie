@@ -12,6 +12,19 @@
 
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
 
+## What you get when you use it
+
+| Your problem | What TOKEN ZOMBIE does for you |
+|---|---|
+| A test or build dumps pages of output into your chat | **Trims it and keeps the full text**, so you can ask for it back |
+| A long chat gets expensive, because each step sends the earlier chat again | **Helps keep your chat lighter**, with less noise to send again |
+| A chat grows too big before you notice | **Warns you early**, and when Claude starts going in circles |
+| A new chat knows nothing about your task | **Saves your place**, so the next chat can pick it up |
+| Claude is about to run a risky command | **Blocks some destructive commands.** It can miss things |
+| You can't tell which numbers to trust | **Labels them** measured or estimated |
+
+You keep working in Claude Code. Savings depend on your project, and we don't promise a lower bill.
+
 ## One test run. 1,201 lines.
 
 In our sample test log, TOKEN ZOMBIE cut about **9,973 tokens to about 121**. The failing line stayed in view. One command brings the rest back.
@@ -86,25 +99,6 @@ Done (UNVERIFIED): form built
 Left: validation
 NEXT ACTION: add email check
 ```
-
-## Why you might want it
-
-A long chat gets expensive: each new step sends the earlier chat again. TOKEN ZOMBIE helps you keep chats lighter.
-
-### Less noise
-Long, messy output is trimmed. The full text is saved, and you can ask for it back.
-
-### Fewer surprises
-You hear about it before a chat gets too big or starts going in circles.
-
-### Never lose your place
-It saves where you stopped, so a new chat can pick up from there.
-
-### Honest numbers
-Numbers are labelled measured or estimated.
-
-### A safety net
-It blocks some destructive commands. With `tz trap`, you can plant fake secrets and get a block if an AI tool call names one. These checks help, but they can miss things.
 
 ## What we can and can't prove
 
