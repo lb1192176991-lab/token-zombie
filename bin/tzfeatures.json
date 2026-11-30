@@ -509,5 +509,26 @@
 "Bounded repeat-until-done loop (ralph-style)",
 "P",
 "ralph*"
+],
+[
+"74",
+"Execute",
+"Impossible-looking task: list workarounds, ask owner",
+"D",
+"findway*"
+],
+[
+"75",
+"Execute",
+"Build-first plan: parts, parallel groups, one final test",
+"D",
+"buildflow*"
+],
+[
+"76",
+"Meta",
+"Legal + security release gate record (code only; refuses push after v1)",
+"P",
+"gate release*"
 ]
 ]

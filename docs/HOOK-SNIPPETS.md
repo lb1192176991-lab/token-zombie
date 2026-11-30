@@ -42,3 +42,17 @@ if reason:
     print(json.dumps({'decision': 'block', 'reason': reason})); sys.exit(0)
 ```
 Loop starts only by `tz ralph start "PROMPT" --max N [--promise TEXT]`; ask the owner first (tz-loop skill). Always bounded (default max 10).
+
+## 4. release gate before push (PreToolUse on Bash; owner of hooks/ wires it)
+Refuse `git push` after v1 unless the gate record passes (the first push is exempt: `tz gate release exempt "first push"`):
+```python
+import re, subprocess
+if tool == 'Bash' and re.search(r'\bgit\s+push\b', ti.get('command', '')):
+    r = subprocess.run(['python3', os.path.join(BIN, 'tz'), 'gate', 'release', 'require'], cwd=cwd, capture_output=True, text=True)
+    if r.returncode:
+        # deny: permissionDecision "deny", permissionDecisionReason = r.stderr.strip()
+        pass
+```
+
+## 5. findway / buildflow rule text
+Both rules are already in the lean rules (bin/tz-start.py LEAN). Optional one-liners for a hook: `tz findway rule`, `tz buildflow rule`. On a blocker the hook may append `tz findway ask "TASK" "BLOCKER"` output (one AskUserQuestion line; answered once per key).
