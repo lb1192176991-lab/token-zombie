@@ -24,6 +24,7 @@ const files = atom(FI, { sig: '', status: null, isStale: false, host: null, isHo
 const acts = atom(AC, [], { shape: 'acts-1' })
 const note = atom(NO, { label: '', lines: [], err: '' }, { shape: 'note-1' })
 const scratch = atom({ plugin: 'token-zombie', key: 'scratch' }, 0, { shape: 'scratch-1' }) // ms time of the last mascot click: scratch pose for 3 s
+const hand = atom({ plugin: 'token-zombie', key: 'handoff' }, { cwd: '', state: 'no' }, { shape: 'handoff-1' }) // bar button: is this chat's handoff saved?
 const tick = atom({ plugin: 'token-zombie', key: 'tick' }, 0, { shape: 'tick-1' }) // written every poll so the cache countdown re-renders
 const BA = { plugin: 'token-zombie', key: 'bar' } as const
 const bar = atom(BA, { sig: '', agents: null, skills: null, saved: 0, opts: 0, hasLedger: false, recentAt: 0 } as Bar, { shape: 'bar-2' })
@@ -280,6 +281,7 @@ export const register: Register = on => {
   registerTools(on)
   on('session.start', async ($, e, next) => {
     await startTools($)
+    await update($, hand, () => ({ cwd: e.cwd, state: 'no' }))
     try {
       await $.command.register({ name: 'tz', description: 'Open the TOKEN ZOMBIE pane' })
       $.clock.every(5000, () => void poll($))
@@ -297,6 +299,7 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     const u = e.usage
+    if (!e.agentId) await update($, hand, x => ({ ...x, state: 'no' })) // new work since the last save
     if (u && !e.agentId) {
       const tnow = await $.clock.now()
       await update($, stats, s => ({
@@ -381,6 +384,24 @@ export const register: Register = on => {
       ['used', used === undefined ? '—' : big(used), 'USED', false],
       ['saved', '~' + big(saved), 'TOKENS SAVED', true], // WITHOUT TZ - USED = SAVED; the percentage lives in the details view
     ]
+    const ho = await read($, hand)
+    const hoLabel = ho.state === 'yes' ? 'Saved' : ho.state === 'fail' ? 'Save failed' : 'Not saved'
+    const handoff = (
+      <Button
+        key="tz-handoff"
+        label={hoLabel}
+        plain
+        onPress={async () => {
+          // "Saved" only when the save command exits 0; it writes docs/HANDOFF.md in the chat's folder
+          const r = await $.process
+            .run([...PY, `${$.plugin.root}/bin/tz`, 'handoff', 'save', '--reason', 'bar', ...(ho.cwd ? ['--cwd', ho.cwd] : [])], { timeoutMs: 30000 })
+            .catch(() => null)
+          await update($, hand, x => ({ ...x, state: r && !r.exitCode ? 'yes' : 'fail' }))
+        }}
+      >
+        {hoLabel}
+      </Button>
+    )
     const expand = (
       <Button key="tz-expand" label="Open TOKEN ZOMBIE details" plain onPress={() => void open($)}>
         ⌄
@@ -413,6 +434,7 @@ export const register: Register = on => {
             </Text>
           ))}
           <Text color={dot}>●</Text>
+          {handoff}
           {expand}
         </Box>
       )
@@ -452,6 +474,7 @@ export const register: Register = on => {
             </Box>
           ))}
           <Text color={dot}>●</Text>
+          {handoff}
           <Button
             key="tz-mode"
             label={mode}

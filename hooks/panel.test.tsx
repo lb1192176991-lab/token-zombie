@@ -119,6 +119,23 @@ test('turn.complete accumulates tokens and agent time; spawns and tools show', a
   await ui.unmount()
 })
 
+test('bar handoff button: Not saved, then Saved after a good save, Not saved again after new work', async ($, on) => {
+  const ran: string[][] = []
+  world(on, {}, { ran })
+  on('turn.complete', (_: any, e: any) => ({ text: e.answer }))
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  const label = async () => (await ui.find({ type: 'Button', key: 'tz-handoff' }))?.props.label
+  expect(await label()).toBe('Not saved')
+  await ui.press({ key: 'tz-handoff' })
+  expect(ran.some(a => a.join(' ').includes('handoff save --reason bar --cwd /'))).toBe(true)
+  expect(await label()).toBe('Saved')
+  const usage = { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, model: 'm' }
+  await $.turn.complete({ answer: '', durationMs: 1, isAborted: false, turnId: 't9', usage, reason: 'end_turn' } as any)
+  expect(await label()).toBe('Not saved')
+  await ui.unmount()
+})
+
 test('buttons run the expected argv, copy and compact', async ($, on) => {
   const ran: string[][] = []
   const copies: string[] = []
