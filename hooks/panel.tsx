@@ -385,7 +385,7 @@ export const register: Register = on => {
       ['saved', big(saved), 'TOKENS SAVED', true], // WITHOUT TZ - USED = SAVED; the percentage lives in the details view
     ]
     const ho = await read($, hand)
-    const hoLabel = ho.state === 'yes' ? 'Saved' : ho.state === 'fail' ? 'Save failed' : 'Not saved'
+    const hoLabel = ho.state === 'yes' ? 'Saved' : ho.state === 'saving' ? 'Saving…' : ho.state === 'fail' ? 'Save failed' : 'Not saved'
     const handoff = (
       <Button
         key="tz-handoff"
@@ -393,6 +393,8 @@ export const register: Register = on => {
         plain
         onPress={async () => {
           // "Saved" only when the save command exits 0; it writes docs/HANDOFF.md in the chat's folder
+          if ((await read($, hand)).state === 'saving') return // one save at a time
+          await update($, hand, x => ({ ...x, state: 'saving' })) // the click shows at once
           const r = await $.process
             .run([...PY, `${$.plugin.root}/bin/tz`, 'handoff', 'save', '--reason', 'bar', ...(ho.cwd ? ['--cwd', ho.cwd] : [])], { timeoutMs: 30000 })
             .catch(() => null)
@@ -455,14 +457,17 @@ export const register: Register = on => {
           borderColor={isOff ? 'gray' : MC}
           flexDirection="row"
           alignItems="center"
-          justifyContent="flex-start"
-          gap="lg"
-          paddingX="md"
+          justifyContent="space-between" // equal space between every item across the whole width
+          gap="md"
+          paddingLeft={1}
+          paddingRight={3} // room after the mode button so it never sits on the border
         >
-          <Box width={10} flexShrink={0} />
-          <Text weight="bold">
-            TOKEN {zombie(Text, true)}
-          </Text>
+          <Box key="tz-title" flexDirection="row" flexShrink={0}>
+            <Box width={10} flexShrink={0} />
+            <Text weight="bold">
+              TOKEN {zombie(Text, true)}
+            </Text>
+          </Box>
           {nums.map(([k, v, l, isG]) => (
             <Box key={`n-${k}`} flexDirection="column" alignItems="center" flexShrink={1}>
               <Text weight="semibold" tabular color={k === 'ctx' ? csColor : isG ? G : undefined}>
@@ -475,6 +480,7 @@ export const register: Register = on => {
           ))}
           <Text color={dot}>●</Text>
           {handoff}
+          <Box key="tz-mode-wrap" flexShrink={0} marginRight={2}>
           <Button
             key="tz-mode"
             label={mode}
@@ -486,6 +492,7 @@ export const register: Register = on => {
           >
             {mode}
           </Button>
+          </Box>
         </Box>
         <Box key="tz-mascot" position="absolute" top={0} left={1}>
           {src ? <Svg source={crop} alt={`TOKEN ZOMBIE mascot: ${pose}`} width={81} height={101} /> : <Text>🧟</Text>}
