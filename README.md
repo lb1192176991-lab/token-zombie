@@ -8,9 +8,7 @@
 
 <p align="center"><a href="#install">Install</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
 
-<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch-poster.jpg" width="820" alt="Watch the 41-second TOKEN ZOMBIE video"></a><br><a href="https://rishavm713-create.github.io/token-zombie/#video">▶ Watch the 41-second video</a></p>
-
-![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
+<p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
 
 **One developer’s estimates:** about 13.9M tokens saved in 1 day (best day) and about 41.9M in 7 days, from starting fresh chats. Your results will differ.
 

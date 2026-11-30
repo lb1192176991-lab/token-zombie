@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # tz bench: reproducible before/after on a synthetic project in a temp fake HOME. Real bytes are MEASURED; anything that depends on
 # the model obeying advice is EST; what the platform controls (startup system prompt, provider cache) is UNKNOWN. tok = chars/4 (est conversion).
+import atexit, shutil
 import json, os, subprocess, sys, tempfile, time
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
@@ -17,6 +18,7 @@ def hook_ms(script, payload, env):
 
 def run(reads=5, size=20000, noise_lines=500, chat_tokens=100000):
     T = tempfile.mkdtemp(prefix='tzbench-')
+    atexit.register(shutil.rmtree, T, True)
     H = os.path.join(T, 'home'); P = os.path.join(T, 'proj'); os.makedirs(H + '/.claude'); os.makedirs(P)
     env = dict(os.environ, HOME=H)
     os.environ['HOME'] = H

@@ -49,6 +49,7 @@ declare module 'claude-code' {
       bar: Shaped<Bar>
       tick: Shaped<number>
       scratch: Shaped<number>
+      handoff: Shaped<{ cwd: string; state: string }>
     }
   }
 }

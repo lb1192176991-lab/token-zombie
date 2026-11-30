@@ -4,6 +4,7 @@
 # `tz preflight --validate D`           read-only check of a finished run: per arm status ok, 0 permission denials, >=1 file changed.
 # `tz preflight --smoke --yes [--evidence D]`  PAID (capped, shared 900k): S1 edit + command + acceptance; S2 Read, S3 WebFetch,
 #   S4 local MCP: the trimmed output must reach the model (it echoes the recall id). Never runs without --yes.
+import atexit
 import time, glob, json, os, shutil, subprocess, sys, tempfile
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +33,7 @@ def offline(evidence=None):
     R.append(('runner allows edits', "'acceptEdits'" in src, '--permission-mode acceptEdits in tzab.py'))
     R.append(('runner allows python3', "Bash(python3:*)" in src, 'tasks run python3 -m unittest'))
     T = tempfile.mkdtemp(prefix='tzpf-')
+    atexit.register(shutil.rmtree, T, True)
     for t in ('task1', 'task2'):
         w = os.path.join(T, t); _fixture_copy(w)
         r = subprocess.run([shutil.which('bash') or 'bash', os.path.join(AB, 'accept', f'accept_{t}.sh').replace(os.sep, '/'), w.replace(os.sep, '/')], capture_output=True, text=True)

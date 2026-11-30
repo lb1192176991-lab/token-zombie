@@ -4,6 +4,7 @@
 #   transcript in a temp HOME (live ~/.claude untouched). Wall ms per run = python start + hook body, MEASURED on this machine.
 # `tz hooks live [--json]`: per-event count / total / max body ms that the guard recorded in ~/.claude/token-zombie/hook-times.json
 #   (MEASURED in-process; excludes interpreter start, which `bench` includes) + chars TZ injected (EST tokens = chars/4).
+import atexit, shutil
 import json, os, statistics, subprocess, sys, tempfile, time
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +38,7 @@ def transcript(path, mb):
 
 def bench(mb=20, n=7):
     T = tempfile.mkdtemp(prefix='tzhooks-')
+    atexit.register(shutil.rmtree, T, True)
     H = os.path.join(T, 'home'); os.makedirs(H + '/.claude')
     tp = os.path.join(T, 'chat.jsonl'); transcript(tp, mb)
     env = dict(os.environ, HOME=H, TZ_SUP=os.environ.get('TZ_SUP', '1'))

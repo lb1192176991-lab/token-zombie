@@ -9,6 +9,7 @@
 # file (offset+limit), without one it retries the full Read. That rule is an assumption and is labelled as such.
 # Method ideas (paired arms, leave-one-out, false-positive guard) from TokenEconomizer compare_arms.py (MIT, see NOTICE)
 # and SWE-bench PASS_TO_PASS; rewritten here, no code copied.
+import atexit
 import json, os, shutil, statistics as S, subprocess, sys, tempfile, time
 B = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, B)
@@ -42,6 +43,7 @@ def v040_guard(root):
 
 def _home(conf):
     h = tempfile.mkdtemp(prefix='tzm-')
+    atexit.register(shutil.rmtree, h, True)
     d = os.path.join(h, '.claude', 'token-zombie')
     os.makedirs(d)
     json.dump(conf, open(os.path.join(d, 'config.json'), 'w'))

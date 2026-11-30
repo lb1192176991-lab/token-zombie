@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- **Important fix: the tool update check could fill your disk.** It downloaded tools into temporary `tzupd-` folders and never deleted them, and could start again in new sessions before a run had finished. Downloads are now deleted, and the check is **off by default** (turn it on with the `tool_update` feature). **If you used an earlier version**, first close Claude Code, then look for leftovers (macOS or Linux): `find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'tzupd-*' | wc -l`. To delete only those folders, permanently: `find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'tzupd-*' -exec rm -rf {} +`. On Windows, delete the `tzupd-*` folders in `%TEMP%`.
 - Licence: TOKEN ZOMBIE is now open source under Apache 2.0, with SUTRA INTELLIGENCE credit kept in NOTICE.
 - Windows: the re-read cache now skips secret files such as `.env` and `id_rsa` (it only matched `/` paths); smoke runs now delete their temp folders; a new chat reads the newest handoff note, not `MASTER.md` or `STATE.md`.
 - Fix: the bar showed a turn's summed usage as chat size, and counted the next smaller turn as tokens saved. It now reads the latest request's real size, refreshed every 5 seconds.

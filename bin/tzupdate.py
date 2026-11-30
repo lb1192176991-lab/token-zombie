@@ -8,7 +8,7 @@ pinned scan, tests pass after the update; a rollback copy is made first and rest
 (tz choice: update / skip this version / hold) with the reason. Copied code (NOTICE) is never merged: a diff file is written instead.
 Scan = own regex diff check (shortcut: SkillSpector --no-llm is not wired; swap in when installed and its output format is verified).
 CLI: tz update [status|check|pin [NAME]|apply NAME|log|list]. Tests inject a fake upstream: TZ_UPDATE_FAKE=<dir>/<name>/(.tzver, files)."""
-import difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import glob, difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXT = ('.py', '.js', '.ts', '.tsx', '.json', '.sh', '.md', '.toml', '.yml', '.yaml', '.rs', '.go', '.mjs', '.cjs', '')
@@ -164,6 +164,9 @@ def apply(e, up, root=None, test_cmd=None, tag='auto'):
     return ok, msg
 
 
+TMP = 'tzupd-'
+
+
 def up_fake(e):
     d = os.path.join(os.environ['TZ_UPDATE_FAKE'], e['name'])
     if not os.path.isdir(d):
@@ -173,6 +176,29 @@ def up_fake(e):
     except Exception:
         v = ''
     return {'version': v, 'commit': '', 'dir': d}
+
+
+def _drop(up):
+    """Delete a downloaded clone. Only our own temp folders: a fake upstream or any other path is left alone."""
+    d = (up or {}).get('dir') or ''
+    if os.path.basename(d).startswith(TMP) and os.path.dirname(d) == tempfile.gettempdir():
+        def writable(fn, path, _):  # Windows will not delete read-only Git objects
+            try:
+                os.chmod(path, 0o700)
+                fn(path)
+            except OSError:
+                pass
+        shutil.rmtree(d, onerror=writable)
+
+
+def _sweep(now):
+    """Remove clones a killed job left behind (older than 1 hour, so a running job keeps its own)."""
+    for d in glob.glob(os.path.join(tempfile.gettempdir(), TMP + '*')):
+        try:
+            if now - os.path.getmtime(d) > 3600:
+                _drop({'dir': d})
+        except OSError:
+            pass
 
 
 def up_real(e):
@@ -190,9 +216,13 @@ def up_real(e):
         latest = tags[-1]
         if latest in (e.get('version'), e.get('commit')):
             return {'version': latest, 'commit': '', 'dir': None}
-        tmp = tempfile.mkdtemp(prefix='tzupd-')
-        c = subprocess.run(['git', 'clone', '--depth', '1', '--branch', latest, url, tmp], capture_output=True, timeout=90)
-        return {'version': latest.lstrip('v') if not e.get('version', '').startswith('v') else latest, 'commit': '', 'dir': tmp} if c.returncode == 0 else None
+        tmp, done = tempfile.mkdtemp(prefix=TMP), False
+        try:
+            done = subprocess.run(['git', 'clone', '--depth', '1', '--branch', latest, url, tmp], capture_output=True, timeout=90).returncode == 0
+        finally:
+            if not done:  # failed or timed out: nobody else will remove it
+                _drop({'dir': tmp})
+        return {'version': latest.lstrip('v') if not e.get('version', '').startswith('v') else latest, 'commit': '', 'dir': tmp} if done else None
     except Exception:
         return None
 
@@ -219,7 +249,9 @@ def due(now=None):
 
 def check(root=None, now=None, force=False, test_cmd=None):
     """One pass over the registry. Returns list of (name, verdict, reasons, result). Never raises. Offline: records it and returns []."""
+    up = None
     try:
+        _sweep(time.time())
         now = now or time.time()
         if not force and not due(now):
             return []
@@ -228,6 +260,7 @@ def check(root=None, now=None, force=False, test_cmd=None):
         for e in reg['tools']:
             if not e.get('repo') or e.get('kind') == 'clean-room':
                 continue
+            _drop(up)  # one clone on disk at a time
             up = upstream(e)
             if up is None:
                 off += 1
@@ -272,6 +305,8 @@ def check(root=None, now=None, force=False, test_cmd=None):
         return res
     except Exception:
         return []
+    finally:
+        _drop(up)
 
 
 def _write_diff(e, up):
@@ -316,7 +351,8 @@ def status():
 
 def start_job(cwd_unused=None):
     """SessionStart: spawn the daily check detached; cost on the start path is one stat/read of a tiny file."""
-    if due():
+    if os.environ.get('TZ_UPDATE_BG') != '0' and due() and time.time() - _state().get('started', 0) > 86400:
+        _put(dict(_state(), started=time.time()))  # stamp first: a job that dies midway must not restart every session
         subprocess.Popen([sys.executable, os.path.abspath(__file__), 'check', '--bg'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
