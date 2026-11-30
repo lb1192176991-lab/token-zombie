@@ -18,7 +18,7 @@ TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The 
 | Automation | automatic handoff at 60k/100k tokens | Handoff written first; fresh sessions follow your `tz choice autosession` answer |
 | Automation | `tz loopguard status`, `tz gate` | Loop guard counters; release gate record |
 
-**Proof:** savings are not yet measured end to end with `tz ab`; the only numbers here come from free local measures (for example `tests/measure_graph.sh`) and say what they measured. **Requirements:** Claude Code, Python 3. **Licence:** the TOKEN ZOMBIE glue code is under the SUTRA non-commercial licence; earlier releases and third-party parts are MIT/Apache with credits in `NOTICE`. See `LICENSE`, `LICENSE-MIT-earlier-releases` and `NOTICE`.
+**Proof:** savings are not yet measured end to end with `tz ab`; the only numbers here come from free local measures (for example `tests/measure_graph.sh`) and say what they measured. **Requirements:** Claude Code, Python 3. **Licence:** TOKEN ZOMBIE is open source under the Apache License 2.0. Third-party parts keep their own licences; see `LICENSE` and `NOTICE`.
 
 ![TOKEN ZOMBIE demo](img/demo-live.svg)
 
