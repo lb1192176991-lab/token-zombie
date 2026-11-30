@@ -85,7 +85,7 @@ Everything below also works on demand. You only need these when you want the det
 
 One line per command: [docs/COMMANDS.md](docs/COMMANDS.md). Every `tz` subcommand: `tz help`.
 
-CI: the badge above is live. The Windows CI job is known to fail and is deferred; macOS and Linux are the supported platforms.
+CI: the badge above is live; every push runs the full suite on Ubuntu, macOS and Windows.
 
 ## Safety
 

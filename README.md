@@ -2,15 +2,33 @@
 
 <h1 align="center">Stop paying for tokens Claude Code wastes.</h1>
 
-<p align="center">Long output gets trimmed. Your place gets saved. You get a warning before a chat grows too big.</p>
+<p align="center"><b>One plugin. Two lines to install.</b><br>Noisy output gets cut. The full text is kept. Your place gets saved.</p>
 
 <p align="center"><b>Open source (Apache 2.0)</b> · Runs on your computer · No telemetry</p>
 
-<p align="center"><a href="#install">Install</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
+<p align="center"><a href="#install"><b>Install it now →</b></a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
 
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
 
-**One developer’s estimates:** about 13.9M tokens saved in 1 day (best day) and about 41.9M in 7 days, from starting fresh chats. Your results will differ.
+## One test run. 1,201 lines.
+
+In our sample test log, TOKEN ZOMBIE cut about **9,973 tokens to about 121**. The failing line stayed in view. One command brings the rest back.
+
+<sub>One made-up sample log. Tokens are estimates. Your results will differ.</sub>
+
+## The offer
+
+| | What you get |
+|---|---|
+| **The result** | Less noise in your chat, so there is less to send again at every step |
+| **The proof** | The sample above, [what we measured](#what-we-can-and-cant-prove), and [how we measure](docs/BENCHMARK-METHOD.md) |
+| **How fast** | Two lines to install. [Try it in your first session](#try-it-in-your-first-session) |
+| **How much work** | Keep using Claude Code as you do now |
+| **Your risk** | Free and open source. [One line removes the plugin](#remove-it) |
+
+**Also in the box:** a warning before a chat grows too big · a saved note so a new chat can pick up your task · a map and search for your code and notes · checks that block some destructive commands.
+
+**One developer’s estimates:** about 13.9M tokens saved in 1 day (best day) and about 41.9M in 7 days, from starting fresh chats. These are not measured savings or money off a bill, and your results will differ.
 
 ## Install
 
@@ -98,7 +116,16 @@ False alarms / misses in that session: 0 / 0. Tokens are estimated as characters
 
 ## Your privacy
 
-TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. By default it checks GitHub once a day for tool updates, and it asks before applying one. Some commands you run use the internet too. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and how to turn the daily check off.
+TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. The daily check of GitHub for tool updates is off unless you turn it on. Some commands you run use the internet too. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and how to turn the daily check off.
+
+## One more thing
+
+Install it, work as usual for one session, then [tell us what broke or what helped](https://github.com/rishavm713-create/token-zombie/discussions). If it earns a place in your setup, a star helps other people find it.
+
+```
+claude plugin marketplace add rishavm713-create/token-zombie
+claude plugin install token-zombie@token-zombie
+```
 
 ## Remove it
 
