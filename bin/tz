@@ -235,7 +235,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb'}
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard'}
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)

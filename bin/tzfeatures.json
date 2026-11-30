@@ -509,5 +509,12 @@
 "Bounded repeat-until-done loop (ralph-style)",
 "P",
 "ralph*"
+],
+[
+"74",
+"Execute",
+"Loop guard: stop repeated calls, errors, retry storms, runaway subagents; ask the owner",
+"P",
+"loopguard*"
 ]
 ]

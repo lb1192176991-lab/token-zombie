@@ -42,3 +42,17 @@ if reason:
     print(json.dumps({'decision': 'block', 'reason': reason})); sys.exit(0)
 ```
 Loop starts only by `tz ralph start "PROMPT" --max N [--promise TEXT]`; ask the owner first (tz-loop skill). Always bounded (default max 10).
+
+## loop guard
+PostToolUse hook (all tools; hooks/ owner adds it). Feature 74, `bin/tzloopguard.py`. Adds one instruction line when a loop is detected (same call x4, same error x3, 5 of last 6 calls failing, 10 calls with nothing new, 6 subagents in 10 min); fails open.
+```json
+{"matcher": "*", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-loopguard-hook.py"}]}
+```
+or inline in an existing PostToolUse handler that has the parsed hook JSON `data`:
+```python
+import tzloopguard
+line = tzloopguard.observe(data)        # '' when fine; uses data['session_id']
+if line:
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': line}}))
+```
+A standalone file is not needed if inlined; if wanted, it is those 4 lines after `data = json.load(sys.stdin)` with `sys.path.insert(0, os.path.dirname(__file__))`.
