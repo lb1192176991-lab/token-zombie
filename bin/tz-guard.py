@@ -244,6 +244,14 @@ try:
             LIVE[0] = (LIVE[0] + '\n' + tztips.prompt_tips(data)).strip()
         except Exception:
             _diag('tips', ev)
+        try:  # url_queue (>=5 URLs saved as a product-sorted table) + product_router (cwd -> read-first line); own code, no network
+            import tzauto
+            if _tzl.feature('url_queue'):
+                LIVE[0] = (LIVE[0] + '\n' + tzauto.url_queue(data)).strip()
+            if _tzl.feature('product_router'):
+                LIVE[0] = (LIVE[0] + '\n' + tzauto.product_router(data)).strip()
+        except Exception:
+            _diag('auto', ev)
     claim = ''
     if ev == 'Stop':  # opt-in (unverified_claim): success claimed with no passing check; advice only
         try:

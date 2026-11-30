@@ -59,6 +59,8 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'idle_cost': 1,       # idle past the cache life: show the re-write cost and offer a fresh chat
             'home_cwd': 1,        # chat started in ~: suggest the project folder
             'paste_warn': 1,      # very large pasted prompt
+            'url_queue': 1,       # >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
+            'product_router': 1,  # cwd inside a PRODUCT-MAP product: one line naming its read-first file (tzauto)
             'paste_block': 0,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
             'small_msgs': 1,      # several short prompts in a row: send one full message
             'archive_advice': 1,  # once per chat at a task end: offer the app's auto-archive setting (asks first)

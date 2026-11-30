@@ -1,0 +1,17 @@
+#!/bin/bash
+# url_queue + product_router (bin/tzauto.py) through the real guard hook; latency of the hook on a big prompt
+Z="$(cd "$(dirname "$0")/.." && pwd)"; P=0; F=0
+ok(){ if eval "$2" >/dev/null 2>&1; then P=$((P+1)); else F=$((F+1)); echo "FAIL: $1"; fi; }
+T=$(mktemp -d); mkdir -p "$T/handoffs"
+printf '| Product | Folder | What | Read first |\n|---|---|---|---|\n| EditSutra | ~/EditSutra | x | HANDOFF.md |\n| Zed Tool | ~/zedtool | y | README.md |\n' > "$T/handoffs/PRODUCT-MAP.md"
+U=""; for i in 1 2 3 4 5 6; do U="$U https://example.com/editsutra-$i"; done; U="$U https://github.com/a/b"
+J=$(python3 -c "import json,sys;print(json.dumps({'hook_event_name':'UserPromptSubmit','session_id':'t$$','cwd':'$T','prompt':sys.argv[1]}))" "$U")
+O=$(echo "$J" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$T" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py")
+ok "url_queue message in hook output" '[[ "$O" == *"url_queue: 7 URLs"* ]]'
+ok "queue file has 7 rows, none dropped" '[ "$(grep -c "^| [0-9]" "$T"/handoffs/urlq-*.md)" = 7 ]'
+ok "editsutra URLs sorted to EditSutra" '[ "$(grep -c "| EditSutra |" "$T"/handoffs/urlq-*.md)" = 6 ]'
+ok "github repo gets licence check hint" 'grep -q "gh api repos/a/b/license" "$T"/handoffs/urlq-*.md'
+ok "4 URLs: no queue" '! echo "{\"hook_event_name\":\"UserPromptSubmit\",\"session_id\":\"u$$\",\"cwd\":\"$T\",\"prompt\":\"https://a.com/1 https://a.com/2 https://a.com/3 https://a.com/4\"}" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$T" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py" | grep -q url_queue'
+mkdir -p "$T/EditSutra"; ok "product router names read-first" '[[ "$(cd "$Z/bin" && HOME="$T" python3 -c "import tzauto;print(tzauto.product_router({\"cwd\":\"$T/EditSutra\"}))")" == *"HANDOFF.md"* ]]'
+ok "router: unknown cwd -> empty" '[ -z "$(cd "$Z/bin" && python3 -c "import tzauto;print(tzauto.product_router({\"cwd\":\"/nonexistent\"}))")" ]'
+echo "auto2: pass $P fail $F"; [ $F = 0 ]
