@@ -10,6 +10,8 @@ reg(){ py "u.ROOT='$R';r={'tools':[{'name':'tool','repo':'https://github.com/x/t
 run(){ py "u.ROOT='$R';print(json.dumps(u.check('$R',force=True,test_cmd='$1')))"; }
 st(){ py "u.ROOT='$R';print(u.status())"; }
 # 1 safe update: same major, licence same, no new findings, tests pass -> applied + logged
+reg true; ok "without opt-in a safe update only asks" '[[ "$(run true)" == *"automatic updates are off"* && "$(cat $R/third_party/tool/a.py)" == "v=1" ]]'
+export TZ_FEAT_TOOL_AUTO_UPDATE=1
 reg true; ok "safe update auto-applied" '[[ "$(run true)" == *"auto"* && "$(cat $R/third_party/tool/a.py)" == "v=2" ]]'
 ok "registry pinned to new version" 'grep -q "1.5.0" "$R/catalog/tools.json"'
 ok "log has from/to + licence_unchanged" 'grep -q "\"from\": \"1.2.0\"" "$H/updates.log" && grep -q "\"licence_unchanged\": true" "$H/updates.log"'

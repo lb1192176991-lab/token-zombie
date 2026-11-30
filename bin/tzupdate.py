@@ -240,6 +240,9 @@ def check(root=None, now=None, force=False, test_cmd=None):
                 res.append((e['name'], 'baseline', [], to))
                 continue
             v, why = decide(e, up)
+            from tzlib import feature
+            if v == 'auto' and not feature('tool_auto_update'):  # outside code never runs here unless the owner opted in
+                v, why = 'ask', ['automatic updates are off: applying runs new outside code']
             out = ''
             if v == 'auto':
                 ok, out = apply(e, up, root, test_cmd)

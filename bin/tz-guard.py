@@ -361,6 +361,17 @@ try:
             _diag('delta', ev)
     if ev in ('Stop', 'SessionEnd', 'PreCompact', 'SubagentStop', 'SubagentStart', 'InstructionsLoaded', 'PostCompact') + ('PostToolBatch', 'PreModelSwitch', 'PostModelSwitch', 'WorktreeCreate', 'WorktreeRemove', 'FileChanged'):
         sys.exit(0)
+    if ev == 'PreToolUse':  # tz trap: only acts in a project where decoys were planted; fail open
+        try:
+            import tztrap
+            why = tztrap.hit(data)
+        except Exception:
+            why = ''
+            _diag('trap', ev)
+        if why:
+            emit({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny', 'permissionDecisionReason': why}})
+            _pflush()
+            sys.exit(0)
     if ev == 'PreToolUse':  # policy engine: advice only, fail open, TZ_POLICY=0 disables
         try:
             import tzpolicy

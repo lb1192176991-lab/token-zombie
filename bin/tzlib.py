@@ -68,6 +68,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'subagent_hint': 1,   # prompt asks for bulk reading/searching: one line pointing to a cheap subagent
             'auto_session': 1,    # thresholds + split: handoff written first, then a policy-aware start-session line (tz choice autosession; tzsession)
             'project_map': 1,     # SessionStart: detached incremental refresh of the project map cache (tzgraph); no LLM
+            'tool_auto_update': 0,  # opt-in: apply a passing vendored update without asking (runs new outside code)
             'tool_update': 1,     # SessionStart: daily detached tool-version check; safe auto-update with rollback, else one tz choice (tzupdate)
             'paste_block': 1,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
             'small_msgs': 1,      # several short prompts in a row: send one full message

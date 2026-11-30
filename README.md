@@ -6,7 +6,7 @@
 
 <p align="center">Claude Code token optimization: context management, usage tracking and session handoff in one local plugin.</p>
 
-<p align="center"><a href="NOTICE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT for third-party open-source parts and earlier releases"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SUTRA%20INTELLIGENCE-NC-orange.svg" alt="SUTRA INTELLIGENCE originals: NC = non-commercial use only"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/Windows-beta-0078D6?logo=windows" alt="Windows (beta)"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/macOS-ok-000000?logo=apple" alt="macOS"></a> <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-built%20on-D97757" alt="Built on Claude Code"></a> <a href="https://github.com/rishavm713-create/token-zombie/stargazers"><img src="https://img.shields.io/github/stars/rishavm713-create/token-zombie?style=social" alt="Stars"></a> <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Frishavm713-create.github.io%2Ftoken-zombie%2Fclones-badge.json" alt="Git clones"></p>
+<p align="center"><a href="NOTICE"><img src="https://img.shields.io/badge/Third--party%20parts-own%20licences-green.svg" alt="Third-party open-source parts keep their own licences; earlier releases stay MIT"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SUTRA%20INTELLIGENCE-NC-orange.svg" alt="SUTRA INTELLIGENCE originals: NC = non-commercial use only"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/Windows-beta-0078D6?logo=windows" alt="Windows (beta)"></a> <a href="docs/COMPAT.md"><img src="https://img.shields.io/badge/macOS-ok-000000?logo=apple" alt="macOS"></a> <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-built%20on-D97757" alt="Built on Claude Code"></a> <a href="https://github.com/rishavm713-create/token-zombie/stargazers"><img src="https://img.shields.io/github/stars/rishavm713-create/token-zombie?style=social" alt="Stars"></a> <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Frishavm713-create.github.io%2Ftoken-zombie%2Fclones-badge.json" alt="Git clones"></p>
 
 ## 🚀 Install (30 seconds)
 
@@ -197,6 +197,6 @@ TOKEN ZOMBIE runs on open-source parts plus SUTRA originals. [SUTRA INTELLIGENCE
 
 ## 📚 Learn more
 
-🌐 [Website](https://rishavm713-create.github.io/token-zombie/) · 📖 [Full guide](docs/REFERENCE.md) · ✅ [Test evidence](docs/TEST_EVIDENCE.md) · 🔐 [Security](.github/SECURITY.md) · 🤝 [Contribute](.github/CONTRIBUTING.md)
+🌐 [Website](https://rishavm713-create.github.io/token-zombie/) · 📖 [Full guide](docs/REFERENCE.md) · ✅ [Test evidence](docs/TEST_EVIDENCE.md) · 🔐 [Security](.github/SECURITY.md) · 🕶️ [Privacy](PRIVACY.md) · 📄 [Terms](TERMS.md) · 🤝 [Contribute](.github/CONTRIBUTING.md)
 
 A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · 🌐 [Portfolio](https://rishavm713-create.github.io/) · ✂️ [EditSutra](https://editsutra.github.io/)

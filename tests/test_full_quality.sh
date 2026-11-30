@@ -28,7 +28,7 @@ O=$(tz rework --tests "$R" --cmd "true"); ok "rework --tests: passing run" '[ $?
 printf 'FAILED tests/test_x.py::test_a - assert 1\n2 failed, 5 passed\nTraceback (most recent call last):\n' > "$T/log.txt"
 O=$(tz rework --tests --log "$T/log.txt"); ok "rework --tests: parses saved log" '[[ $O == *"2 failed"* && $O == *"tests/test_x.py::test_a"* ]]'
 # security
-S="$T/sec"; mkdir -p "$S"; printf 'import os\nKEY="AKIAIOSFODNN7EXAMPLE"\neval(input())\nos.chmod("f",0o777)\n' > "$S/a.py"
+S="$T/sec"; mkdir -p "$S"; printf 'import os\nKEY="AKIA''IOSFODNN7EXAMPLE"\neval(input())\nos.chmod("f",0o777)\n' > "$S/a.py"
 O=$(tz security "$S"); rc=$?
 ok "security: hardcoded secret -> RED with file:line" '[ $rc = 1 ] && [[ $O == RED* && $O == *"a.py:2: hardcoded secret"* ]]'
 ok "security: eval + chmod 777 flagged" '[[ $O == *"a.py:3: dangerous call"* && $O == *"a.py:4: risky permission"* ]]'

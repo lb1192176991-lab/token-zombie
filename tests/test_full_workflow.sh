@@ -41,7 +41,7 @@ o=$(tz pr check --run-tests); rc=$?
 ok "pr check READY on complete project" '[ $rc -eq 0 ] && [[ $o == *"READY for delivery"* && $o == *"1.2.3"* && $o == *"tests passing"* ]]'
 echo dirty >> a.py
 ok "dirty tree not ready" '! tz pr check >/dev/null && tz pr check | grep -q "clean tree"'
-G checkout -q a.py; echo 'key = "AKIAABCDEFGHIJKLMNOP"' > cfg.py; G add .; G commit -qm cfg
+G checkout -q a.py; echo 'key = "AKIA''ABCDEFGHIJKLMNOP"' > cfg.py; G add .; G commit -qm cfg
 o=$(tz pr check)
 ok "secret detected, not ready" '[[ $o == *"possible secret in cfg.py"* && $o == *"NOT READY"* ]]'
 printf '#!/bin/bash\nexit 1\n' > tests/run_all.sh; git rm -q cfg.py; G commit -qam fail

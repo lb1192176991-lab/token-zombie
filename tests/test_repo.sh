@@ -29,7 +29,7 @@ assert p["name"]==m["name"]==m["plugins"][0]["name"]
 assert "claude plugin marketplace add rishavm713-create/%s" % m["name"] in r
 assert "claude plugin install %s@%s" % (p["name"],m["name"]) in r
 PY'
-ok "plugin.json license MIT" 'python3 -c "import json;assert json.load(open(\".claude-plugin/plugin.json\"))[\"license\"]==\"MIT\""'
+ok "package and plugin point at LICENSE (two licences), not MIT" 'python3 -c "import json;assert all(json.load(open(f))[\"license\"]==\"SEE LICENSE IN LICENSE\" for f in (\".claude-plugin/plugin.json\",\"package.json\"))"'
 ok "README images exist" 'python3 - <<PY
 import re,os
 r=open("README.md").read(); imgs=re.findall(r"(?:\]\(|src=\")(docs/img/[^)\"]+\.(?:png|svg))",r)

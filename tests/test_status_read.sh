@@ -76,7 +76,7 @@ echo 'not json' | HOME="$H" python3 "$Z/bin/tz-guard.py" >/dev/null 2>&1; rc=$?
 ok "bad stdin: guard exits 0, logs guard error" '[ $rc = 0 ] && grep -q "guard ev=? JSONDecodeError" "$LOG"'
 python3 -c "open('$LOG','w').write('x'*70000+'\n')"; echo 'not json' | HOME="$H" python3 "$Z/bin/tz-guard.py" >/dev/null 2>&1
 ok "log stays bounded" '[ $(wc -c <"$LOG") -lt 40000 ] && tail -1 "$LOG" | grep -q JSONDecodeError'
-rm -f "$LOG"; printf 'def on_event(d):\n    raise ValueError("key sk-ant-abcdefghijklmnopqrstuvwxyz0123 line %%r" %% open(d["transcript_path"]).read())\n' > "$T/badbin/tzsup.py"
+rm -f "$LOG"; printf 'def on_event(d):\n    raise ValueError("key sk-ant-abcdefgh''ijklmnopqrstuvwxyz0123 line %%r" %% open(d["transcript_path"]).read())\n' > "$T/badbin/tzsup.py"
 echo "$ev" | HOME="$H" python3 "$T/badbin/tz-guard.py" >/dev/null 2>&1
 ok "secret-bearing message redacted: no key, no transcript text, type kept" 'grep -q "ValueError: key <redacted> line" "$LOG" && ! grep -q -E "TOPSECRET|sk-ant|abcdefghij" "$LOG"'
 rm -f "$LOG"; for e in UserPromptSubmit PreToolUse PostToolUse Stop PreCompact SessionEnd; do
