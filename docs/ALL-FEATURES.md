@@ -4,7 +4,7 @@
 
 ## What is new in this release
 
-TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The board lists 77 features (`tz features`); the commands below exist in `tz help`.
+TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The board lists 77 features and marks each done or partial (`tz features`); the commands below exist in `tz help`.
 
 | Group | Command | What it does |
 |---|---|---|
@@ -32,7 +32,10 @@ TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The 
 - 🌐 **Web research filter:** `tz web fetch URL --q "question"` fetches a page once (15 min cache) and keeps only the passages that answer it.
 - 🔍 **Honest numbers:** measured or estimated, always labelled.
 
-## 🧩 All 73 things it does
+## 🧩 All 77 listed features
+
+Not every one is finished. On the author's Mac, `tz features` reported 45 done, 32 partial and 0 missing (2026-11-30). Run it to see which is which.
+
 
 <details><summary>Show the full list</summary>
 
