@@ -1,3 +1,21 @@
+TOKEN ZOMBIE
+A SUTRA INTELLIGENCE product.
+Copyright 2026 Rishav Mishra
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+SUTRA INTELLIGENCE is the original work that makes the open-source parts work
+as one system: its design, glue code, selection and fine-tuning. Credit for it
+goes to SUTRA INTELLIGENCE and Rishav Mishra.
+
+The names TOKEN ZOMBIE and SUTRA INTELLIGENCE and their logos are not licensed
+as trademarks (see section 6 of the licence).
+
+Third-party parts, listed below and in third_party/, keep their own licences and
+copyright holders. Copies of earlier releases published under the MIT licence
+(docs/legal/LICENSE-MIT-earlier-releases) remain under MIT for those who
+received them.
+
+----------------------------------------------------------------------
 TOKEN ZOMBIE third-party notices
 
 cc-safety-net (https://github.com/kenryu42/cc-safety-net), MIT licence

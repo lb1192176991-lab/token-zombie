@@ -7,7 +7,7 @@
     "url": "https://github.com/rishavm713-create"
   },
   "types": "./types/index.d.ts",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
   "dependencies": [
     "tz-assumption-check",
     "tz-auto-prompter",

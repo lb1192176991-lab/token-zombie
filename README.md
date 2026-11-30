@@ -4,9 +4,11 @@
 
 <p align="center">Long output gets trimmed. Your place gets saved. You get a warning before a chat grows too big.</p>
 
-<p align="center"><b>Free for personal use</b> · Runs on your computer · No telemetry</p>
+<p align="center"><b>Open source (Apache 2.0)</b> · Runs on your computer · No telemetry</p>
 
 <p align="center"><a href="#install">Install</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
+
+<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch-poster.jpg" width="820" alt="Watch the 41-second TOKEN ZOMBIE video"></a><br><a href="https://rishavm713-create.github.io/token-zombie/#video">▶ Watch the 41-second video</a></p>
 
 ![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
 
@@ -110,7 +112,7 @@ This removes the plugin. To delete its saved data too, follow the [privacy notic
 
 ## Licence
 
-There are two. **SUTRA INTELLIGENCE**, the original work here, is free for personal, non-commercial use; commercial use needs a written licence. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](docs/legal/TERMS.md).
+TOKEN ZOMBIE is open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](docs/legal/TERMS.md).
 
 ## More
 

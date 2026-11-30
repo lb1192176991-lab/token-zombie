@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- Licence: TOKEN ZOMBIE is now open source under Apache 2.0, with SUTRA INTELLIGENCE credit kept in NOTICE.
 - Windows: the re-read cache now skips secret files such as `.env` and `id_rsa` (it only matched `/` paths); smoke runs now delete their temp folders; a new chat reads the newest handoff note, not `MASTER.md` or `STATE.md`.
 - Fix: the bar showed a turn's summed usage as chat size, and counted the next smaller turn as tokens saved. It now reads the latest request's real size, refreshed every 5 seconds.
 - Bar: `Without TZ`, `Used` and `Tokens saved` with the share of use cut (last 24 h; Used is measured, the other two are estimates). Removed the "New chat · saved" label and the duplicate "Next msg" number.

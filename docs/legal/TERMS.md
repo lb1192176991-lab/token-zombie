@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-30. Draft by the author; it has not had formal legal review.
 
-1. **Licence.** [LICENSE](../../LICENSE) governs your use. SUTRA INTELLIGENCE, the author's original work, is free for personal, non-commercial use; commercial use needs a written licence. Third-party parts keep their own licences (see [NOTICE](../../NOTICE) and `third_party/`). Earlier MIT releases stay MIT. If these terms and LICENSE disagree, LICENSE applies.
+1. **Licence.** TOKEN ZOMBIE is licensed under the Apache License 2.0; see [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE). Third-party parts keep their own licences (see `third_party/`). Earlier MIT releases stay MIT. If these terms and LICENSE disagree, LICENSE applies.
 2. **It runs commands.** TZ installs hooks and tools that read your files and chat logs, change some command output, block or warn about some actions, and run commands on your computer. Review what it does before you use it, and keep backups.
 3. **Safety checks are not a guarantee.** Warnings and blocks for risky commands or secrets can miss things or be wrong. You remain responsible for what runs on your computer.
 4. **No promised savings.** Token and cost figures are measurements or estimates, as labelled. Results vary, and no saving is promised.

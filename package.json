@@ -2,7 +2,7 @@
   "name": "token-zombie",
   "version": "2.1.0",
   "description": "Stop paying for tokens Claude Code wastes. Local-first token tracking, trimming and handoffs.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
   "author": "Rishav Mishra",
   "repository": { "type": "git", "url": "git+https://github.com/rishavm713-create/token-zombie.git" },
   "homepage": "https://rishavm713-create.github.io/token-zombie/",

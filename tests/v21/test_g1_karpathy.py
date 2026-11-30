@@ -90,6 +90,7 @@ def git(*x):
 
 
 git('init', '-q')
+git('config', 'core.autocrlf', 'false'); git('config', 'core.symlinks', 'true')  # Windows Git rewrites line endings and links by default; this test compares bytes
 w(os.path.join(repo, 'app.txt'), 'ok\n')
 w(os.path.join(repo, 'user.txt'), 'v1\n')
 w(os.path.join(repo, 'run.sh'), '#!/bin/sh\n', 0o755)
