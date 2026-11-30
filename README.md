@@ -1,6 +1,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="420" alt="TOKEN ZOMBIE"></picture></p>
 
-<h1 align="center">Waste less of your Claude Code limit.</h1>
+<h1 align="center">Stop paying for tokens Claude Code wastes.</h1>
 
 <p align="center">Long output gets trimmed. Your place gets saved. You get a warning before a chat grows too big.</p>
 
