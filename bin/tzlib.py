@@ -61,7 +61,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'paste_warn': 1,      # very large pasted prompt
             'url_queue': 1,       # >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
             'product_router': 1,  # cwd inside a PRODUCT-MAP product: one line naming its read-first file (tzauto)
-            'paste_block': 0,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
+            'paste_block': 1,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
             'small_msgs': 1,      # several short prompts in a row: send one full message
             'archive_advice': 1,  # once per chat at a task end: offer the app's auto-archive setting (asks first)
             'model_advice': 1,    # mechanical task on a big model
@@ -80,7 +80,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'custom_rules': 0,    # opt-in: user rulebooks (tzrules)
             # v2.1 group 2 repo ports: all opt-in (they block or add context / change output)
             'git_guard': 0,        # BLOCKS risky git commands on PreToolUse (tzgitguard)
-            'unverified_claim': 0, # Stop: one advice line when success is claimed with no passing check (tzclaim)
+            'unverified_claim': 1, # Stop: one advice line when success is claimed with no passing check (tzclaim)
             'micro_skills': 0,     # facts learned from repeated failures, added at SessionStart (tzfacts)
             'rtk_filters': 0,      # extra per-command output filters in tzcrush (tzrtk)
             # v2.1 group 3 ports; blocking, recording and injecting ones are opt-in

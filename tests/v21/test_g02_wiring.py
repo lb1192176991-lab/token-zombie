@@ -24,14 +24,16 @@ with open(tp, 'w') as f:
     f.write(json.dumps({'type': 'user', 'uuid': 'u1', 'message': {'role': 'user', 'content': 'fix it'}}) + '\n')
 stop = {'hook_event_name': 'Stop', 'session_id': 'g2w', 'transcript_path': tp, 'cwd': home,
         'last_assistant_message': 'All tests pass now.'}
-ok('unverified_claim off by default', 'systemMessage' not in out(stop) or 'claim' not in out(stop).lower())
-ok('unverified_claim on: Stop advice emitted', 'systemMessage' in out(stop, {'TZ_FEAT_UNVERIFIED_CLAIM': '1'}))
+ok('unverified_claim can be turned off', 'claim' not in out(stop, {'TZ_FEAT_UNVERIFIED_CLAIM': '0'}).lower())
+stop2 = dict(stop, session_id='g2w2')
+ok('unverified_claim on by default: Stop advice emitted', 'systemMessage' in out(stop2))
 
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'bin'))
 import tzlib
-for n in ('git_guard', 'unverified_claim', 'micro_skills', 'rtk_filters'):
+for n in ('git_guard', 'micro_skills', 'rtk_filters'):
     ok(n + ' registered, default off', tzlib.FEATURES.get(n) == 0)
+ok('unverified_claim registered, default on', tzlib.FEATURES.get('unverified_claim') == 1)
 for fn, name in (('tz-guard.py', 'tzfacts.session_end'), ('tz-start.py', 'tzfacts.session_start')):
     ok(name + ' called by ' + fn, name in open(os.path.join(os.path.dirname(__file__), '..', '..', 'bin', fn)).read())
 done()
