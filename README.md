@@ -26,6 +26,24 @@ claude plugin install token-zombie@token-zombie
 
 **Our guarantee:** if it does not save you tokens, remove it in one command (`/plugin uninstall token-zombie`) and you have lost nothing.
 
+## What is new in this release
+
+TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The board lists 77 features (`tz features`); the commands below exist in `tz help`.
+
+| Group | Command | What it does |
+|---|---|---|
+| Tokens | `tz web fetch URL --q "question"` | Web page in, only the passages that answer the question out; full text saved, `tz recall` gets it back |
+| Tokens | `tz graph q WORDS` | Project map built once, refreshed for changed files only (no LLM) |
+| Tokens | `tz tasks` | Context growth per task |
+| Coding | `tz diffcheck` | Dead or duplicate code, unused imports, secrets in added lines, oversized diffs; shortcuts logged to `handoffs/DEBT.md` (`tz debt`) |
+| Coding | `tz level`, `tz delegate`, `tz findway`, `tz buildflow` | Write-less levels, Opus plans / Sonnet builds / Haiku bulk, workaround search, build-first plan |
+| Speed | `tz sessions plan "A" "B"` | Independent tasks grouped by files, at most 4 in parallel |
+| Automation | `tz update` | Tool version check once a day, safe auto-update with rollback, otherwise asks in chat |
+| Automation | automatic handoff at 60k/100k tokens | Handoff written first; fresh sessions follow your `tz choice autosession` answer |
+| Automation | `tz loopguard status`, `tz gate` | Loop guard counters; release gate record |
+
+**Proof:** savings are not yet measured end to end with `tz ab`; the only numbers here come from free local measures (for example `tests/measure_graph.sh`) and say what they measured. **Requirements:** Claude Code, Python 3. **Licence:** the TOKEN ZOMBIE glue code is under the SUTRA non-commercial licence; earlier releases and third-party parts are MIT/Apache with credits in `NOTICE`. See `LICENSE`, `LICENSE-MIT-earlier-releases` and `NOTICE`.
+
 ![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
 
 ## 🤔 What do I get?
