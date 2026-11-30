@@ -233,8 +233,13 @@ def check(root=None, now=None, force=False, test_cmd=None):
                 off += 1
                 continue
             seen += 1
-            v, why = decide(e, up)
             to = up.get('version') or up.get('commit') or ''
+            if to and not e.get('version') and not e.get('commit') and e.get('kind') != 'vendored':
+                e['version'] = to  # first sighting of a copied/clean-room source: record it as the baseline, ask nothing; later changes get a diff offer
+                _log({'what': e['name'], 'from': '-', 'to': to, 'licence_unchanged': True, 'result': 'baseline recorded'})
+                res.append((e['name'], 'baseline', [], to))
+                continue
+            v, why = decide(e, up)
             out = ''
             if v == 'auto':
                 ok, out = apply(e, up, root, test_cmd)

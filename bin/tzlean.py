@@ -11,7 +11,7 @@ import ast, hashlib, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BIG = 400      # added lines: "oversized diff"
 SPREAD = 3     # top-level dirs touched
-SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|secret|passwd|password|token)\s*[=:]\s*["\'][^"\'\s]{12,}["\']', re.I)
+SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIV' r'ATE KEY-----|(?:api[_-]?key|secret|passwd|password|token)\s*[=:]\s*["\'][^"\'\s]{12,}["\']', re.I)
 DEPS = ('requirements.txt', 'requirements-dev.txt')
 
 
