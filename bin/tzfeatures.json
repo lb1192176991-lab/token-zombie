@@ -513,6 +513,27 @@
 [
 "74",
 "Execute",
+"Impossible-looking task: list workarounds, ask owner",
+"D",
+"findway*"
+],
+[
+"75",
+"Execute",
+"Build-first plan: parts, parallel groups, one final test",
+"D",
+"buildflow*"
+],
+[
+"76",
+"Meta",
+"Legal + security release gate record (code only; refuses push after v1)",
+"P",
+"gate release*"
+],
+[
+"77",
+"Execute",
 "Loop guard: stop repeated calls, errors, retry storms, runaway subagents; ask the owner",
 "P",
 "loopguard*"

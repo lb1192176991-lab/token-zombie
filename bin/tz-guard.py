@@ -629,6 +629,13 @@ try:
                     hint = (hint + ' ' if hint else '') + 'TOKEN ZOMBIE (suggestion): coding task: follow tz code (plan, build all first, test once, review the diff, simplify, ship after owner OK; best skill per phase).'
             except Exception:
                 _diag('code', ev)
+            try:  # plan usage near the limit: handoff first, finish the step, continue after reset (tzsession.limit_line)
+                import tzsession
+                ll = tzsession.limit_line(data)
+                if ll:
+                    hint = (hint + ' ' if hint else '') + ll
+            except Exception:
+                _diag('limit', ev)
             if hint:
                 emit(({'hookSpecificOutput': {'hookEventName': ev, 'additionalContext': hint}}))
             sys.exit(0)
@@ -640,6 +647,7 @@ try:
         try:  # auto handoff + standing-permission session start (tzsession); replaces the generic line when it fires
             import tzsession
             msg = tzsession.size_line(data, k) or msg
+            msg = ' '.join(x for x in (msg, tzsession.compact_line(data, k)) if x)
         except Exception:
             _diag('session', ev)
         if cont:

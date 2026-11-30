@@ -150,7 +150,10 @@ claude plugin install token-zombie@token-zombie
 71. Model delegation rule: `tz delegate` (Opus plans, Sonnet executes, Haiku bulk)
 72. Markdown rule files that warn or block: `tz hookify new|list|test|on|off` (enforcement needs the hook snippet in docs/HOOK-SNIPPETS.md)
 73. Bounded repeat-until-done loop: `tz ralph start|status|cancel` (needs the Stop hook snippet)
-74. Loop guard (stops repeated calls/errors, retry storms, runaway subagents, then asks you): `tz loopguard status|reset|check` (needs the PostToolUse hook snippet)
+74. Impossible-looking task: `tz findway ask "TASK" "BLOCKER"` lists workarounds and asks you which to take (rule in the lean rules)
+75. Build first, test once: `tz buildflow plan --test CMD --part "name:files[:after=x]"`, then `show|done|test`; refuses two writers on one file
+76. Legal + security release record: `tz gate release run|record|list|status|require` (27 security items + licence/NOTICE/privacy/terms flags, not legal advice; first push exempt via `tz gate release exempt`; pre-push hook snippet in docs/HOOK-SNIPPETS.md)
+77. Loop guard (stops repeated calls/errors, retry storms, runaway subagents, then asks you): `tz loopguard status|reset|check` (needs the PostToolUse hook snippet)
 
 </details>
 

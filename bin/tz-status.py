@@ -139,6 +139,12 @@ pct = grow * 100 // LIMIT if LIMIT else 0
 color = '32' if pct < 70 else '33' if pct < 100 else '31'
 # plan limits, if this Claude Code passes them to the statusline (newer versions: rate_limits)
 rl = data.get('rate_limits') or {}
+try:  # keep the last plan-limit reading for the prompt hook (tzsession.limit_line); statusline is the only place Claude Code passes it
+    if rl:
+        import json as _j; _d = os.path.expanduser('~/.claude/token-zombie'); os.makedirs(_d, exist_ok=True)
+        open(os.path.join(_d, 'ratelimits.json'), 'w').write(_j.dumps(dict(rl, _ts=time.time())))
+except Exception:
+    pass
 from tzlib import cfg
 
 

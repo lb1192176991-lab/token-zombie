@@ -50,8 +50,34 @@ def profile(prompt, r=None):
     return dict(model=r['model'], read_limit=reads, agents=agents, skill_pack=packs, why=why, basis='EST')
 
 
+# Phase -> model (owner policy): Opus decides/plans, Sonnet executes, Haiku repeated/bulk work, advisor only for hard steps. Advice only.
+PHASES = [('decide/plan', 'opus', 'architecture, scope, trade-offs, the plan; once per task'),
+          ('execute', 'sonnet', 'build, edit, debug, test: the default for the main chat'),
+          ('repeat/bulk', 'haiku', 'search, listings, renames, summaries, the same step over many files (subagent model: "haiku")'),
+          ('hard step', 'advisor', 'only: a design fork, the same error twice, a multi-file build, before declaring a big task done')]
+
+
+def phases():
+    return '\n'.join(f'  {n:12} -> {m:8} {w}' for n, m, w in PHASES)
+
+
+def limit_state(now=None, path=None):
+    """Plan usage from the last statusline reading: (pct, 'ok|warn|stop', resets text). ('', ...) when none or older than 30 min."""
+    import tzusage
+    try:
+        rl = json.load(open(path or os.path.expanduser('~/.claude/token-zombie/ratelimits.json')))
+        if (now or time.time()) - rl.get('_ts', 0) > 1800:
+            return 0, 'unknown', ''
+        lims = tzusage.limits(rl)
+        return max([l['pct'] for l in lims] or [0]), tzusage.state(0, lims), ', '.join(f"{l['name']} resets {l['reset']}" for l in lims if l['reset'])
+    except Exception:
+        return 0, 'unknown', ''
+
+
 RULES = '''<!-- TZ-MODEL-RULES -->
 # Model choice per task (written by `tz route --write`, advice for Claude, edit freely)
+- Phases: opus decides/plans once, sonnet executes, haiku does repeated/bulk steps as a subagent, the advisor only for hard steps (tz route phases).
+- Near the plan limit (tz warns): the handoff is written first; finish the step, then continue in a fresh chat after the reset.
 - Pick the cheapest model that can do the task; say which one you use and why in one line.
 - haiku: bulk reading, grep/summaries, lists, renames, one-line fixes (use as a subagent: Agent tool `model: "haiku"`).
 - sonnet: normal implementation, debugging, tests, reviews, multi-file edits. Default for the main chat.
@@ -71,6 +97,8 @@ def write_rules(path):
 
 
 def main(argv):
+    if argv[:1] == ['phases']:
+        print('model per phase [advice]:\n' + phases()); return 0
     if '--write' in argv:
         i = argv.index('--write'); tgt = argv[i + 1] if len(argv) > i + 1 and not argv[i + 1].startswith('--') else 'CLAUDE.md'
         if '--yes' not in argv:

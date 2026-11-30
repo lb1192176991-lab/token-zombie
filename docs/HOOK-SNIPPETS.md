@@ -43,8 +43,22 @@ if reason:
 ```
 Loop starts only by `tz ralph start "PROMPT" --max N [--promise TEXT]`; ask the owner first (tz-loop skill). Always bounded (default max 10).
 
+## 4. release gate before push (PreToolUse on Bash; owner of hooks/ wires it)
+Refuse `git push` after v1 unless the gate record passes (the first push is exempt: `tz gate release exempt "first push"`):
+```python
+import re, subprocess
+if tool == 'Bash' and re.search(r'\bgit\s+push\b', ti.get('command', '')):
+    r = subprocess.run(['python3', os.path.join(BIN, 'tz'), 'gate', 'release', 'require'], cwd=cwd, capture_output=True, text=True)
+    if r.returncode:
+        # deny: permissionDecision "deny", permissionDecisionReason = r.stderr.strip()
+        pass
+```
+
+## 5. findway / buildflow rule text
+Both rules are already in the lean rules (bin/tz-start.py LEAN). Optional one-liners for a hook: `tz findway rule`, `tz buildflow rule`. On a blocker the hook may append `tz findway ask "TASK" "BLOCKER"` output (one AskUserQuestion line; answered once per key).
+
 ## loop guard
-PostToolUse hook (all tools; hooks/ owner adds it). Feature 74, `bin/tzloopguard.py`. Adds one instruction line when a loop is detected (same call x4, same error x3, 5 of last 6 calls failing, 10 calls with nothing new, 6 subagents in 10 min); fails open.
+PostToolUse hook (all tools; hooks/ owner adds it). Feature 77, `bin/tzloopguard.py`. Adds one instruction line when a loop is detected (same call x4, same error x3, 5 of last 6 calls failing, 10 calls with nothing new, 6 subagents in 10 min); fails open.
 ```json
 {"matcher": "*", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-loopguard-hook.py"}]}
 ```

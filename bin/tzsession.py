@@ -114,6 +114,40 @@ def size_line(data, k):
         return ''
 
 
+def limit_line(data):
+    """'' unless plan usage (last statusline reading) is at plan_warn or more; then the handoff is written FIRST and ONE line says finish the step, hand off before the limit. Once per 10-point band per chat."""
+    try:
+        from tzlib import feature
+        import tzroute
+        if not feature('auto_session'):
+            return ''
+        pct, st, rs = tzroute.limit_state()
+        if st not in ('warn', 'stop') or not _stamp((data.get('session_id') or 'x') + 'L', pct // 10):
+            return ''
+        p = handoff(data.get('cwd') or os.getcwd(), re.sub(r'\s+', ' ', data.get('prompt') or '')[:140])
+        return ('TOKEN ZOMBIE: plan usage %d%% (%s)%s. Handoff written first: %s. Finish only the active step; no new subagents or big reads. '
+                'Then end this chat with "continue after the reset: read %s and run tz resume"%s. tz cannot bypass provider limits.'
+                % (pct, 'STOP zone' if st == 'stop' else 'near the limit', ' [' + rs + ']' if rs else '', p, p,
+                   '; Haiku/Sonnet only until then (/model sonnet)' if st == 'warn' else ''))
+    except Exception:
+        return ''
+
+
+COMPACT_K = 500
+
+
+def compact_line(data, k):
+    """'' below 500k tokens; above it once per chat: compact only when the task is DONE and reported (never mid-task). Auto-compact window is 500000 (CLAUDE_CODE_AUTO_COMPACT_WINDOW)."""
+    try:
+        from tzlib import feature
+        if not feature('auto_session') or k < COMPACT_K or not _stamp((data.get('session_id') or 'x') + 'C', 1):
+            return ''
+        return ('TOKEN ZOMBIE: chat is %dk tokens (auto-compact at 500k). Do NOT stop mid-task. When the task is finished and reported, say once: '
+                '"Type /compact now" (or run `tz compact` for the continuation note first); a new task goes to a fresh chat.' % k)
+    except Exception:
+        return ''
+
+
 PATH = re.compile(r'(?<![\w/.])((?:[\w.-]+/)*[\w.-]+\.(?:py|js|ts|tsx|jsx|sh|md|json|css|html|rs|go|swift))\b')
 
 
