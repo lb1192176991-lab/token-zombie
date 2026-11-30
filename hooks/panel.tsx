@@ -15,8 +15,6 @@ const zombie = (Text: any, bold = false) => 'ZOMBIE'.split('').map((c, i) => <Te
 const MODE_COLOR: Record<string, string | undefined> = { off: undefined, lite: '#5ad1ff', full: '#7cfc00', ultra: '#ff8a1f' }
 const TAGLINE = 'MAKE EVERY SINGLE TOKEN COUNT.'
 // sounds/mode-*.wav come from bin/tzsfx.py; never block or fail a mode switch on audio
-const groan = ($: any) => void $.audio.play({ asset: 'sounds/groan.wav' }, { gain: 0.7 }).catch(() => {})
-const sfx = ($: any, m: string) => void $.audio.play({ asset: `sounds/mode-${m}.wav` }, { gain: 0.6 }).catch(() => {})
 
 const ST = { plugin: 'token-zombie', key: 'stats' } as const
 const FI = { plugin: 'token-zombie', key: 'files' } as const
@@ -347,7 +345,18 @@ export const register: Register = on => {
       // shortcut: the terminal band has no Svg; Image would need a PNG raster of the mascot. Emoji stands in.
       return (
         <Box flexDirection="row" gap={1}>
-          <Text>🧟</Text>
+          <Button
+            key="tz-poke-t"
+            label=" "
+            plain
+            onPress={async () => {
+              const t = await $.clock.now()
+              await update($, scratch, () => t)
+              if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
+            }}
+          >
+            {pose === 'scratch' ? '🧟💢' : vs === 'sleep' ? '🧟💤' : vs === 'excited' ? '🧟✨' : vs === 'alert' ? '🧟⚠️' : '🧟'}
+          </Button>
           <Text bold>
             TOKEN {zombie(Text)}
           </Text>
@@ -366,7 +375,7 @@ export const register: Register = on => {
 
     const { Svg } = $.ui.resolve(e)
     const src = await mascot($, pose)
-    const claws = pose === 'scratch' ? await readOr($, `${$.plugin.root}/assets/zombie-claw.svg`) : ''
+    const claws = ''
     // owner: no gap between head and the border: drop the empty top 60 units of the 260x385 art, same height => zombie ~18% bigger
     const crop = src && src.replace('viewBox="0 0 260 385"', 'viewBox="0 60 260 325"')
     const nextMode = MODES[(MODES.indexOf(f.mode as (typeof MODES)[number]) + 1) % MODES.length]
@@ -408,7 +417,6 @@ export const register: Register = on => {
             label={mode}
             plain
             onPress={async () => {
-              sfx($, nextMode)
               await $.process.run([...PY, `${$.plugin.root}/bin/tz`, 'mode', nextMode], { timeoutMs: 30000 }).catch(() => {})
               await poll($)
             }}
@@ -429,10 +437,9 @@ export const register: Register = on => {
           <Box key="tz-poke-box" position="absolute" top={0} left={1}>
             <Button
               key="tz-poke"
-              label="Poke the zombie"
+              label=" "
               plain
               onPress={async () => {
-                groan($)
                 const t = await $.clock.now() // same clock the render compares against
                 await update($, scratch, () => t)
                 // back to the normal pose after 3 s; the 5 s poll would also do it, this just makes it prompt
@@ -493,7 +500,6 @@ export const register: Register = on => {
         <Box>
           {MODES.map(m =>
             btn(`mode-${m}`, f.mode === m ? `[${m}]` : m, async () => {
-              sfx($, m)
               await run(`mode ${m}`, tz('mode', m), 6)
               await poll($)
             }),

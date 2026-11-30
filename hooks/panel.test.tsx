@@ -144,7 +144,7 @@ test('buttons run the expected argv, copy and compact', async ($, on) => {
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
 
   await ui.press({ plugin: 'token-zombie', key: 'mode-ultra' })
-  expect(clips).toEqual([{ asset: 'sounds/mode-ultra.wav' }])
+  expect(clips).toEqual([])
   const last = () => ran[ran.length - 1]!
   expect(last().slice(0, 1)).toEqual([typeof process !== 'undefined' && (process as { platform?: string }).platform === 'win32' ? 'py' : 'python3'])
   expect(last().slice(-2)).toEqual(['mode', 'ultra'])
@@ -212,7 +212,7 @@ test('slim bar: one row on terminal, no feed, unknowns as dashes', async ($, on)
   await ui.unmount()
 })
 
-test('clicking the mascot plays the groan and shows the scratch pose', async ($, on) => {
+test('clicking the mascot plays no sound and shows the scratch pose', async ($, on) => {
   world(on, { 'zombie-sleep.svg': '<svg>sleep</svg>', 'zombie-scratch.svg': '<svg>scratch</svg>' })
   const clips: any[] = []
   on('audio.play', (_: any, e: any) => {
@@ -223,7 +223,7 @@ test('clicking the mascot plays the groan and shows the scratch pose', async ($,
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
   expect((await ui.find({ type: 'Svg' }))?.props.source).not.toBe('<svg>scratch</svg>')
   await ui.press({ plugin: 'token-zombie', key: 'tz-poke' })
-  expect(clips).toEqual([{ asset: 'sounds/groan.wav' }])
+  expect(clips).toEqual([])
   expect((await ui.find({ type: 'Svg' }))?.props.source).toBe('<svg>scratch</svg>')
   await ui.unmount()
 })
