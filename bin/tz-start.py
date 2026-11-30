@@ -231,7 +231,7 @@ try:
         print(json.dumps({'systemMessage': _vis()}))
     if d.get('source') != 'resume' and os.environ.get('TZ_FRESH_BG') != '0':  # panel's fresh-chat number; detached, never delays start
         import subprocess
-        subprocess.Popen([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import tzopt, tzusage; tzopt.fresh_file(); tzusage.record()',
+        subprocess.Popen([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import tzopt, tzusage; tzopt.fresh_file(); tzusage.record(); import os, tzmemsearch; h = os.path.join(os.getcwd(), "handoffs"); os.path.isdir(h) and tzmemsearch.main(["index", h])',
                           os.path.dirname(os.path.abspath(__file__))], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 except Exception:
     sys.exit(0)
