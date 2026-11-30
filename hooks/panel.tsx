@@ -460,7 +460,7 @@ export const register: Register = on => {
           justifyContent="space-between" // equal space between every item across the whole width
           gap="md"
           paddingLeft={1}
-          paddingRight={3} // room after the mode button so it never sits on the border
+          paddingRight={14} // keeps room for the mode button, which is placed from the right border below
         >
           <Box key="tz-title" flexDirection="row" flexShrink={0}>
             <Box width={10} flexShrink={0} />
@@ -478,9 +478,13 @@ export const register: Register = on => {
               </Text>
             </Box>
           ))}
-          <Text color={dot}>●</Text>
-          {handoff}
-          <Box key="tz-mode-wrap" flexShrink={0} marginRight={2}>
+          {/* the dot and "Not saved" sit close, which leaves clear room before the mode button */}
+          <Box key="tz-dot-handoff" flexDirection="row" alignItems="center" gap={0} flexShrink={0}>
+            <Text color={dot}>●</Text>
+            {handoff}
+          </Box>
+          {/* placed from the right border, so a wide row can never push the mode button onto it */}
+          <Box key="tz-mode-wrap" position="absolute" right={2} top={0} bottom={0} flexDirection="column" justifyContent="center">
           <Button
             key="tz-mode"
             label={mode}
