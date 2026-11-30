@@ -82,7 +82,8 @@ cr = '\n'.join(pad + ['step\rERROR lost?\r100% done'] + pad)
 ok('carriage-return redraw keeps the error segment', 'ERROR lost?' in txt(L.compress(cr)))
 ok('compiler flags are not failures', not L.is_error('gcc -Werror -c main.c') and L.is_error('gcc: error: no input files'))
 
-# --- tzcrush routing: off until the feature is on
+# --- tzcrush routing: off until the feature is on (these cases test the tzlogc route, so rtk_filters is off for them)
+os.environ['TZ_FEAT_RTK_FILTERS'] = '0'
 os.environ['TZ_FEAT_LOG_COMPRESS'] = '0'
 ok('feature off keeps old crusher', C.crush(log)[1] != 'buildlog')
 os.environ['TZ_FEAT_LOG_COMPRESS'] = '1'
@@ -122,4 +123,11 @@ blocked = tempfile.mkdtemp()
 open(os.path.join(blocked, '.claude'), 'w').close()  # state dir cannot be created: storing the original fails
 p = subprocess.run([sys.executable, tool, f], capture_output=True, env=dict(env, HOME=blocked, USERPROFILE=blocked))
 ok('store failure prints the original, no marker', p.stdout.replace(b'\r\n', b'\n') == log.encode() and b'tz recall' not in p.stdout)
+# --- rtk_filters on (default): pytest output takes the per-command filter, which must keep every failure and be no bigger than tzlogc
+os.environ['TZ_FEAT_RTK_FILTERS'] = '1'
+rn, rk = C.crush(log)
+ok('rtk on: pytest routed to rtk filter', rk == 'rtk:pytest')
+ok('rtk on: every failing test name kept', all(('test_bad_%d' % i) in rn for i in range(5)) and '10000 passed, 5 failed' in rn)
+ok('rtk on: no bigger than tzlogc', len(rn) <= len(L.compress(log)['text']))
+
 done()

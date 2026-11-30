@@ -82,7 +82,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'git_guard': 0,        # BLOCKS risky git commands on PreToolUse (tzgitguard)
             'unverified_claim': 1, # Stop: one advice line when success is claimed with no passing check (tzclaim)
             'micro_skills': 0,     # facts learned from repeated failures, added at SessionStart (tzfacts)
-            'rtk_filters': 0,      # extra per-command output filters in tzcrush (tzrtk)
+            'rtk_filters': 1,      # extra per-command output filters in tzcrush (tzrtk)
             # v2.1 group 3 ports; blocking, recording and injecting ones are opt-in
             'budget_warn': 1,         # one line when a budget set with `tz budget set` climbs a level (silent with no budget)
             'budget_block': 0,        # BLOCKS new prompts at a budget HARD_STOP (handoff saved first)

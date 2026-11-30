@@ -31,8 +31,9 @@ ok('unverified_claim on by default: Stop advice emitted', 'systemMessage' in out
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'bin'))
 import tzlib
-for n in ('git_guard', 'micro_skills', 'rtk_filters'):
+for n in ('git_guard', 'micro_skills'):
     ok(n + ' registered, default off', tzlib.FEATURES.get(n) == 0)
+ok('rtk_filters registered, default on', tzlib.FEATURES.get('rtk_filters') == 1)
 ok('unverified_claim registered, default on', tzlib.FEATURES.get('unverified_claim') == 1)
 for fn, name in (('tz-guard.py', 'tzfacts.session_end'), ('tz-start.py', 'tzfacts.session_start')):
     ok(name + ' called by ' + fn, name in open(os.path.join(os.path.dirname(__file__), '..', '..', 'bin', fn)).read())
