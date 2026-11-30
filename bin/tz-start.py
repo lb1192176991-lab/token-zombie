@@ -229,6 +229,12 @@ try:
         print(json.dumps(_o))
     elif _vis():
         print(json.dumps({'systemMessage': _vis()}))
+    if d.get('source') == 'startup' and _tzl.feature('project_map') and os.environ.get('TZ_FRESH_BG') != '0':  # project map: changed files only, detached
+        try:
+            import tzgraph
+            tzgraph.start_job(cwd)
+        except Exception:
+            pass
     if d.get('source') == 'startup' and _tzl.feature('tool_update') and os.environ.get('TZ_FRESH_BG') != '0':  # daily tool-version check, detached
         try:
             import tzupdate
