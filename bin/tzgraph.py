@@ -111,7 +111,7 @@ def dup(root, names):
 
 
 def start_job(cwd):
-    if os.path.isdir(os.path.join(cwd, '.git')):
+    if os.path.exists(os.path.join(cwd, '.git')):
         subprocess.Popen([sys.executable, os.path.abspath(__file__), 'refresh', cwd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 

@@ -32,6 +32,6 @@ reg true; echo 2.0.0 > "$U/tool/.tzver"; rm -f "$H/choices.json"; O=$(run true);
 py "r=u.load('$R');e=r['tools'][0];e['kind']='copied';e['copied']=[{'ours':'x','upstream':'a.py'}];u.save(r,'$R')"; rm -f "$H/choices.json"
 O=$(run true); ok "copied code: diff offered, never merged" '[[ "$O" == *"diff"* && "$(cat $R/third_party/tool/a.py)" == "v=1" ]]'
 # 6 offline: no fake dir, no network -> silent, no crash; once-a-day gate
-ok "offline check returns empty" '[ "$(cd $Z/bin && TZ_HOME=$T/h2 python3 -c "import tzupdate as u,os;os.environ.pop(\"TZ_UPDATE_FAKE\",None);u.fetch_real=lambda e:None;print(u.check(force=True))")" = "[]" ]'
+ok "offline check returns empty" '[ "$(cd $Z/bin && TZ_HOME=$T/h2 python3 -c "import tzupdate as u,os;os.environ.pop(\"TZ_UPDATE_FAKE\",None);u.up_real=lambda e:None;print(u.check(force=True))")" = "[]" ]'
 ok "not due right after a check" '[ "$(py "u._put({\"checked\":__import__(\"time\").time()});print(u.due())")" = False ]'
 echo "update: pass $P fail $F"; [ $F = 0 ]

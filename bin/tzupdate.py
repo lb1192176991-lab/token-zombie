@@ -164,7 +164,7 @@ def apply(e, up, root=None, test_cmd=None, tag='auto'):
     return ok, msg
 
 
-def fetch_fake(e):
+def up_fake(e):
     d = os.path.join(os.environ['TZ_UPDATE_FAKE'], e['name'])
     if not os.path.isdir(d):
         return None
@@ -175,7 +175,7 @@ def fetch_fake(e):
     return {'version': v, 'commit': '', 'dir': d}
 
 
-def fetch_real(e):
+def up_real(e):
     """Latest tag via git ls-remote (15 s), shallow clone of it only when it differs from the pin. None offline / on any failure."""
     url = e.get('repo') or ''
     if not url.startswith('https://github.com/') or shutil.which('git') is None:
@@ -197,8 +197,8 @@ def fetch_real(e):
         return None
 
 
-def fetch(e):
-    return fetch_fake(e) if os.environ.get('TZ_UPDATE_FAKE') else fetch_real(e)
+def upstream(e):
+    return up_fake(e) if os.environ.get('TZ_UPDATE_FAKE') else up_real(e)
 
 
 def _state():
@@ -228,7 +228,7 @@ def check(root=None, now=None, force=False, test_cmd=None):
         for e in reg['tools']:
             if not e.get('repo') or e.get('kind') == 'clean-room':
                 continue
-            up = fetch(e)
+            up = upstream(e)
             if up is None:
                 off += 1
                 continue
@@ -341,7 +341,7 @@ def main(argv):
         reg = load()
         for e in reg['tools']:
             if e['name'] == argv[1]:
-                up = fetch(e)
+                up = upstream(e)
                 if not up or not up.get('dir'):
                     print('upstream not reachable'); return 1
                 ok, m = apply(e, up, None, None, 'owner'); save(reg); print(m); return 0 if ok else 1

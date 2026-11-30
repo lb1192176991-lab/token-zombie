@@ -4,7 +4,7 @@
 # source=compact: inject only the continuation note from tz-compact.py.
 import glob, json, os, sys, time
 
-TOP, DAILY, CAP = 15, 30, 2500  # lines, lines, chars
+TOP, DAILY, CAP = 15, 30, 2300  # lines, lines, chars
 # TZ core rules: one compact block merging the useful caveman, ponytail and Karpathy rules plus the owner's CLAUDE.md
 # rules (caveman+ponytail cost ~7.7k chars each chat, ~2k tok per subagent [measured]). Specialist skills stay on demand.
 # Injected only when neither plugin is enabled, so nothing is said twice. Off: config "lean_rules": false.
@@ -13,7 +13,7 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
         'irreversible steps and questions to the owner. Work: match effort to the task; state assumptions when unclear; '
         'read code before editing it; never re-read a file or re-run a call whose result you have; batch independent calls; '
         'keep decisions already made. Code: smallest complete change; show changed lines only, not whole files; reuse the codebase, stdlib and installed deps before '
-        'new code; no unasked features, options or abstractions; touch only what the task needs, match the style, fix root '
+        'new code (`tz graph dup NAME`); write less: no dead code, unused imports, speculative helpers or comments that restate code; prefer deleting to adding; no unasked features, options or abstractions; touch only what the task needs, match the style, fix root '
         'causes; check security and correctness of what you change; test real changes (one small test for new logic) and '
         'loop until it passes. Review, audit and commit skills only on demand. '
         'Reading, searching and bulk-scanning go to a cheap subagent (Agent with model haiku for search, sonnet for analysis); the main chat only wires and checks. '

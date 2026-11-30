@@ -62,6 +62,10 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'url_queue': 1,       # >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
             'decision_capture': 1, # Stop: owner's approval/denial lines of the turn appended to handoffs/YYYY-MM-DD.md (tzauto)
             'product_router': 1,  # cwd inside a PRODUCT-MAP product: one line naming its read-first file (tzauto)
+            'stop_diff_checks': 1, # Stop: dead/duplicate code, unused imports/deps, files spread, oversized diff, shortcut comments -> DEBT.md (tzlean)
+            'autotest': 1,        # false-done: ask once (tz choice) whether to run the project's test command in the background
+            'task_report': 1,     # Stop: tokens this task added to the context (tz tasks)
+            'subagent_hint': 1,   # prompt asks for bulk reading/searching: one line pointing to a cheap subagent
             'project_map': 1,     # SessionStart: detached incremental refresh of the project map cache (tzgraph); no LLM
             'tool_update': 1,     # SessionStart: daily detached tool-version check; safe auto-update with rollback, else one tz choice (tzupdate)
             'paste_block': 1,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md

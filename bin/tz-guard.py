@@ -250,6 +250,8 @@ try:
                 LIVE[0] = (LIVE[0] + '\n' + tzauto.url_queue(data)).strip()
             if _tzl.feature('product_router'):
                 LIVE[0] = (LIVE[0] + '\n' + tzauto.product_router(data)).strip()
+            import tzlean
+            LIVE[0] = (LIVE[0] + '\n' + tzlean.prompt(data, used_tokens(data))).strip()
             if _tzl.feature('tool_update'):  # a waiting tool update: one tz-choice question (update / skip / hold)
                 import tzupdate
                 LIVE[0] = (LIVE[0] + '\n' + tzupdate.ask_line()).strip()
@@ -268,6 +270,12 @@ try:
             claim = tzclaim.stop_advice(data)
         except Exception:
             _diag('claim', ev)
+    if ev == 'Stop' and not data.get('agent_id'):  # lean-code pack: diff checks, DEBT.md, task token report, false-done auto-test (saved for the next prompt)
+        try:
+            import tzlean
+            tzlean.stop(data, claim, used_tokens(data))
+        except Exception:
+            _diag('lean', ev)
     if ev == 'Stop' and claim and not advice('next_task'):
         emit({'systemMessage': claim})
     if ev == 'UserPromptSubmit':  # v2.1 spend budget: opt-in hard stop, then one warning line per level
