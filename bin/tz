@@ -105,6 +105,9 @@ HELP = """tz <command> [args]
   scaffold "IDEA" [--dir D] [--fields a,b]       working SaaS skeleton from templates, 0 tokens, stdlib only
   run "TASK" [--go] [--test CMD]                 one front door: understand to remember, optimized stages
   gate [--test CMD] [--build CMD] [--files a,b]   independent verify of a change: diff, ownership, safe, secrets, tests; status ladder
+  gate release run|record|list|status|require|exempt   legal + security release checklist record for this repo (not legal advice)
+  findway rule|ask "TASK" "BLOCKER"      looks impossible: list workarounds, ask the owner which to take (tz choice)
+  buildflow plan|show|done|test              build plan: parts, parallel groups, ONE final test; build first (syntax), test once
   worker detect|list|default|add|test|run|rm             provider-independent workers: claude, codex, gemini, aider, opencode, local HTTP model
   hw                                             this machine's memory and which local model size fits (estimate)
   stack idea|design|web|off                      turn on the skill packs an idea-to-product build needs
@@ -235,13 +238,16 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb'}
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow'}
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)
         if c == 'scaffold':
             import tzscaffold
             return tzscaffold.main(rest)
+        if c == 'gate' and rest[:1] == ['release']:
+            import tzrelgate
+            return tzrelgate.main(rest[1:])
         if c == 'gate':
             import tzgate
             return tzgate.main(rest)
