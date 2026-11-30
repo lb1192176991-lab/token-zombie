@@ -46,7 +46,7 @@ claude plugin install token-zombie@token-zombie
 - 🧭 **Plans and ships:** `tz code` plans, `tz split` finds parallel work, `tz pr` prepares pull requests.
 - 🔍 **Honest numbers:** measured or estimated, always labelled.
 
-## 🧩 All 69 things it does
+## 🧩 All 73 things it does
 
 <details><summary>Show the full list</summary>
 
@@ -143,8 +143,12 @@ claude plugin install token-zombie@token-zombie
 
 **Meta**
 
-68. Live status board of all 69 (this list)
+68. Live status board of all 73 (this list)
 69. Test that fails if a DONE row has no real command
+70. Write-less intensity levels: `tz level lite|normal|strict`
+71. Model delegation rule: `tz delegate` (Opus plans, Sonnet executes, Haiku bulk)
+72. Markdown rule files that warn or block: `tz hookify new|list|test|on|off` (enforcement needs the hook snippet in docs/HOOK-SNIPPETS.md)
+73. Bounded repeat-until-done loop: `tz ralph start|status|cancel` (needs the Stop hook snippet)
 
 </details>
 
