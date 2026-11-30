@@ -4,7 +4,7 @@ Z="$(cd "$(dirname "$0")/.." && pwd)"; pass=0; fail=0; cd "$Z"
 ok() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
 for f in README.md LICENSE .github/CONTRIBUTING.md .github/SECURITY.md CHANGELOG.md docs/COMPAT.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/config.yml .github/workflows/ci.yml; do
   ok "exists $f" '[ -s "$f" ]'; done
-ok "LICENSE is the SUTRA INTELLIGENCE licence and the earlier MIT text is kept" 'grep -q "SUTRA INTELLIGENCE" LICENSE && grep -q "Permission is hereby granted" docs/legal/LICENSE-MIT-earlier-releases'
+ok "LICENSE is Apache 2.0, NOTICE keeps SUTRA INTELLIGENCE credit, earlier MIT text is kept" 'grep -q "Apache License" LICENSE && grep -q "END OF TERMS AND CONDITIONS" LICENSE && grep -q "SUTRA INTELLIGENCE" NOTICE && grep -q "Permission is hereby granted" docs/legal/LICENSE-MIT-earlier-releases'
 ok "CHANGELOG has 0.3.0" 'grep -q "v0.3.0" CHANGELOG.md'
 ok "COMPAT says EXPERIMENTAL" 'grep -q EXPERIMENTAL docs/COMPAT.md'
 ok "ci runs tests/run_all.sh" 'grep -q "bash tests/run_all.sh" .github/workflows/ci.yml'
@@ -29,7 +29,7 @@ assert p["name"]==m["name"]==m["plugins"][0]["name"]
 assert "claude plugin marketplace add rishavm713-create/%s" % m["name"] in r
 assert "claude plugin install %s@%s" % (p["name"],m["name"]) in r
 PY'
-ok "package and plugin point at LICENSE (two licences), not MIT" 'python3 -c "import json;assert all(json.load(open(f))[\"license\"]==\"SEE LICENSE IN LICENSE\" for f in (\".claude-plugin/plugin.json\",\"package.json\"))"'
+ok "package and plugin say Apache-2.0" 'python3 -c "import json;assert all(json.load(open(f))[\"license\"]==\"Apache-2.0\" for f in (\".claude-plugin/plugin.json\",\"package.json\"))"'
 ok "README images exist" 'python3 - <<PY
 import re,os
 r=open("README.md").read(); imgs=re.findall(r"(?:\]\(|src=\")(docs/img/[^)\"]+\.(?:png|svg))",r)

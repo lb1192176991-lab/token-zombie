@@ -8,7 +8,7 @@ def read(p):
 
 
 ok('README keeps creator attribution', 'Created by [Rishav Mishra]' in read('README.md'))
-ok('LICENSE keeps copyright holder', 'Rishav Mishra' in read('LICENSE'))
+ok('NOTICE keeps copyright holder', 'Copyright 2026 Rishav Mishra' in read('NOTICE'))  # LICENSE stays the unchanged Apache text
 ok('plugin.json author kept', json.loads(read('.claude-plugin/plugin.json'))['author']['name'] == 'Rishav Mishra')
 ok('NOTICE names all group 2 third-party repos', all(r in read('NOTICE') for r in (
     'rtk-ai/rtk', 'microsoft/TokenEconomizer', 'mattpocock/skills', 'obra/superpowers', 'langfuse/langfuse',
