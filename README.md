@@ -12,18 +12,21 @@
 
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
 
-## What you get when you use it
+## What you get, in plain words
 
-| Your problem | What TOKEN ZOMBIE does for you |
+**First, what is a "token"?** Claude reads and writes in small pieces of text called tokens. The more it has to read, the faster you use up your plan or your money. A long chat gets read again at every new step.
+
+TOKEN ZOMBIE is a free add-on for Claude Code. It helps Claude read less of what it doesn't need. You don't need to know how to code to understand what it does:
+
+| Has this happened to you? | How TOKEN ZOMBIE helps |
 |---|---|
-| A test or build dumps pages of output into your chat | **Trims it and keeps the full text**, so you can ask for it back |
-| A long chat gets expensive, because each step sends the earlier chat again | **Helps keep your chat lighter**, with less noise to send again |
-| A chat grows too big before you notice | **Warns you early**, and when Claude starts going in circles |
-| A new chat knows nothing about your task | **Saves your place**, so the next chat can pick it up |
-| Claude is about to run a risky command | **Blocks some destructive commands.** It can miss things |
-| You can't tell which numbers to trust | **Labels them** measured or estimated |
+| Pages of confusing text fill your chat | **It keeps a short version** in the chat and saves the full text, so you can ask for it |
+| Your chat gets very long and uses up your limit | **It helps keep the chat smaller** |
+| You don't notice the chat is too long until it's a problem | **It warns you early** |
+| You start a new chat and have to explain everything again | **It saves where you stopped**, so the new chat can continue |
+| You worry Claude might delete something important | **It blocks some risky actions.** It can't catch everything, so still keep backups |
 
-You keep working in Claude Code. Savings depend on your project, and we don't promise a lower bill.
+You use Claude Code the same way as before. How much you save depends on your work, and we don't promise a smaller bill.
 
 ## One test run. 1,201 lines.
 
