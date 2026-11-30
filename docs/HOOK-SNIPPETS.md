@@ -56,3 +56,30 @@ if tool == 'Bash' and re.search(r'\bgit\s+push\b', ti.get('command', '')):
 
 ## 5. findway / buildflow rule text
 Both rules are already in the lean rules (bin/tz-start.py LEAN). Optional one-liners for a hook: `tz findway rule`, `tz buildflow rule`. On a blocker the hook may append `tz findway ask "TASK" "BLOCKER"` output (one AskUserQuestion line; answered once per key).
+
+## loop guard
+PostToolUse hook (all tools; hooks/ owner adds it). Feature 77, `bin/tzloopguard.py`. Adds one instruction line when a loop is detected (same call x4, same error x3, 5 of last 6 calls failing, 10 calls with nothing new, 6 subagents in 10 min); fails open.
+```json
+{"matcher": "*", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-loopguard-hook.py"}]}
+```
+or inline in an existing PostToolUse handler that has the parsed hook JSON `data`:
+```python
+import tzloopguard
+line = tzloopguard.observe(data)        # '' when fine; uses data['session_id']
+if line:
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': line}}))
+```
+A standalone file is not needed if inlined; if wanted, it is those 4 lines after `data = json.load(sys.stdin)` with `sys.path.insert(0, os.path.dirname(__file__))`.
+
+### loop guard: compact retry guard (the main job)
+Stops the "/compact interrupted, retried again and again" loop. Max 1 compact job at a time (lock), 30 min cooldown after a failure, after 2 failed or interrupted compacts no 3rd try: it writes the handoff and prints "Compact failed twice, starting fresh session. Handoff: PATH".
+```python
+import tzloopguard
+# 1. wherever a compact is suggested or started (PreCompact hook, tz-autocompact, the compact suggestion): skip it when not allowed
+ok, why = tzloopguard.compact_start(sid)         # takes the lock; (False, reason) -> do NOT compact / do NOT suggest
+# PreCompact: when not ok, exit 2 with `why` on stderr to block the compact
+# 2. PostCompact (and also from a Stop/SessionStart check when a lock is older than 3 min = interrupted compact):
+msg = tzloopguard.compact_end(sid, ok=True, before=tokens_before, after=tokens_after, cwd=cwd)   # ok=False for an error or interrupt
+if msg: print(json.dumps({'systemMessage': msg}))   # '' normally; one line after a failure; fresh-session line after the 2nd
+```
+Success (size dropped) resets the counter. CLI for scripts: `tz loopguard compact start|ok|fail [BEFORE AFTER]|status` (`start` exits 1 = do not compact).

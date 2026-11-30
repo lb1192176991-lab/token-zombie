@@ -153,6 +153,7 @@ claude plugin install token-zombie@token-zombie
 74. Impossible-looking task: `tz findway ask "TASK" "BLOCKER"` lists workarounds and asks you which to take (rule in the lean rules)
 75. Build first, test once: `tz buildflow plan --test CMD --part "name:files[:after=x]"`, then `show|done|test`; refuses two writers on one file
 76. Legal + security release record: `tz gate release run|record|list|status|require` (27 security items + licence/NOTICE/privacy/terms flags, not legal advice; first push exempt via `tz gate release exempt`; pre-push hook snippet in docs/HOOK-SNIPPETS.md)
+77. Loop guard (stops repeated calls/errors, retry storms, runaway subagents, then asks you): `tz loopguard status|reset|check` (needs the PostToolUse hook snippet)
 
 </details>
 

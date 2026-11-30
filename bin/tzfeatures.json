@@ -530,5 +530,12 @@
 "Legal + security release gate record (code only; refuses push after v1)",
 "P",
 "gate release*"
+],
+[
+"77",
+"Execute",
+"Loop guard: stop repeated calls, errors, retry storms, runaway subagents; ask the owner",
+"P",
+"loopguard*"
 ]
 ]
