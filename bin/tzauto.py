@@ -40,6 +40,32 @@ def classify(url, rows):
     return best
 
 
+def _choices(urls, rows):
+    """Ask in chat (tzchoice) only when TZ cannot decide: one unsorted host, one unclear GitHub repo. Answers are remembered."""
+    try:
+        import tzchoice
+        out = ''
+        names = [r[0] for r in rows][:3]
+        for u in urls:
+            if classify(u, rows) == 'unsorted' and 'github.com' not in u:
+                host = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+                q = tzchoice.ask('product:' + host, 'Which product does %s belong to?' % host, names + ['Skip (unsorted)'], 'Skip (unsorted)', 'Product')
+                if q:
+                    out += '\n' + q
+                    break
+        for u in urls:
+            m = re.match(r'https?://github\.com/([^/\s]+/[^/\s#?]+)', u)
+            if m:
+                q = tzchoice.ask('licence:' + m.group(1), 'Licence bucket for %s (check gh api repos/%s/license first)?' % (m.group(1), m.group(1)),
+                                 ['Copy (MIT/Apache/BSD + NOTICE)', 'Clean-room (BUSL/Elastic/AGPL/none)', 'Skip'], 'Skip', 'Licence')
+                if q:
+                    out += '\n' + q
+                    break
+        return out
+    except Exception:
+        return ''
+
+
 def url_queue(data, min_urls=5, now=None):
     try:
         prompt = data.get('prompt') or ''
@@ -56,8 +82,9 @@ def url_queue(data, min_urls=5, now=None):
             gh = re.match(r'https?://github\.com/([^/\s]+/[^/\s#?]+)', u)
             out.append('| %d | %s | %s | %s |' % (i, u, classify(u, rows), ('licence: gh api repos/%s/license' % gh.group(1)) if gh else ''))
         open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+        asks = _choices(urls, rows)
         return ('TOKEN ZOMBIE url_queue: %d URLs saved to %s (sorted by product; unmatched = unsorted). '
-                'Cover every row or say which you skipped. Turn off: TZ_FEAT_URL_QUEUE=0.' % (len(urls), p))
+                'Cover every row or say which you skipped. Turn off: TZ_FEAT_URL_QUEUE=0.' % (len(urls), p)) + asks
     except Exception:
         return ''
 
