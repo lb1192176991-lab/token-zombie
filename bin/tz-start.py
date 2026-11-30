@@ -12,7 +12,7 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
         'fact, negation (not/never/only), code, command, path, number and error exact. Full sentences for security warnings, '
         'irreversible steps and questions to the owner. Work: match effort to the task; state assumptions when unclear; '
         'read code before editing it; never re-read a file or re-run a call whose result you have; batch independent calls; '
-        'keep decisions already made. Code: smallest complete change; reuse the codebase, stdlib and installed deps before '
+        'keep decisions already made. Code: smallest complete change; in chat show changed lines plus 1-2 lines of context, not whole files; keep existing comments you were not asked to change; reuse the codebase, stdlib and installed deps before '
         'new code; no unasked features, options or abstractions; touch only what the task needs, match the style, fix root '
         'causes; check security and correctness of what you change; test real changes (one small test for new logic) and '
         'loop until it passes. Review, audit and commit skills only on demand. '

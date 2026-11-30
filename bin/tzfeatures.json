@@ -24,7 +24,7 @@
 "4",
 "Understand",
 "Retrieve project knowledge automatically",
-"D",
+"P",
 "find"
 ],
 [
@@ -66,7 +66,7 @@
 "10",
 "Save",
 "Detect repeated commands and outputs",
-"D",
+"P",
 "optimize"
 ],
 [
@@ -171,7 +171,7 @@
 "25",
 "Execute",
 "Coordinate agents with each other",
-"D",
+"P",
 "coord*"
 ],
 [
@@ -192,21 +192,21 @@
 "28",
 "Build",
 "Coordinate frontend and backend",
-"D",
+"P",
 "contract*"
 ],
 [
 "29",
 "Build",
 "Build APIs and integrations",
-"D",
+"P",
 "api*"
 ],
 [
 "30",
 "Build",
 "Database architecture",
-"D",
+"P",
 "dbschema*"
 ],
 [
@@ -227,7 +227,7 @@
 "33",
 "Build",
 "Find missing implementation pieces",
-"D",
+"P",
 "gaps*"
 ],
 [
@@ -241,35 +241,35 @@
 "35",
 "Test",
 "Run relevant tests",
-"D",
+"P",
 "resume"
 ],
 [
 "36",
 "Test",
 "Detect bugs and failures",
-"D",
+"P",
 "rework"
 ],
 [
 "37",
 "Test",
 "Inspect code changes",
-"D",
+"P",
 "pr*"
 ],
 [
 "38",
 "Test",
 "Find missing features",
-"D",
+"P",
 "missing*"
 ],
 [
 "39",
 "Test",
 "Check security risks",
-"D",
+"P",
 "security"
 ],
 [
@@ -290,14 +290,14 @@
 "42",
 "Test",
 "Verify fixes worked",
-"D",
+"P",
 "resume"
 ],
 [
 "43",
 "Test",
 "Block false completion claims",
-"D",
+"P",
 "task-wrap"
 ],
 [
@@ -325,7 +325,7 @@
 "47",
 "Keep",
 "Recover earlier task states",
-"D",
+"P",
 "import"
 ],
 [
@@ -346,35 +346,35 @@
 "50",
 "Keep",
 "Prevent repetition",
-"D",
+"P",
 "replay"
 ],
 [
 "51",
 "Workflow",
 "Prepare Git commits",
-"D",
+"P",
 "pr*"
 ],
 [
 "52",
 "Workflow",
 "Create and manage branches",
-"D",
+"P",
 "worktree"
 ],
 [
 "53",
 "Workflow",
 "Prepare pull requests",
-"D",
+"P",
 "pr*"
 ],
 [
 "54",
 "Workflow",
 "Implementation reports",
-"D",
+"P",
 "report"
 ],
 [
@@ -388,7 +388,7 @@
 "56",
 "Workflow",
 "Prepare projects for delivery",
-"D",
+"P",
 "pr*"
 ],
 [
@@ -402,14 +402,14 @@
 "58",
 "Workflow",
 "Verify before declaring complete",
-"D",
+"P",
 "resume"
 ],
 [
 "59",
 "Control",
 "Show active agents",
-"D",
+"P",
 "live"
 ],
 [
@@ -423,21 +423,21 @@
 "61",
 "Control",
 "Show token use",
-"D",
+"P",
 "status"
 ],
 [
 "62",
 "Control",
 "Show cost and savings",
-"D",
+"P",
 "stats"
 ],
 [
 "63",
 "Control",
 "Show optimization activity",
-"D",
+"P",
 "shadow"
 ],
 [
@@ -451,7 +451,7 @@
 "65",
 "Control",
 "Show checkpoint status",
-"D",
+"P",
 "checkpoint"
 ],
 [
@@ -465,7 +465,7 @@
 "67",
 "Control",
 "Show completion progress",
-"D",
+"P",
 "progress*"
 ],
 [
