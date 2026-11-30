@@ -8,6 +8,8 @@
 
 <p align="center"><a href="#install"><b>Install it now →</b></a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
 
+> **New in v2.2.0: an important disk fix.** Earlier versions could fill your disk with temporary `tzupd-` folders. [Update and clean up](https://github.com/rishavm713-create/token-zombie/releases/tag/v2.2.0).
+
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
 
 ## One test run. 1,201 lines.
