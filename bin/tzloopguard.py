@@ -4,6 +4,9 @@ observe(data, sid) is called by a PostToolUse hook (docs/HOOK-SNIPPETS.md, 'loop
 detects: same call repeated, same error repeated, retry storm (mostly errors), no-progress (nothing new for many calls),
 runaway subagents (too many Agent/Task calls). On a trip it returns ONE instruction line: stop, summarise what was tried,
 ask the owner with AskUserQuestion. Then the window resets so it never nags. Fails open: never raises, '' when fine.
+  Compact retry guard (the main job): compact_start/compact_end/compact_ok below; 2 failed or interrupted compacts -> no 3rd try,
+  handoff written, owner told, fresh session suggested; cooldown after a failure; lock = max 1 compact job at a time.
+  tz loopguard compact start|ok|fail [BEFORE AFTER]|status
   tz loopguard status | reset | check          State: $TZ_HOME/loopguard-<sid>.json (default ~/.claude/token-zombie)"""
 import hashlib, json, os, sys, time
 
@@ -90,6 +93,86 @@ def observe(data, sid=None):
         return ''
 
 
+COMPACT_MAX_FAILS, COOLDOWN, LOCK_TTL = 2, 1800, 180   # seconds; cooldown 30 min after a failure, a lock older than 3 min is stale
+
+
+def _cpath(sid):
+    return _path(sid).replace('loopguard-', 'compactguard-')
+
+
+def _cload(sid):
+    try:
+        return json.load(open(_cpath(sid), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _csave(sid, st):
+    os.makedirs(os.path.dirname(_cpath(sid)), exist_ok=True)
+    json.dump(st, open(_cpath(sid), 'w', encoding='utf-8'))
+
+
+def compact_ok(sid=None, now=None):
+    """May a compact be started or suggested now? -> (True, '') or (False, reason). Does not take the lock."""
+    try:
+        st, now = _cload(sid), now or time.time()
+        if st.get('fails', 0) >= COMPACT_MAX_FAILS:
+            return False, 'compact failed %d times: do not retry, use a fresh session' % st['fails']
+        if st.get('lock') and now - st['lock'] < LOCK_TTL:
+            return False, 'a compact is already running'
+        if st.get('fails') and now - st.get('last_fail', 0) < COOLDOWN:
+            return False, 'cooldown after a failed compact (%d min)' % (COOLDOWN // 60)
+        return True, ''
+    except Exception:
+        return True, ''
+
+
+def compact_start(sid=None, now=None):
+    """Call from PreCompact (or before suggesting). Takes the lock. -> (True, '') or (False, reason): then do NOT compact."""
+    ok, why = compact_ok(sid, now)
+    if ok:
+        try:
+            st = _cload(sid); st['lock'] = now or time.time(); _csave(sid, st)
+        except Exception:
+            pass
+    return ok, why
+
+
+def _fallback(cwd=None):
+    """Write the handoff, return the one-line owner message. Never raises."""
+    path = ''
+    try:
+        import glob, subprocess
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tz'), 'handoff'], cwd=cwd, timeout=30,
+                       capture_output=True)
+        fs = glob.glob(os.path.join(cwd or os.getcwd(), 'handoffs', '*.md'))
+        path = max(fs, key=os.path.getmtime) if fs else ''
+    except Exception:
+        pass
+    return 'Compact failed twice, starting fresh session. Handoff: %s. Open a new chat and say: continue from that handoff.' % (path or 'run tz handoff')
+
+
+def compact_end(sid=None, ok=True, before=None, after=None, now=None, cwd=None):
+    """Call from PostCompact / when the compact ended or was interrupted. A compact whose size did not drop counts as failed.
+    -> '' (fine, or first failure) or the one-line owner message (2nd failure: handoff written, stop retrying)."""
+    try:
+        st, now = _cload(sid), now or time.time()
+        st.pop('lock', None)
+        if ok and before and after is not None and after >= before:
+            ok = False
+        if ok:
+            st['fails'] = 0
+            _csave(sid, st)
+            return ''
+        st['fails'] = st.get('fails', 0) + 1
+        st['last_fail'] = now
+        _csave(sid, st)
+        return _fallback(cwd) if st['fails'] >= COMPACT_MAX_FAILS else \
+            'TOKEN ZOMBIE: compact failed once. Do not retry for %d min; if it fails again TZ switches to a fresh session.' % (COOLDOWN // 60)
+    except Exception:
+        return ''
+
+
 def main(argv):
     c = argv[0] if argv else 'status'
     sid = os.environ.get('CLAUDE_SESSION_ID') or 'default'
@@ -97,11 +180,21 @@ def main(argv):
         st = _load(sid); cl = st.get('calls', [])
         print('loop guard: %d calls in window, %d trips, %d errors. Limits: same call %d, same error %d, storm %d/%d, no-progress %d, subagents %d/%dmin'
               % (len(cl), st.get('trips', 0), sum(1 for x in cl if x['err']), SAME_CALL, SAME_ERR, STORM, STORM_WIN, NO_PROGRESS, AGENTS, AGENT_WIN // 60))
+    elif c == 'compact':
+        a = argv[1] if len(argv) > 1 else 'status'
+        if a == 'start':
+            ok, why = compact_start(sid); print('go' if ok else 'STOP: ' + why); return 0 if ok else 1
+        if a in ('ok', 'fail'):
+            nums = [int(x) for x in argv[2:4] if x.isdigit()]
+            print(compact_end(sid, a == 'ok', *(nums if len(nums) == 2 else [])) or 'noted')
+        else:
+            print('%s | %s' % (_cload(sid), compact_ok(sid)))
     elif c == 'reset':
-        try:
-            os.remove(_path(sid))
-        except OSError:
-            pass
+        for f in (_path(sid), _cpath(sid)):
+            try:
+                os.remove(f)
+            except OSError:
+                pass
         print('loop guard reset')
     elif c == 'check':
         try:
