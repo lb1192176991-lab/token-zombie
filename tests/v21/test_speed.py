@@ -9,7 +9,7 @@ for k in ('TZ_FEAT_SHIP_FAST', 'TZ_FEAT_AUTO_SPLIT'):
     os.environ.pop(k, None)
 
 h = g.ship_hint('x', ts)
-ok('default on: sessions now, capped, own worktree', 'user_asked' in h and 'NOW' in h and 'max 5' in h and 'worktree' in h)
+ok('default on: sessions now, capped, own worktree', 'user_asked' in h and 'NOW' in h and 'max 4' in h and 'worktree' in h)
 ok('default on: subagents, test once, merge, full suite', all(x in h for x in ('subagents', 'build everything first', 'test once', 'merges', 'full test suite once')))
 ok('default on: time budget in hours, 30 min pieces', 'time budget' in h and 'hours, not days' in h and '30 minutes or less' in h)
 ok('never push, tag or publish without owner OK', 'Never push, tag or publish without the owner OK' in h)

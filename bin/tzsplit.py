@@ -24,19 +24,23 @@ BUDGET = ('Ship-fast time budget: hours, not days. State your time estimate in h
 
 def split_hint(ts):
     """Advice for a prompt holding several independent tasks. auto_split on (owner default): start them in parallel now."""
+    note = ''
     try:  # autosession policy + disjoint file groups (tzsession): max 4 parallel, overlapping tasks share a session
         if feature('auto_session'):
             import tzsession
-            return tzsession.split_text(ts)
+            pol = tzsession.policy()
+            if pol in ('never', 'ask'):
+                return tzsession.split_text(ts)
+            note = ' ' + tzsession.split_text(ts)[len('TOKEN ZOMBIE'):]  # groups, max 4, merge list; policy unset also carries the one-time question
     except Exception:
         pass
     plan = 'Plan: tz split ' + ' '.join('"' + t[:60].replace('"', "'") + '"' for t in ts[:4])
     if feature('auto_split'):
         return (f'TOKEN ZOMBIE (owner standing order, auto_split): {len(ts)} independent tasks in this prompt. Start them in parallel NOW, '
-                'no card: start_session initiation user_asked, one session per task (max 5 at once, the rest as cards), cheapest fitting model, '
+                'no card: start_session initiation user_asked, one session per task (max 4 at once, the rest as cards), cheapest fitting model, '
                 'each in its own git worktree/branch; inside each session split the work into small independent pieces run as parallel '
                 'Sonnet/Haiku subagents; build everything first, test once at the end, commit on its own branch. This session then merges the '
-                'branches, runs the full test suite once and pushes only after the owner OK (no tag/release). ' + plan)
+                'branches, runs the full test suite once and pushes only after the owner OK (no tag/release). ' + plan + note)
     return (f'TOKEN ZOMBIE (suggestion): {len(ts)} independent tasks in this prompt. One task per session: '
             'propose each as its own session card (start_session, own_initiative, cheapest fitting model, own worktree; the owner clicks to start, or says to do it here), '
             'shared live tests behind tz lock, build everything first, test once at the end. ' + plan)
@@ -87,7 +91,7 @@ def ship_hint(prompt, ts):
         p = SYS.sub(' ', prompt or '').strip()
         if p.startswith('/') or len(p) > 1500 or QUESTION.search(p) or not LARGE.search(p):
             return ''
-        start = ('Start them in parallel NOW, no card: start_session initiation user_asked, one session per independent piece (max 5 at once, '
+        start = ('Start them in parallel NOW, no card: start_session initiation user_asked, one session per independent piece (max 4 at once, '
                  'the rest as cards), cheapest fitting model, each in its own git worktree/branch.' if feature('auto_split') else
                  'Propose each independent piece as its own session card (start_session, own_initiative, cheapest fitting model, own worktree).')
         head = ('TOKEN ZOMBIE (ship_fast): large build task. Cut it into independent pieces. ' + start + ' Inside each session run small '

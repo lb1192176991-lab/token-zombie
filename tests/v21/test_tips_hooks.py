@@ -28,9 +28,9 @@ def prompt(sid, text, path, env=None, cwd=PROJ):
 
 big = chat('big', 160000)
 # hard cap: off by default
-o, c = prompt('s0', 'please continue the parser work', big)
+o, c = prompt('s0', 'please continue the parser work', big, {'TZ_FEAT_AUTO_SESSION': '0'})
 ok('size gate off by default', 'Fresh chat' not in c or 'mcp__ccd_turn__wrap_up' not in c)
-GATE = {'TZ_FEAT_SIZE_GATE': '1'}
+GATE = {'TZ_FEAT_SIZE_GATE': '1', 'TZ_FEAT_AUTO_SESSION': '0'}  # auto_session (tzsession) writes its own handoff at 100k; this test is about the size gate
 o, c = prompt('s1', 'please continue the parser work', big, GATE)
 ok('cap off by default', o.get('decision') != 'block')
 ok('size tier advice instead', 'Fresh chat' in c)

@@ -8,7 +8,7 @@ without a card is the owner's standing choice `autosession` (tz choice): always 
   disjoint(tasks, cwd)      groups tasks by file overlap (named paths + tz graph matches): independent groups run in parallel (max 4), overlapping tasks share one session
   split_text(tasks, cwd)    the instruction line for `tz split` / auto_split, policy-aware
   merge_list(cwd)           branches of the child sessions + the question to ask before merging
-shortcut: file sets come from paths named in the task text plus top tz-graph matches; two tasks naming no files fall in separate groups (assumed independent), upgrade by asking the owner when a task names nothing."""
+shortcut: file sets come from paths named in the task text; two tasks naming no files fall in separate groups (assumed independent), upgrade by asking the owner when a task names nothing."""
 import hashlib, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -98,9 +98,9 @@ def size_line(data, k):
         cwd = data.get('cwd') or os.getcwd()
         p = handoff(cwd, re.sub(r'\s+', ' ', data.get('prompt') or '')[:140])
         pol = policy()
-        base = 'TOKEN ZOMBIE: chat is %dk tokens (%s). Handoff written first: %s (%s). ' % (k, 'expensive' if tier == 60 else 'hand off now', p, 'valid' if valid(p) else 'check it')
+        base = 'TOKEN ZOMBIE: chat is %dk tokens (%s). A NEW task goes to a fresh session, the unfinished one continues. Handoff written first: %s (%s). ' % (k, 'expensive' if tier == 60 else 'hand off now', p, 'valid' if valid(p) else 'check it')
         if tier == 60 and pol != 'always':
-            return base + 'If this prompt continues the unfinished task keep going; if it is a NEW task, start it in a fresh chat.' if pol != 'never' else base + 'Unfinished task: keep going.'
+            return base + 'If this prompt continues the unfinished task keep going; if it is a NEW task, start it in a fresh chat.'
         if pol == 'always':
             return base + ('Owner standing permission (autosession=always): finish the current step, then start the fresh session yourself with mcp__ccd_session__start_session '
                            '(initiation user_asked, context fresh, brief: "read %s and handoffs/STATE.md, run tz resume, continue: <task>"), no card. Report one line: session link.' % p)
@@ -119,15 +119,7 @@ PATH = re.compile(r'(?<![\w/.])((?:[\w.-]+/)*[\w.-]+\.(?:py|js|ts|tsx|jsx|sh|md|
 
 def files_of(task, cwd):
     fs = set(PATH.findall(task))
-    if fs:  # named files are the truth; graph guesses only fill in when the task names none
-        return fs
-    try:
-        import tzgraph
-        for line in tzgraph.query(cwd, [task], n=2).splitlines():
-            fs.add(line.split(':')[0])
-    except Exception:
-        pass
-    return fs
+    return fs  # shortcut: only files named in the task count; a task naming none is assumed independent. Upgrade: tz graph matches (too many false overlaps on words like 'tests')
 
 
 def disjoint(tasks, cwd=None):
