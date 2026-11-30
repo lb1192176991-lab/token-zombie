@@ -24,6 +24,8 @@ ok "same findings not repeated for the session" '[[ "$(L "\"\"" 0)" != *"diff ch
 PR(){ python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.prompt({'session_id':'$1','cwd':'$T/p','prompt':'hi'}))"; }
 P1=$(PR s1); P2=$(PR s1)
 ok "next prompt shows pending lines once" '[[ "$P1" == *"diff check"* && -z "$P2" ]]'
+printf 'KEY = "AKIA%s"\n' ABCDEFGHIJKLMNOP > src/cfg.py
+O=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.findings('$T/p')[0])"); ok "secret in added lines flagged" '[[ "$O" == *"possible secret in added lines: src/cfg.py"* ]]'; rm src/cfg.py
 # oversized + spread
 for i in $(seq 1 450); do echo "v$i = $i"; done > src/big.py; mkdir -p a b c; echo 1 > a/x.json; echo 1 > b/x.json; echo 1 > c/x.json
 O=$(python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzlean;print(tzlean.findings('$T/p')[0])")

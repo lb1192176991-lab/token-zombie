@@ -11,6 +11,7 @@ import ast, hashlib, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BIG = 400      # added lines: "oversized diff"
 SPREAD = 3     # top-level dirs touched
+SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|secret|passwd|password|token)\s*[=:]\s*["\'][^"\'\s]{12,}["\']', re.I)
 DEPS = ('requirements.txt', 'requirements-dev.txt')
 
 
@@ -79,6 +80,9 @@ def findings(cwd, add=None):
         out.append('%d files in %d areas (%s): all part of the task?' % (len(add), len(tops), ', '.join(sorted(tops)[:4])))
     for f, ls in add.items():
         sc += ['%s: %s' % (f, l.strip()[:160]) for l in ls if re.search(r'(#|//|/\*)\s*shortcut:', l)]
+    sec = [f for f, ls in add.items() if any(SECRET.search(l) for l in ls) and not f.startswith(('tests/', 'test/'))]
+    if sec:
+        out.append('possible secret in added lines: ' + ', '.join(sec[:3]))
     py = [f for f in add if f.endswith('.py') and os.path.isfile(os.path.join(cwd, f)) and not f.endswith('__init__.py')]
     ui = [(f, u) for f in py for u in unused_imports(os.path.join(cwd, f))]
     if ui:
