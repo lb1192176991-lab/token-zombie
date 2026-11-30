@@ -58,6 +58,7 @@ HELP = """tz <command> [args]
   ts doctor|tags|check|skel FILE                 code tags and syntax check (tree-sitter if installed, else stdlib)
   stale [--dir D] [--base REF] [--json]          is this branch behind main? (local refs only)
   memsearch index|search|expand                  search Markdown memory notes
+  doc QUERY                                      offline doc lookup over this project's Markdown
   choice list|get|set|forget                     remembered owner choices (asked once, in chat)
   read FILE [mode]                               outline, diff, line range or task windows of a file
   ondemand [on|off NAME|end|log|rollback]        optional MCP/plugin/skill on for a task, off at chat end
@@ -216,7 +217,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice'}
+        mods2 = {'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc'}
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)

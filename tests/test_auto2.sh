@@ -29,4 +29,8 @@ ok "Stop writes the owner decision line" 'grep -q "owner: Yes, step 3 and no pai
 echo '{"type":"user","message":{"role":"user","content":"what is the time"}}' > "$TP"; B=$(wc -l < "$T"/handoffs/$(date +%Y-%m-%d).md)
 python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzauto;tzauto.capture_decisions({'cwd':'$T','transcript_path':'$TP'})"
 ok "non-decision message writes nothing" '[ "$(wc -l < "$T"/handoffs/$(date +%Y-%m-%d).md)" = "$B" ]'
+# tz doc: offline lookup
+D=$(mktemp -d); mkdir -p "$D/docs"; printf '# Widget\n\n## Install\nRun frobnicate to install the widget.\n' > "$D/docs/a.md"
+ok "tz doc finds a section offline" '[[ "$(cd "$D" && HOME="$T" TZ_HOME="$T/h" python3 "$Z/bin/tz" doc frobnicate 2>&1)" == *"a.md"* ]]'
+ok "tz doc with no docs says so" '[[ "$(cd "$(mktemp -d)" && HOME="$T" python3 "$Z/bin/tz" doc x 2>&1)" == *"no Markdown"* ]]'
 echo "auto2: pass $P fail $F"; [ $F = 0 ]
