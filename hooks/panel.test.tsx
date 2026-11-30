@@ -393,7 +393,7 @@ test('baseline row: without-TZ (EST) minus used (MEASURED) = saved (EST), labell
   const bar = await $.ui.mount({ ...BAND, surface: 'desktop' })
   const all = await bar.findAll({ type: 'Text' })
   const val = (l: RegExp) => all[all.findIndex(x => l.test(x.text)) - 1]?.text
-  expect([val(/^WITHOUT TZ$/), val(/^USED$/), val(/^TOKENS SAVED$/)]).toEqual(['~1.5K', '1.0K', '~500'])
+  expect([val(/^WITHOUT TZ$/), val(/^USED$/), val(/^TOKENS SAVED$/)]).toEqual(['1.5K', '1.0K', '500'])
   await bar.unmount()
 })
 
@@ -419,8 +419,8 @@ test('CHAT SIZE is the latest request, not the turn sum; no fake saving', async 
   expect((await read()).size).toBe('397K')
   size = 398000
   await turn(290000)
-  expect(await read()).toEqual({ size: '398K', saved: '~0', label: undefined })
+  expect(await read()).toEqual({ size: '398K', saved: '0', label: undefined })
   size = 136000 // a real compact: counted once, from real sizes
   await turn(1020000)
-  expect(await read()).toEqual({ size: '136K', saved: '~262K', label: undefined })
+  expect(await read()).toEqual({ size: '136K', saved: '262K', label: undefined })
 })

@@ -380,9 +380,9 @@ export const register: Register = on => {
     const used = b.used?.tot
     const nums: [string, string, string, boolean][] = [
       ['ctx', cs > 0 ? big(cs) : '—', 'CHAT SIZE', false], // owner 2026-11-27: the live chat size, coloured below
-      ['without', used === undefined ? '—' : '~' + big(used + saved), 'WITHOUT TZ', false],
+      ['without', used === undefined ? '—' : big(used + saved), 'WITHOUT TZ', false],
       ['used', used === undefined ? '—' : big(used), 'USED', false],
-      ['saved', '~' + big(saved), 'TOKENS SAVED', true], // WITHOUT TZ - USED = SAVED; the percentage lives in the details view
+      ['saved', big(saved), 'TOKENS SAVED', true], // WITHOUT TZ - USED = SAVED; the percentage lives in the details view
     ]
     const ho = await read($, hand)
     const hoLabel = ho.state === 'yes' ? 'Saved' : ho.state === 'fail' ? 'Save failed' : 'Not saved'
@@ -456,8 +456,8 @@ export const register: Register = on => {
           flexDirection="row"
           alignItems="center"
           justifyContent="flex-start"
-          gap="md"
-          paddingX="sm"
+          gap="lg"
+          paddingX="md"
         >
           <Box width={10} flexShrink={0} />
           <Text weight="bold">

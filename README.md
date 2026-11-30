@@ -10,6 +10,8 @@
 
 ![TOKEN ZOMBIE demo](docs/img/demo-live.svg)
 
+**One developer’s estimates:** about 13.9M tokens saved in 1 day (best day) and about 41.9M in 7 days, from starting fresh chats. Your results will differ.
+
 ## Install
 
 Paste these two lines into the Claude Code chat box.
