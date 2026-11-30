@@ -14,7 +14,6 @@ const ZG = ['#7cfc00', '#6ff41c', '#63ec38', '#56e554', '#4add70', '#3dd68c']
 const zombie = (Text: any, bold = false) => 'ZOMBIE'.split('').map((c, i) => <Text key={i} weight={bold ? 'bold' : undefined} color={ZG[i]}>{c}</Text>)
 const MODE_COLOR: Record<string, string | undefined> = { off: undefined, lite: '#5ad1ff', full: '#7cfc00', ultra: '#ff8a1f' }
 const TAGLINE = 'MAKE EVERY SINGLE TOKEN COUNT.'
-// sounds/mode-*.wav come from bin/tzsfx.py; never block or fail a mode switch on audio
 
 const ST = { plugin: 'token-zombie', key: 'stats' } as const
 const FI = { plugin: 'token-zombie', key: 'files' } as const

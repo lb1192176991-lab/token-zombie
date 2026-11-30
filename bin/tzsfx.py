@@ -24,18 +24,49 @@ def tone(f, s, gain=.35):
     return out
 
 
+def _bp(x, f0, q):
+    """Resonant band-pass (RBJ biquad), one formant."""
+    w = 2 * math.pi * f0 / RATE
+    al = math.sin(w) / (2 * q)
+    b0, b2, a0, a1, a2 = al, -al, 1 + al, -2 * math.cos(w), 1 - al
+    x1 = x2 = y1 = y2 = 0.0
+    out = []
+    for v in x:
+        y = (b0 * v + b2 * x2 - a1 * y1 - a2 * y2) / a0
+        x2, x1, y2, y1 = x1, v, y1, y
+        out.append(y)
+    return out
+
+
 def groan():
-    """Zombie groan for a mascot click: low voice (95 -> 55 Hz) with a slow wobble, rough harmonics, a little noise. Deterministic."""
-    n, seed, ph, out = int(RATE * 1.1), 12345, 0.0, []
+    """Zombie groan for a mascot click: ~1.7 s rotting 'uuuhh-aaarrgh'. Buzzy glottal source (jittery, with a sub-octave for vocal fry)
+    sliding 120 -> 52 Hz, two moving vowel formants, ragged amplitude, breathy rasp, soft clipping. Deterministic, stdlib only."""
+    n, seed, ph, ph2 = int(RATE * 1.7), 777, 0.0, 0.0
+    src, noise_l = [], []
     for i in range(n):
         t = i / RATE
-        f = 95 - 40 * (t / 1.1) + 6 * math.sin(2 * math.pi * 7 * t)
-        ph += 2 * math.pi * f / RATE
+        k = t / 1.7
         seed = (seed * 1103515245 + 12345) & 0x7fffffff
-        noise = seed / 0x7fffffff - .5
-        v = math.sin(ph) + .6 * math.sin(2 * ph) + .4 * math.sin(3 * ph) + .25 * noise
-        env = min(1, i / 1500) * min(1, (n - i) / (n * .45))
-        out.append(int(32767 * .45 * env * v / 2.2))
+        r = seed / 0x7fffffff - .5
+        f = 120 - 68 * k ** .8 + 5 * math.sin(2 * math.pi * 6.3 * t) + 9 * r  # falling pitch, wobble, jitter
+        ph += 2 * math.pi * f / RATE
+        ph2 += math.pi * f / RATE  # sub-octave = vocal fry
+        saw = (ph / math.pi) % 2 - 1
+        fry = (ph2 / math.pi) % 2 - 1
+        src.append(saw + .7 * fry)
+        noise_l.append(r)
+    f1 = _bp(src, 480, 3.5)  # 'uh' vowel region, opened toward 'ah' by the mix below
+    f2 = _bp(src, 820, 4.0)
+    f3 = _bp(src, 1450, 5.0)
+    rasp = _bp(noise_l, 2600, 1.2)
+    out = []
+    for i in range(n):
+        t = i / RATE
+        k = t / 1.7
+        env = min(1, i / 3000) * min(1, (n - i) / (n * .35)) * (.75 + .25 * math.sin(2 * math.pi * 4.1 * t + 3 * k))  # ragged
+        open_ = k  # vowel opens as it falls
+        v = (1.4 - open_) * f1[i] + (.5 + open_) * f2[i] + .35 * f3[i] + (.5 + .6 * k) * rasp[i]
+        out.append(int(32767 * .85 * math.tanh(1.6 * env * v)))
     return out
 
 

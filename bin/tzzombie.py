@@ -158,7 +158,7 @@ def _head(vs):
             '<path d="M172 54 Q186 50 186 64 Q185 76 172 76 Z" fill="url(#tzSkinB)" stroke="#2c4a1b" stroke-width="1.2"/>'
             '<path d="M176 60 Q181 64 176 70" fill="none" stroke="#2c4a1b" stroke-width="1.4"/>'
             # skull: slightly lopsided, wider brow, narrow chin
-            '<path d="M86 62 Q82 16 130 12 Q178 12 178 58 Q180 88 160 102 Q132 118 102 102 Q86 90 86 62 Z" fill="url(#tzSkin)" stroke="#23401a" stroke-width="1.6" filter="url(#tzShadow)"/>'
+            '<path d="M86 62 Q82 16 130 12 Q178 12 178 58 Q180 88 160 102 Q132 118 102 102 Q86 90 86 62 Z" fill="url(#tzSkin)" stroke="#23401a" stroke-width="1.6"/>'
             '<path d="M92 50 Q94 22 126 16" fill="none" stroke="#e2f8b0" stroke-width="3" stroke-linecap="round" opacity=".45"/>'
             '<path d="M174 50 Q176 80 158 98" fill="none" stroke="#b6ff6a" stroke-width="2" stroke-linecap="round" opacity=".35"/>'
             '<ellipse cx="102" cy="80" rx="12" ry="8" fill="url(#tzBruise)"/><ellipse cx="164" cy="76" rx="9" ry="7" fill="url(#tzBruise)"/>'
@@ -176,10 +176,7 @@ def svg_zombie(vs='idle'):
     sc = vs == 'scratch'
     return (f'<svg class="tz-zombie tz-{vs}" viewBox="0 0 {VB_W} {VB_H}" role="img" aria-label="TOKEN ZOMBIE mascot: {vs}">'
             + DEFS + (SCRATCH_DEFS if sc else '') +
-            ('<rect x="-40" y="-20" width="340" height="360" fill="url(#tzVig)" filter="url(#tzBlurBg)"/>' if sc else '') +
-            f'<ellipse cx="130" cy="{EDGE_Y + 8}" rx="100" ry="10" fill="#000" opacity=".5" filter="url(#tzSoft)"/>'
-            f'<path d="M8 {EDGE_Y} H252" stroke="#9dff3a" stroke-opacity=".22" stroke-width="1.2"/>'
-            + _leg(False) + _leg(True) + _torso() + _arm(False, sc) + _arm(True) + _head('idle' if sc else vs) + _hand(False, sc) + _hand(True, wig=sc)
+            _leg(False) + _leg(True) + _torso() + _arm(False, sc) + _arm(True) + _head('idle' if sc else vs) + _hand(False, sc) + _hand(True, wig=sc)
             + (CLAW if sc else '') + '</svg>')
 
 
@@ -196,13 +193,11 @@ CLAW = ('<g class="tz-claw">'
 
 
 def claw_file():
-    """Wide transparent overlay for the click pose: three claw slashes across the whole bar with a few thin blood drips (the bar width is not known, so it is drawn wide and left-anchored)."""
-    sl = ''.join(f'<path d="M{x} 2 L{x - 34} 96" fill="none" stroke="#7d0a12" stroke-width="6" stroke-linecap="round"/>'
-                 f'<path d="M{x} 2 L{x - 34} 96" fill="none" stroke="#e0242f" stroke-width="2.6" stroke-linecap="round"/>' for x in (150, 176, 202))
-    dr = ''.join(f'<path d="M{x - 34} 96 L{x - 34} {y}" fill="none" stroke="#c4161f" stroke-width="2" stroke-linecap="round"/>'
-                 f'<circle cx="{x - 34}" cy="{y + 3}" r="2.6" fill="#c4161f"/>' for x, y in ((150, 112), (176, 106), (202, 116)))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 124" width="400" height="124" role="img" aria-label="claw marks">'
-            + sl + dr + '</svg>')
+    """Small transparent overlay for the click pose: three claw slashes over the mascot only (81x101, same box as the zombie), no drips outside it."""
+    sl = ''.join(f'<path d="M{x} 8 L{x - 14} 62" fill="none" stroke="#7d0a12" stroke-width="4" stroke-linecap="round"/>'
+                 f'<path d="M{x} 8 L{x - 14} 62" fill="none" stroke="#e0242f" stroke-width="1.8" stroke-linecap="round"/>' for x in (30, 44, 58))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81 101" width="81" height="101" role="img" aria-label="claw marks">'
+            + sl + '</svg>')
 
 
 CSS = """
