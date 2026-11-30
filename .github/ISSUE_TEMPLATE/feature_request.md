@@ -7,4 +7,4 @@ labels: enhancement
 
 **Proposed change**
 
-**Constraints:** local-only, no network or telemetry, metrics must be MEASURED or labelled EST / UNKNOWN.
+**Constraints:** local-first, no telemetry, no new network use without a note in PRIVACY.md, metrics must be MEASURED or labelled EST / UNKNOWN.
