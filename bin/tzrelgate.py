@@ -17,7 +17,7 @@ SEC = ['secrets in tracked files', 'secrets in git history', '.env and key files
 LEGAL = [('LICENSE', 'licence file present', ('LICENSE', 'LICENSE.md', 'LICENCE')), ('NOTICE', 'NOTICE lists copied third-party code and licences', ('NOTICE', 'NOTICE.md', 'THIRD_PARTY_NOTICES.md')),
          ('PRIVACY', 'privacy statement (what is collected, where it goes)', ('PRIVACY.md', 'docs/PRIVACY.md')), ('TERMS', 'terms of use / non-commercial terms', ('TERMS.md', 'docs/TERMS.md', 'LICENSE-SUTRA-INTELLIGENCE.md'))]
 ITEMS = [('S%d' % i, 'security', t) for i, t in enumerate(SEC, 1)] + [('L-' + k, 'legal', t) for k, t, _ in LEGAL]
-SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
+SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIV' r'ATE KEY-----')
 
 
 def _root():

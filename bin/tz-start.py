@@ -4,7 +4,7 @@
 # source=compact: inject only the continuation note from tz-compact.py.
 import glob, json, os, sys, time
 
-TOP, DAILY, CAP = 15, 30, 2300  # lines, lines, chars
+TOP, DAILY, CAP = 15, 30, 2080  # lines, lines, chars
 # TZ core rules: one compact block merging the useful caveman, ponytail and Karpathy rules plus the owner's CLAUDE.md
 # rules (caveman+ponytail cost ~7.7k chars each chat, ~2k tok per subagent [measured]). Specialist skills stay on demand.
 # Injected only when neither plugin is enabled, so nothing is said twice. Off: config "lean_rules": false.

@@ -8,7 +8,7 @@ ck "short list split" 'python3 -c "import sys;sys.path.insert(0,\"$R/bin\");impo
 ck "detect_test finds suite" '[ "$(python3 -c "import sys;sys.path.insert(0,\"$R/bin\");import tzintegrity;print(tzintegrity.detect_test(\"$R\"))")" = "bash tests/run_all.sh" ]'
 T=$(mktemp -d); ck "detect_test empty dir" '[ -z "$(python3 -c "import sys;sys.path.insert(0,\"$R/bin\");import tzintegrity;print(tzintegrity.detect_test(\"$T\"))")" ]'
 ck "bench harbor prints or explains" 'python3 "$R/bin/tz" bench harbor 2>&1 | grep -q "harbor"'
-ck "76 features" '[ "$(python3 -c "import json;print(len(json.load(open(\"$R/bin/tzfeatures.json\"))))")" = 76 ]'
+ck "77 features" '[ "$(python3 -c "import json;print(len(json.load(open(\"$R/bin/tzfeatures.json\"))))")" = 77 ]'
 HELP=$(python3 "$R/bin/tz" help)
 ck "every DONE/PARTIAL row names a real tz command" 'python3 - "$R" "$HELP" <<PY
 import json,sys,re
@@ -16,7 +16,7 @@ rows=json.load(open(sys.argv[1]+"/bin/tzfeatures.json")); h=sys.argv[2]
 bad=[r[0] for r in rows if r[3]!="M" and not re.search(r"^\s*"+re.escape(r[4].rstrip("*").split()[0]),h,re.M)]
 sys.exit(1 if bad else 0)
 PY'
-ck "tz features prints board" 'python3 "$R/bin/tz" features | grep -q "76 features"'
+ck "tz features prints board" 'python3 "$R/bin/tz" features | grep -q "77 features"'
 ck "tz progress runs" 'cd "$R" && python3 bin/tz progress | grep -q "progress"'
 ck "tz standards runs" 'python3 "$R/bin/tz" standards "$R" | grep -q "indent"'
 ck "tz pr is read-only" 'cd "$R" && h=$(git rev-parse HEAD) && python3 bin/tz pr >/dev/null && [ "$h" = "$(git rev-parse HEAD)" ]'

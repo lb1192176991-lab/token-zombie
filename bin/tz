@@ -62,6 +62,7 @@ HELP = """tz <command> [args]
   web fetch URL --q "question"                   fetch a page once (15 min cache), print only passages that answer it
   tasks | diffcheck                              tokens per task; Stop-style diff check now (dead/duplicate/unused/spread)
   sessions [merge|plan "A" "B"|handoff]       auto handoff, session policy, disjoint parallel plan, child-branch merge list
+  loopguard status|reset                         loop guard counters: repeated calls/errors, retries, session spawn depth, cooldowns
   graph build|refresh|q WORDS|dup NAME             project map, built once, changed files only (own parser, no LLM)
   update [status|check|pin|apply NAME|log|list]   tool version check + safe auto-update (daily, detached, rollback; else asks in chat)
   choice list|get|set|forget                     remembered owner choices (asked once, in chat)
