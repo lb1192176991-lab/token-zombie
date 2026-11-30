@@ -17,6 +17,8 @@ Chat logs and project files can contain personal or confidential data.
 - `~/.tokeneconomizer/` (or `TOKENECONOMIZER_HOME`): what the bundled TokenEconomizer learns about your repositories.
 - Inside your project: notes such as `handoffs/` and `.tz/` files. These can quote your own messages and commands. If you use `tz trap`, `.tz/` also holds the decoy markers and a log of blocked calls. Check them before you commit or share a project.
 
+Two features that copy more chat text into your project are **off by default**: `decision_capture` (your approval and refusal lines, into `handoffs/`) and `url_queue` (links you paste, into `handoffs/`). To turn them on, add `{"features": {"decision_capture": 1, "url_queue": 1}}` to `~/.claude/token-zombie/config.json` (merge it with your existing settings). Other notes, such as continuation notes with your last request, are still saved by default.
+
 TZ does not delete this data on a schedule. Delete the folders above to remove it. Uninstalling the plugin does not by itself delete them. To get a copy of your data, copy those folders.
 
 ## When TZ uses the network

@@ -59,8 +59,8 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'idle_cost': 1,       # idle past the cache life: show the re-write cost and offer a fresh chat
             'home_cwd': 1,        # chat started in ~: suggest the project folder
             'paste_warn': 1,      # very large pasted prompt
-            'url_queue': 1,       # >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
-            'decision_capture': 1, # Stop: owner's approval/denial lines of the turn appended to handoffs/YYYY-MM-DD.md (tzauto)
+            'url_queue': 0,       # opt-in: >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
+            'decision_capture': 0, # opt-in: Stop: owner's approval/denial lines of the turn appended to handoffs/YYYY-MM-DD.md (tzauto)
             'product_router': 1,  # cwd inside a PRODUCT-MAP product: one line naming its read-first file (tzauto)
             'stop_diff_checks': 1, # Stop: dead/duplicate code, unused imports/deps, files spread, oversized diff, shortcut comments -> DEBT.md (tzlean)
             'autotest': 1,        # false-done: ask once (tz choice) whether to run the project's test command in the background

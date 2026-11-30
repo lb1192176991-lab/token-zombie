@@ -6,6 +6,11 @@ T=$(mktemp -d); mkdir -p "$T/handoffs"
 printf '| Product | Folder | What | Read first |\n|---|---|---|---|\n| EditSutra | ~/EditSutra | x | HANDOFF.md |\n| Zed Tool | ~/zedtool | y | README.md |\n' > "$T/handoffs/PRODUCT-MAP.md"
 U=""; for i in 1 2 3 4 5 6; do U="$U https://example.com/editsutra-$i"; done; U="$U https://github.com/a/b https://example.com/zzz"
 J=$(python3 -c "import json,sys;print(json.dumps({'hook_event_name':'UserPromptSubmit','session_id':'t$$','cwd':'$T','prompt':sys.argv[1]}))" "$U")
+D=$(mktemp -d); Q=$(echo "$J" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$D" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py")
+ok "url_queue is off by default" '[[ "$Q" != *"url_queue:"* && -z "$(ls "$T"/handoffs/urlq-* 2>/dev/null)" ]]'
+rm -rf "$D"
+ok "decision_capture is off by default" 'python3 -c "import sys,os;sys.path.insert(0,\"$(cd "$(dirname "$0")/.." && pwd)/bin\");os.environ[\"HOME\"]=\"/nonexistent\";import tzlib;assert not tzlib.FEATURES[\"decision_capture\"]"'
+export TZ_FEAT_URL_QUEUE=1 TZ_FEAT_DECISION_CAPTURE=1
 O=$(echo "$J" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$T" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py")
 ok "url_queue message in hook output" '[[ "$O" == *"url_queue: 8 URLs"* ]]'
 ok "queue file has 8 rows, none dropped" '[ "$(grep -c "^| [0-9]" "$T"/handoffs/urlq-*.md)" = 8 ]'
