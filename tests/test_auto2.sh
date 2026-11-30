@@ -21,4 +21,12 @@ TZ_HOME="$T/h" python3 "$Z/bin/tzchoice.py" set product:example.com EditSutra >/
 O2=$(echo "$J" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$T" TZ_HOME="$T/h" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py")
 ok "answered choices are not asked twice" '[[ "$O2" != *"AskUserQuestion"* ]]'
 ok "tz choice get returns the saved answer" '[ "$(TZ_HOME="$T/h" python3 "$Z/bin/tzchoice.py" get licence:a/b)" = Skip ]'
+# decision capture at Stop
+TP="$T/t.jsonl"; echo '{"type":"user","message":{"role":"user","content":"Yes, step 3 and no paid tests"}}' > "$TP"
+S=$(python3 -c "import json;print(json.dumps({'hook_event_name':'Stop','session_id':'s$$','cwd':'$T','transcript_path':'$TP','last_assistant_message':'ok'}))")
+echo "$S" | CLAUDE_PLUGIN_ROOT="$Z" HOME="$T" TZ_HOME="$T/h" sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py" >/dev/null
+ok "Stop writes the owner decision line" 'grep -q "owner: Yes, step 3 and no paid tests" "$T"/handoffs/$(date +%Y-%m-%d).md'
+echo '{"type":"user","message":{"role":"user","content":"what is the time"}}' > "$TP"; B=$(wc -l < "$T"/handoffs/$(date +%Y-%m-%d).md)
+python3 -c "import sys;sys.path.insert(0,'$Z/bin');import tzauto;tzauto.capture_decisions({'cwd':'$T','transcript_path':'$TP'})"
+ok "non-decision message writes nothing" '[ "$(wc -l < "$T"/handoffs/$(date +%Y-%m-%d).md)" = "$B" ]'
 echo "auto2: pass $P fail $F"; [ $F = 0 ]

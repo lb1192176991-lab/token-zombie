@@ -60,6 +60,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'home_cwd': 1,        # chat started in ~: suggest the project folder
             'paste_warn': 1,      # very large pasted prompt
             'url_queue': 1,       # >=5 URLs in a prompt: saved as a product-sorted table in handoffs/ (tzauto)
+            'decision_capture': 1, # Stop: owner's approval/denial lines of the turn appended to handoffs/YYYY-MM-DD.md (tzauto)
             'product_router': 1,  # cwd inside a PRODUCT-MAP product: one line naming its read-first file (tzauto)
             'paste_block': 1,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
             'small_msgs': 1,      # several short prompts in a row: send one full message

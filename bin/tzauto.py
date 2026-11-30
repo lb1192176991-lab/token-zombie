@@ -100,3 +100,46 @@ def product_router(data):
         return ''
     except Exception:
         return ''
+
+
+DECISION = re.compile(r"\b(yes|approve[ds]?|go ahead|do it|confirm(ed)?|don'?t|do not|no paid|never|stop|skip|use \w+ instead)\b", re.I)
+
+
+def capture_decisions(data, now=None, tail=300_000):
+    """Stop: append the owner's short decision/approval lines of this turn to <cwd>/handoffs/YYYY-MM-DD.md (<= 30 lines/day).
+    Reads only the transcript tail; owner turns only (never tool output or assistant text); lines > 240 chars are cut. Returns count."""
+    try:
+        import json
+        tp = data.get('transcript_path') or ''
+        if not tp or not os.path.isfile(tp):
+            return 0
+        size = os.path.getsize(tp)
+        with open(tp, 'rb') as fh:
+            fh.seek(max(0, size - tail))
+            lines = fh.read().decode('utf-8', 'replace').split('\n')
+        last = ''
+        for l in lines:
+            try:
+                e = json.loads(l)
+            except Exception:
+                continue
+            if e.get('type') != 'user' or e.get('isSidechain'):
+                continue
+            c = (e.get('message') or {}).get('content')
+            if isinstance(c, list):
+                c = ' '.join(x.get('text', '') for x in c if isinstance(x, dict) and x.get('type') == 'text')
+            if isinstance(c, str) and c.strip() and not c.startswith('<'):
+                last = c.strip()
+        if not last or len(last) > 400 or not DECISION.search(last):
+            return 0
+        d = os.path.join(data.get('cwd') or os.getcwd(), 'handoffs'); os.makedirs(d, exist_ok=True)
+        day = time.strftime('%Y-%m-%d', time.localtime(now or time.time()))
+        p = os.path.join(d, day + '.md')
+        old = open(p, encoding='utf-8').read() if os.path.isfile(p) else ''
+        row = '- owner: ' + ' '.join(last.split())[:240]
+        if row in old or old.count('\n- owner:') >= 30:
+            return 0
+        open(p, 'a', encoding='utf-8').write(('' if old.endswith('\n') or not old else '\n') + row + '\n')
+        return 1
+    except Exception:
+        return 0

@@ -252,6 +252,12 @@ try:
                 LIVE[0] = (LIVE[0] + '\n' + tzauto.product_router(data)).strip()
         except Exception:
             _diag('auto', ev)
+    if ev == 'Stop' and _tzl.feature('decision_capture'):  # owner's yes/no/never lines -> handoffs/YYYY-MM-DD.md (own code, transcript tail only)
+        try:
+            import tzauto
+            tzauto.capture_decisions(data)
+        except Exception:
+            _diag('decisions', ev)
     claim = ''
     if ev == 'Stop':  # opt-in (unverified_claim): success claimed with no passing check; advice only
         try:
