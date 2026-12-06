@@ -215,7 +215,7 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 
 <section id="video"><div class="wrap">
 <h2>See it in 41 seconds</h2>
-<video controls playsinline preload="none" poster="media/tz-launch-poster.jpg" style="width:100%;max-width:1000px;border-radius:16px;margin-top:20px;display:block"><source src="media/tz-launch.mp4" type="video/mp4"><a href="media/tz-launch.mp4">Watch the video</a></video>
+<video id="tzvid" controls muted loop autoplay playsinline preload="auto" poster="media/tz-launch-poster.jpg" style="width:100%;max-width:1000px;border-radius:16px;margin-top:20px;display:block"><source src="media/tz-launch.mp4" type="video/mp4"><a href="media/tz-launch.mp4">Watch the video</a></video>
 </div></section>
 <section id="problem"><div class="wrap">
 <div class="head rv"><p class="eyebrow">The problem</p><h2>Long chats quietly burn your limit.</h2><p class="lead">You hit the weekly limit and cannot tell where it went. Three leaks cause most of it.</p></div>
@@ -336,5 +336,6 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);
 function sp(){var h=d.documentElement;pg.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'}addEventListener('scroll',sp,{passive:true});sp();
 })();
 </script>
+<script>(function(){var v=document.getElementById("tzvid");if(!v||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.4}).observe(v)})()</script>
 </body>
 </html>
