@@ -46,8 +46,8 @@
     },
     {
      "t": "grep",
-     "p": "hooks/panel.tsx",
-     "re": "tzcache",
+     "p": "hooks/panel.tsx|bin/tz",
+     "re": "stt\\.ttl|'cache': 'tzcache'",
      "lvl": "wired"
     }
    ]
@@ -2922,8 +2922,8 @@
     },
     {
      "t": "grep",
-     "p": "hooks/panel.tsx",
-     "re": "tzcache",
+     "p": "hooks/panel.tsx|bin/tz",
+     "re": "stt\\.ttl|'cache': 'tzcache'",
      "lvl": "wired"
     }
    ]
@@ -3465,8 +3465,8 @@
     },
     {
      "t": "grep",
-     "p": "hooks/panel.tsx",
-     "re": "tzcache",
+     "p": "hooks/panel.tsx|bin/tz",
+     "re": "stt\\.ttl|'cache': 'tzcache'",
      "lvl": "wired"
     }
    ]

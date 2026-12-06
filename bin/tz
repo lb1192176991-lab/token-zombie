@@ -63,6 +63,9 @@ HELP = """tz <command> [args]
   web fetch URL --q "question"                   fetch a page once (15 min cache), print only passages that answer it
   money [transcript]                            cost split of a chat: cached vs uncached input (list-price estimate)
   diffscan [--repo DIR]                         CRLF/LF damage and huge-diff check after edits
+  cache [--nudge|--statusline]                  prompt-cache warm/cold timer and cold-cost estimate
+  planfiles init|check|catchup                  task_plan/findings/progress files and completion gate
+  autolog status|on NAME|off NAME|log           log of automatic actions and per-automation off switches
   oss status|on|off|run NAME [ARGS]             opt-in open-source adapters (all OFF by default)
   ledger [--md]                                 master ledger: every requested item with file-evidence status
   skillaudit|hookcap|handoffcheck|logchain      read-only audits (skill budget, hook output cap, handoff size, log chain)
@@ -246,7 +249,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'oss': 'tzoss', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain'}
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain'}
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)
