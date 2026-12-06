@@ -43,18 +43,6 @@ Claude reads and writes in tokens, and your plan limit is counted in them. Every
 - **Maps and searches your project.** Find code and notes without reading whole files.
 - **Shows the numbers.** A small bar in Claude Code: chat size, an estimate of tokens without TOKEN ZOMBIE, tokens used, and tokens saved. Measured values are kept apart from estimates.
 
-## New in 2.3
-
-- **`tz do`:** one command for most jobs: `map`, `find`, `read`, `convert`, `cache`, `cost`, `check`, `remember` and more. It picks the right tool itself.
-- **Optional helper tools (`tz oss`):** 14 free open-source tools (caveman, ponytail, LLMLingua, repomix, markitdown, Graphify, tokensave and others). All are **off** until you run `tz oss on NAME`.
-- **`tz do remember`:** saves a searchable summary of what you asked and changed in a chat. No background process, no model call, no telemetry.
-- **`tz ledger`:** a checklist of 202 planned items, each checked against the real files.
-- **`tz settings --deny`:** adds rules that stop Claude reading secret files. Backs up first and only adds what is missing.
-- **Seven new skills** and about 20 added rules (cache habits, proving work, agent design, permissions, lean `CLAUDE.md`, tool testing, workflow packs).
-- **Zombie:** click the TOKEN ZOMBIE title, or type `/scratch`.
-
-The new helper tools have not been measured for token savings, so no savings are claimed for them. Full notes: [CHANGELOG](CHANGELOG.md).
-
 ## Quick start
 
 In Claude Code:
