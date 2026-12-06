@@ -1,0 +1,7 @@
+[
+ {"repo":"anthropics/claude-code","licence":"proprietary","decision":"track changelog","keywords":["hook","skill","cache","compact","code mode"]},
+ {"repo":"microsoft/LLMLingua","licence":"MIT","decision":"TEST"},
+ {"repo":"yamadashy/repomix","licence":"MIT","decision":"DROP"},
+ {"repo":"microsoft/markitdown","licence":"MIT","decision":"TEST"},
+ {"repo":"ggml-org/llama.cpp","licence":"MIT","decision":"TEST"}
+]
