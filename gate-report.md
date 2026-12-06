@@ -1,4 +1,6 @@
-# TZ Core: legal + security check (2026-11-30, commit 5257062)
+# TZ Core: legal + security check
+
+**OWNER DECISION 2026-12-06: the licence is Apache-2.0, final.** `LICENSE`, `package.json` and `plugin.json` already say Apache-2.0, so blockers B2 and B3 below are resolved: "free and open source" on the website is correct. Third-party parts keep their own licences (see NOTICE). The text below is the older 2026-11-30 report. (2026-11-30, commit 5257062)
 
 Checklist support only, not legal advice. A qualified person must confirm legal items.
 
