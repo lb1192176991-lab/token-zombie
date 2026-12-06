@@ -513,6 +513,8 @@ export const register: Register = on => {
               key="tz-poke"
               label=" "
               plain
+              // owner: grey block over the zombie = the plain Button inverting its blank text on hover/focus; keep it clear
+              hover={{ inverse: false, backgroundColor: 'transparent' }}
               onPress={async () => {
                 const t = await $.clock.now() // same clock the render compares against
                 await update($, scratch, () => t)
@@ -520,7 +522,7 @@ export const register: Register = on => {
                 if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
               }}
             >
-              {Array.from({ length: 5 }, () => '        ').join('\n')}
+              <Text inverse={false} backgroundColor="transparent">{Array.from({ length: 5 }, () => '        ').join('\n')}</Text>
             </Button>
           </Box>
         ) : null}
