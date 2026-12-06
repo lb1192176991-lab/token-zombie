@@ -45,7 +45,24 @@ def nudge(f, last, ctx, left):
     return A.once('cache-nudge', '%s|%s|%s' % (os.path.basename(f), st, last.isoformat()), txt)
 
 
+def statusline(raw, now=None):
+    """Status-line stdin JSON -> one line from Claude Code's own prompt_cache field (docs: warm, ttl, expires_at, recache_tokens_if_cold; UNVERIFIED names).
+    Returns '' if the field is missing, so a bar can fall back to the transcript estimate."""
+    try:
+        c = json.loads(raw).get('prompt_cache') or {}
+        exp = c.get('expires_at'); now = now or D.datetime.now(D.timezone.utc)
+        if isinstance(exp, (int, float)): exp = D.datetime.fromtimestamp(exp / 1000 if exp > 1e11 else exp, D.timezone.utc)
+        elif isinstance(exp, str): exp = D.datetime.fromisoformat(exp.replace('Z', '+00:00'))
+        else: exp = None
+        left = (exp - now).total_seconds() if exp else (c.get('ttl') if c.get('warm') else 0)
+        if left and left > 0: return 'cache warm %d min' % (left // 60)
+        if c.get('warm') is None and exp is None: return ''
+        return 'cache cold: ~%dk tokens re-sent' % ((c.get('recache_tokens_if_cold') or 0) // 1000)
+    except Exception: return ''
+
+
 def main(a):
+    if '--statusline' in a: print(statusline(sys.stdin.read())); return
     args = [x for x in a if not x.startswith('--')]
     f = args[0] if args else max(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl')), key=os.path.getmtime)
     last, ctx = read(f)

@@ -113,4 +113,7 @@ PY
 G(){ echo "{\"hook_event_name\":\"UserPromptSubmit\",\"prompt\":\"hi\",\"session_id\":\"w1\",\"transcript_path\":\"$T/cold.jsonl\"}" > "$T/ev.json"; CLAUDE_PLUGIN_ROOT="$Z" python3 "$Z/bin/tz-guard.py" < "$T/ev.json"; }
 ok "guard wiring: cold cache nudge appears" '[[ "$(G)" == *"cache is cold"* ]]'
 ok "guard wiring: nudge not repeated" '[[ "$(G)" != *"cache is cold"* ]]'
+ok "statusline: warm from expires_at" '[[ "$(echo "{\"prompt_cache\":{\"warm\":true,\"expires_at\":\"2999-01-01T00:00:00Z\"}}" | python3 "$Z/bin/tzcache.py" --statusline)" == "cache warm"* ]]'
+ok "statusline: cold shows re-send size" '[[ "$(echo "{\"prompt_cache\":{\"warm\":false,\"recache_tokens_if_cold\":120000}}" | python3 "$Z/bin/tzcache.py" --statusline)" == *"120k"* ]]'
+ok "statusline: missing field is silent" '[ -z "$(echo "{}" | python3 "$Z/bin/tzcache.py" --statusline)" ]'
 rm -rf "$T"; echo "tzscripts: pass $P fail $F"; [ $F = 0 ]
