@@ -646,8 +646,8 @@ def prompt_tips(data, home=None):
             once(tier, msg)
     prev = st.get('prev', [])
     if on('task_switch') and task_switch(prompt, prev):
-        out.append('TOKEN ZOMBIE task switch: this looks unrelated to the earlier work. Before carrying the old context, offer '
-                   'a fresh start: a new-session card, or a "Fresh chat" button (write the handoff first). If it is a follow-up, ignore this.')
+        out.append('TOKEN ZOMBIE task switch: this looks unrelated to the earlier work. Do not drop the running task: finish it unless the owner says stop '
+                   'or this message overrides it, then offer a fresh start (write the handoff first).')
     kept = ' '.join(sorted(_words(prompt) | _paths(prompt)))[:600]  # words and paths only, never the raw prompt
     if len(kept.split()) >= 3:
         st['prev'] = (prev + [kept])[-3:]

@@ -673,9 +673,9 @@ try:
             sys.exit(0)
         if not advice('next_task'):
             sys.exit(0)
-        msg = (f'TOKEN ZOMBIE: chat is {k}k tokens past start. If this prompt continues the unfinished task, keep going until it is done, '
-               'no big reads or images. If it is a NEW task: write the handoff first, then start it in a fresh session '
-               '(mcp__ccd_session__start_session, context "fresh", short brief + handoff path; else tell the owner to open a new chat).')
+        msg = (f'TOKEN ZOMBIE: chat is {k}k tokens past start. Never stop the running task for size: keep going until it is done, the owner says stop, '
+               'or a newer owner command overrides it; a new message is added to the work, not a reason to quit. No big reads or images. '
+               'Only after the task is finished, offer a fresh session (write the handoff first).')
         try:  # auto handoff + standing-permission session start (tzsession); replaces the generic line when it fires
             import tzsession
             msg = tzsession.size_line(data, k) or msg
