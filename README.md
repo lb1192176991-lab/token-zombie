@@ -9,6 +9,9 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Apache 2.0"></a>
 <img src="https://img.shields.io/badge/tests-3%2C957%20passing-brightgreen" alt="3,957 tests passing">
 <img src="https://img.shields.io/badge/telemetry-none-lightgrey" alt="No telemetry">
+<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux-supported-2ea44f?logo=apple&logoColor=white" alt="macOS and Linux supported">
+<img src="https://img.shields.io/badge/Windows-beta-d29922?logo=windows&logoColor=white" alt="Windows beta">
+<img src="https://img.shields.io/badge/built%20with-Claude%20Code-D97757" alt="Built with Claude Code">
 </p>
 
 <p align="center"><a href="#install"><b>Install</b></a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="CHANGELOG.md">Changelog</a></p>

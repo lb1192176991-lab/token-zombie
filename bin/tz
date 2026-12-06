@@ -240,7 +240,7 @@ def main(argv):
         if c in mods:
             return __import__(mods[c]).main(([c] if mods[c] in ('tzcont', 'tzout', 'tzattr', 'tzmore', 'tzsplit', 'tzcost', 'tzmap', 'tzagent', 'tzrank') else ([c] if c == 'gain' else [])) + rest)
         if c == 'overlay':  # build/run the native always-on-top window (Command Line Tools swiftc; installs nothing)
-            ov = os.path.join(D, '..', 'overlay')
+            ov = os.path.join(D, '..', 'tools', 'overlay')
             if rest[:1] == ['build']:
                 return subprocess.call(['bash', os.path.join(ov, 'build.sh')])
             exe = os.path.join(ov, 'build', 'TZOverlay')

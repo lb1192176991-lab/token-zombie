@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the Mod's mode-switch sound effects (sounds/mode-*.wav). Deterministic; stdlib only.
-Usage: python3 bin/tzsfx.py [out_dir]   (default: <repo>/sounds)"""
+"""Generate the Mod's mode-switch sound effects (assets/sounds/mode-*.wav). Deterministic; stdlib only.
+Usage: python3 bin/tzsfx.py [out_dir]   (default: <repo>/assets/sounds)"""
 import math, os, struct, sys, wave
 
 RATE = 22050
@@ -88,4 +88,4 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sounds'))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'sounds'))
