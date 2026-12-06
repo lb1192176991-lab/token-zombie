@@ -103,7 +103,7 @@ section{padding:52px 0;position:relative}
 .show .card .cap{padding:26px 30px}.show .card img{background:#07090c;padding:18px}
 .show .card>img.d{aspect-ratio:16/11;object-fit:cover;object-position:top;width:100%}
 .show .card .mb{flex:1;display:grid;place-items:center;background:#07090c;padding:24px}.show .card .mb img{padding:0;background:none}
-.show .card .mb{flex-direction:column;gap:18px;padding:30px 24px}.zs{width:min(100%,210px);aspect-ratio:212/260;background:url(img/mascot-states.png) 0 0/500% 100% no-repeat;animation:zf 5s steps(1) infinite,zb 1.6s ease-in-out infinite}
+.show .card .mb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:30px 24px}.show .card>img.bar{width:100%;height:auto;object-fit:contain;padding:22px}.nm{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;font-size:15px;line-height:1.45}.nm b{color:var(--green);margin-right:6px}.nm small{display:block;margin-top:6px;color:var(--muted);font-size:13px}.zs{width:min(100%,210px);aspect-ratio:212/260;background:url(img/mascot-states.png) 0 0/500% 100% no-repeat;animation:zf 5s steps(1) infinite,zb 1.6s ease-in-out infinite}
 @keyframes zf{0%{background-position:0 0}20%{background-position:25% 0}40%{background-position:50% 0}60%{background-position:75% 0}80%{background-position:100% 0}}
 @keyframes zb{50%{transform:translateY(-10px)}}
 .zl{display:flex;gap:14px;font-size:13px;color:var(--green)}.zl b{font-weight:600;opacity:.5;animation:zt 5s steps(1) infinite}.zl b:nth-child(2){animation-delay:1s}.zl b:nth-child(3){animation-delay:2s}.zl b:nth-child(4){animation-delay:3s}.zl b:nth-child(5){animation-delay:4s}
@@ -268,29 +268,8 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <section id="see"><div class="wrap">
 <div class="head rv"><p class="eyebrow">See it</p><h2>The numbers, right where you work.</h2><p class="lead">A small bar inside Claude Code shows quick signals, and the zombie shows the state.</p></div>
 <div class="show">
-<div class="card rv"><img class="d" src="img/toolbar-new.png" alt="The TOKEN ZOMBIE bar with the zombie, inside Claude Code" loading="lazy"><div class="cap"><h3>What the four numbers mean</h3><style>
-.tzt{list-style:none;padding:0;margin:20px 0;max-width:640px}
-.tzt li{padding:10px 0;opacity:0;transform:translateY(8px);animation:tzt .5s ease forwards}
-.tzt li:nth-child(2){animation-delay:1.2s}.tzt li:nth-child(3){animation-delay:2.4s}.tzt li:nth-child(4){animation-delay:3.6s}.tzt li:nth-child(5){animation-delay:4.8s}
-.tzt b{display:block}
-@keyframes tzt{to{opacity:1;transform:none}}
-@supports (animation-timeline:view()){.tzt li{animation:tzt linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
-@media (prefers-reduced-motion:reduce){.tzt li{animation:none;opacity:1;transform:none}}
-</style>
-<ol class="tzt">
-<li><b>CHAT SIZE</b>How big your current chat is now. Bigger chats send more text again at every step.</li>
-<li><b>WITHOUT TZ</b>An estimate of the tokens you would have used without TOKEN ZOMBIE.</li>
-<li><b>USED</b>The tokens counted in your chat logs. It includes re-reading cached text, so it grows fast. It is not your bill.</li>
-<li><b>TOKENS SAVED</b>An estimate of the difference.</li>
-<li><b>How they fit</b>WITHOUT TZ minus USED equals TOKENS SAVED. The bar in the plugin covers the last 24 hours.</li>
-</ol>
-<h3>One developer’s estimates</h3>
-<table class="tzn">
-<tr><th>Saved in 1 day (best day)</th><td>about 13.9M tokens</td></tr>
-<tr><th>Saved in 7 days</th><td>about 41.9M tokens</td></tr>
-</table>
-<p>Estimated from starting fresh chats, after their extra cost. Not a bill, and your results will differ.</p>
-<style>.tzn{border-collapse:collapse;margin:12px 0}.tzn th,.tzn td{border-bottom:1px solid var(--line);padding:8px 24px 8px 0;text-align:left}</style></div></div>
+<div class="card rv"><img class="bar" src="img/toolbar-new.png" alt="The TOKEN ZOMBIE bar with the zombie, inside Claude Code" loading="lazy"><div class="cap"><h3>What the numbers mean</h3>
+<ul class="nm"><li><b>CHAT SIZE</b>How big this chat is now.</li><li><b>WITHOUT TZ</b>Estimated tokens without TOKEN ZOMBIE.</li><li><b>USED</b>Tokens counted in your logs. Not your bill.</li><li><b>TOKENS SAVED</b>The difference. An estimate.</li><li><small>One developer's best day: about 13.9M tokens saved (estimate). Your results will differ.</small></li></ul></div></div>
 <div class="card rv" style="--i:1"><div class="mb"><div class="zs" role="img" aria-label="Animated zombie mascot cycling through idle, working, excited, alert and asleep"></div><div class="zl"><b>idle</b><b>working</b><b>excited</b><b>alert</b><b>asleep</b></div></div><div class="cap"><h3>The zombie tells you the state</h3><p>Idle, working, excited, alert or asleep, so you know at a glance when to act.</p></div></div>
 
 </div></div></section>
