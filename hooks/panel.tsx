@@ -528,7 +528,7 @@ export const register: Register = on => {
                 if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
               }}
             >
-              <Text inverse={false} backgroundColor="transparent">{Array.from({ length: 6 }, () => ' '.repeat(11)).join('\n')}</Text>
+              <Text inverse={false} backgroundColor="transparent">{Array.from({ length: 5 }, () => ' '.repeat(10)).join('\n')}</Text>
             </Button>
           </Box>
         ) : null}
