@@ -1,10 +1,14 @@
 # Changelog
-## Unreleased
+## v2.4.0
 - `tz do finish --test CMD`: writes the done message from evidence (tests, git, ledger) and refuses on gaps.
 - Ledger stale-proof hashes: `tz ledger --sync` records them; changed code shows as STALE.
 - Zombie scratch plays a sound (assets/sounds/zombie.wav, see NOTICE).
 - Optional `tz oss` adapter for the 100x CLI (off by default, not vendored).
 - Default rule: never stop a task until the owner says stop or a newer command overrides it.
+- `tz do mutate FILE --test CMD`: plants a small bug, expects the test to fail, restores the file.
+- `tz do judge --yes`: Codex reviews the diff (read-only) as a second-vendor check; prints what it would send without `--yes`.
+- `tz do sizes URL`: sweeps 7 screen sizes for sideways scroll, clipped text and tiny links.
+- Fix: the zombie sound path is now `assets/sounds/zombie.wav` (it did not play before); a test covers it.
 
 ## v2.3.0 (2026-12-06)
 Plain words: one command (`tz do`) now does most jobs, a set of optional free tools sits behind it (all off until you turn them on), and a checklist proves what is built. No savings numbers are claimed for the new tools; they are not measured yet.

@@ -2,7 +2,7 @@
 """tz do VERB ARGS: one entry point for every TZ Core job. Picks the right built-in or optional open-source backend itself.
 Free, local, no network; an explicit verb is the consent (safe verbs need no `tz oss on`). Lossy/risky ones stay gated.
 Verbs: map [DIR] [--deep] | find WORDS | sym outline|find|body|refs FILE.. | pack DIR | read FILE | convert FILE | big -- CMD |
- plan | memory WORDS | remember [TRANSCRIPT] | keepwarm --minutes M --ctx T | finish --test CMD | verify [100x ARGS] | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
+ plan | memory WORDS | remember [TRANSCRIPT] | keepwarm --minutes M --ctx T | finish --test CMD | mutate FILE --test CMD | judge [--yes] | sizes URL | verify [100x ARGS] | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
 import os, subprocess, sys
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +31,9 @@ def route(v, a):
     if v == 'keepwarm': return [oss('cachetax', 'plan', *a)]  # plan only, sends nothing
     if v in ('verify', '100x'): return [oss('100x', *a)]  # 100x CLI: status | report | doctor ...
     if v == 'finish': return [[PY, os.path.join(B, 'tzfinish.py'), *a]]  # done message from evidence; refuses on gaps
+    if v == 'mutate': return [[PY, os.path.join(B, 'tzmutate.py'), *a]]  # plant a bug, expect the test to fail, restore
+    if v == 'judge': return [[PY, os.path.join(B, 'tzjudge.py'), *a]]  # Codex reviews the diff; needs --yes
+    if v == 'sizes': return [['node', os.path.join(B, 'tzsizes.js'), *a]]  # screen-size sweep
     if v == 'hud': return [oss('hud', *a)]  # reads statusline JSON on stdin
     if v == 'loopeval': return [oss('loopkit', *(a or ['smoke']))]
     if v == 'rules': return [oss('ponytail', 'rules')]
