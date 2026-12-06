@@ -20,6 +20,7 @@ Chat and agents
 - After 2 failed corrections, /rewind or /clear and restate; your own failed attempts hurt more than unrelated text. (26)
 - Effort: medium by default, high only for hard work. (27)
 - Subagents only for bulk reading, parallel throwaway work, tool isolation, or a reviewer. Never one subagent per task type; never a subagent that spawns subagents. Repeated task types become skills. (29, 31)
+- Never report "done" from a summary or a child session's claim: keep one list of every requested item and check each against files/git before saying done; name every item that is not wired. (owner rule 2026-12-06; `bin/tzledger.py` once built)
 Outcome
 - Ask whether the task should exist before automating it, and what moved (leads, views, money, bugs fixed) for the tokens spent. (54, 55)
 Release

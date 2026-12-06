@@ -1,0 +1,3 @@
+- 2026-11-30 10:52 [EMERGENCY 99%] main@e66dc0a: done 0, partial 0, not started 0, uncommitted 7
+- 2026-11-30 16:09 [bar] main@2a3c33f: done 0, partial 0, not started 0, uncommitted 20
+- 2026-11-30 16:09 [bar] main@2a3c33f: done 0, partial 0, not started 0, uncommitted 20
