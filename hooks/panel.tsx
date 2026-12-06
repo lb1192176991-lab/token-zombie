@@ -284,6 +284,7 @@ export const register: Register = on => {
     await update($, hand, () => ({ cwd: e.cwd, state: 'no' }))
     try {
       await $.command.register({ name: 'tz', description: 'Open the TOKEN ZOMBIE pane' })
+      await $.command.register({ name: 'scratch', description: 'Make the zombie scratch (3 s)' })
       $.clock.every(5000, () => void poll($))
       await poll($)
     } catch {
@@ -295,6 +296,13 @@ export const register: Register = on => {
   on('command.run', { command: 'tz' }, async $ => {
     await open($)
     return { text: isPlaced ? 'TOKEN ZOMBIE pane opened.' : 'No pane here; status line set instead.' }
+  })
+
+  on('command.run', { command: 'scratch' }, async $ => {
+    const t = await $.clock.now() // same clock the render compares against
+    await update($, scratch, () => t)
+    if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
+    return { text: 'The zombie scratches.' }
   })
 
   on('turn.complete', async ($, e, next) => {
