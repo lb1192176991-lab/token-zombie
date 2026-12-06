@@ -1,4 +1,11 @@
 # Changelog
+## Unreleased
+- New skills (always-loaded text +268 words, bodies load only on use): `tz-cache-habits`, `tz-prove-the-work`, `tz-agent-design`, `tz-permissions`, `tz-lean-claudemd`, `tz-tool-eval`, `tz-workflow-packs`; `tz-delegate` gets rule 8 (no subagent per task type, no chains). Claims from videos are marked UNVERIFIED in each skill.
+- `skills/token-zombie/references/lessons.md`: 25 rules from the saved notes plus docs facts, one file, no extra always-loaded text.
+- `bin/tzcache.py`: cache timer (time left, cold re-send size); nudge once per event in the prompt hook; off switch `tzautolog.py off cache-nudge`.
+- `bin/tzradar.py`: report-only watcher for releases, commits and licence changes of watched tools and the Claude Code changelog; never installs or updates; weekly run is OFF by default.
+- `bin/tzautolog.py` (log, once-per-event reminders, off switches), `bin/tzdiffcheck.py` (line-ending/huge-diff check), `bin/tzmoney.py` (cached vs uncached cost split); see docs/TZ-SCRIPTS.md.
+- `docs/settings-deny-secrets.template.json`: deny rules for SSH, licence keys and `.env` (use `~/` or `//abs` paths); not applied automatically.
 ## v2.2.0 (2026-11-30)
 - **Important fix: the tool update check could fill your disk.** It downloaded tools into temporary `tzupd-` folders and never deleted them, and could start again in new sessions before a run had finished. Downloads are now deleted, and the check is **off by default** (turn it on with the `tool_update` feature). **If you used an earlier version**, first close Claude Code, then look for leftovers (macOS or Linux): `find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'tzupd-*' | wc -l`. To delete only those folders, permanently: `find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'tzupd-*' -exec rm -rf {} +`. On Windows, delete the `tzupd-*` folders in `%TEMP%`.
 - Licence: TOKEN ZOMBIE is now open source under Apache 2.0, with SUTRA INTELLIGENCE credit kept in NOTICE.

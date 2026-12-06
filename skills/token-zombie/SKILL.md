@@ -66,6 +66,7 @@ Plugin hooks (guard on prompt/tool/stop/session-end/precompact, lean start, comp
 - [routing](references/routing.md): model routing
 - [orchestration](references/orchestration.md): multi-agent work
 - [engineering](references/engineering.md): Karpathy-derived coding rules, attribution
+- [lessons](references/lessons.md): cache, proof, agent and release rules from the saved notes
 - [security-audit](references/security-audit.md): skill/plugin/MCP audit, tz-vet.sh
 - [supervisor](references/supervisor.md): usage levels, status bus
 - [dashboard](references/dashboard.md): dashboard, companion, in-chat panel

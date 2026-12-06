@@ -8,7 +8,25 @@
 
 <p align="center"><a href="#install"><b>Install it now →</b></a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a></p>
 
+> **New in v2.2.0: an important disk fix.** Earlier versions could fill your disk with temporary `tzupd-` folders. [Update and clean up](https://github.com/rishavm713-create/token-zombie/releases/tag/v2.2.0).
+
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
+
+## What you get, in plain words
+
+**First, what is a "token"?** Claude reads and writes in small pieces of text called tokens. The more it has to read, the faster you use up your plan or your money. A long chat gets read again at every new step.
+
+TOKEN ZOMBIE is a free add-on for Claude Code. It helps Claude read less of what it doesn't need. You don't need to know how to code to understand what it does:
+
+| Has this happened to you? | How TOKEN ZOMBIE helps |
+|---|---|
+| Pages of confusing text fill your chat | **It keeps a short version** in the chat and saves the full text, so you can ask for it |
+| Your chat gets very long and uses up your limit | **It helps keep the chat smaller** |
+| You don't notice the chat is too long until it's a problem | **It warns you early** |
+| You start a new chat and have to explain everything again | **It saves where you stopped**, so the new chat can continue |
+| You worry Claude might delete something important | **It blocks some risky actions.** It can't catch everything, so still keep backups |
+
+You use Claude Code the same way as before. How much you save depends on your work, and we don't promise a smaller bill.
 
 ## One test run. 1,201 lines.
 
@@ -85,25 +103,6 @@ Left: validation
 NEXT ACTION: add email check
 ```
 
-## Why you might want it
-
-A long chat gets expensive: each new step sends the earlier chat again. TOKEN ZOMBIE helps you keep chats lighter.
-
-### Less noise
-Long, messy output is trimmed. The full text is saved, and you can ask for it back.
-
-### Fewer surprises
-You hear about it before a chat gets too big or starts going in circles.
-
-### Never lose your place
-It saves where you stopped, so a new chat can pick up from there.
-
-### Honest numbers
-Numbers are labelled measured or estimated.
-
-### A safety net
-It blocks some destructive commands. With `tz trap`, you can plant fake secrets and get a block if an AI tool call names one. These checks help, but they can miss things.
-
 ## What we can and can't prove
 
 | One test session | Tokens (estimate) | Measured characters |
@@ -146,3 +145,5 @@ TOKEN ZOMBIE is open source under the **Apache License 2.0**. The design and glu
 ---
 
 A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · [Portfolio](https://rishavm713-create.github.io/) · [EditSutra](https://editsutra.github.io/)
+
+**New (unreleased):** cache timer and once-per-event nudge, report-only update radar, 7 short skills for cache habits, proving work, agent design, permissions, lean rules files, tool testing and workflow packs. See CHANGELOG.md and docs/TZ-SCRIPTS.md.

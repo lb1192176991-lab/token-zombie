@@ -218,3 +218,5 @@ Used in: bin/tzmemsearch.py (chunking, cleaning, section extraction and incremen
 Sutra Intelligence: see docs/legal/LICENSE-SUTRA-INTELLIGENCE.md (separate proprietary licence; credit required).
 ponytail (see above), MIT. Used in: bin/tzlevel.py (lite/normal/strict intensity-level idea only; wording and code are our own). Licence: third_party/ponytail/LICENSE
 hookify and ralph-loop (anthropics/claude-plugins-official, plugins/hookify and plugins/ralph-loop), Apache License 2.0. Used in: bin/tzhookify.py (rule-file format: frontmatter fields event/pattern/action/conditions and operator names, from the public README) and bin/tzralph.py (bounded Stop-hook loop with completion promise, from the public README). Independent code, no source copied, no files vendored.
+
+Ideas (not code) taken from the saved research notes, 2026-12-06: Anthropic's published Claude Code docs and engineering articles, karanb192/cache-tax (MIT), anthropics/single-agent-loop-kit (Apache-2.0). No source code from these projects is copied; TZ Core implements its own versions.
