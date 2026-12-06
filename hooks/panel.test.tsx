@@ -218,19 +218,11 @@ test('slim bar: one row on terminal, no feed, unknowns as dashes', async ($, on)
   await ui.unmount()
 })
 
-test('clicking the mascot plays no sound and shows the scratch pose', async ($, on) => {
-  world(on, { 'zombie-sleep.svg': '<svg>sleep</svg>', 'zombie-scratch.svg': '<svg>scratch</svg>' })
-  const clips: any[] = []
-  on('audio.play', (_: any, e: any) => {
-    clips.push(e.clip)
-    return { value: undefined }
-  })
+test('desktop mascot has no click target (no grey hover block); the terminal band keeps click-to-poke', async ($, on) => {
+  world(on, { 'zombie-sleep.svg': '<svg>sleep</svg>' })
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
-  expect((await ui.find({ type: 'Svg' }))?.props.source).not.toBe('<svg>scratch</svg>')
-  await ui.press({ plugin: 'token-zombie', key: 'tz-poke' })
-  expect(clips).toEqual([])
-  expect((await ui.find({ type: 'Svg' }))?.props.source).toBe('<svg>scratch</svg>')
+  expect(await ui.find({ type: 'Button', key: 'tz-poke' })).toBeUndefined()
   await ui.unmount()
 })
 

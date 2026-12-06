@@ -18,7 +18,7 @@ o=$(python3 $B/tzoss_graph.py howto); has "tz graph" "$o"; ok $? "graph howto"
 # mem adapter: plan gate
 python3 $B/tzoss_mem.py init "$T/plan" >/dev/null; [ -f "$T/plan/task_plan.md" ]; ok $? "mem init"
 python3 $B/tzoss_mem.py gate "$T/plan" >/dev/null; [ $? = 1 ]; ok $? "mem gate fails on fresh plan"
-sed -i.bak -e 's/\*\*Status:\*\* \(pending\|in_progress\)/**Status:** complete/' -e 's/- \[ \]/- [x]/' "$T/plan/task_plan.md"
+sed -i.bak -E -e "s/\*\*Status:\*\* (pending|in_progress)/**Status:** complete/" -e 's/- \[ \]/- [x]/' "$T/plan/task_plan.md"
 python3 $B/tzoss_mem.py gate "$T/plan" >/dev/null; ok $? "mem gate passes when all complete"
 o=$(python3 $B/tzoss_mem.py claude-mem); has "not wired" "$o"; ok $? "mem claude-mem note"
 

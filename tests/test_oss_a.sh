@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")/.."
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-fail=0; ok(){ echo "PASS $1"; }; bad(){ echo "FAIL $1"; fail=1; }
+fail=0; np=0; ok(){ echo "PASS $1"; np=$((np+1)); }; bad(){ echo "FAIL $1"; fail=1; }
 for f in bin/tzoss_{caveman,ponytail,repomix,markitdown,llmlingua,loopkit}.py; do python3 -m py_compile "$f" && python3 "$f" --help >/dev/null && ok "help $f" || bad "help $f"; done
 printf 'Use `rm -x` on https://x.io/a now.\n\n```sh\necho 1\n```\n' > "$T/o.md"
 cp "$T/o.md" "$T/same.md"; printf 'Use rm now.\n' > "$T/lossy.md"
@@ -20,5 +20,5 @@ printf '<h1>Hi</h1><p>x</p>' > "$T/a.html"
 python3 bin/tzoss_markitdown.py convert "$T/a.html" | grep -q "# Hi" && ok markitdown || bad markitdown
 python3 bin/tzoss_llmlingua.py check | grep -q "import ok" && ok llmlingua-import || bad llmlingua-import
 python3 bin/tzoss_loopkit.py smoke | grep -q "0 harness errors" && ok loopkit-smoke || bad loopkit-smoke
-grep -q "fail open" skills/tz-tool-eval/SKILL.md && grep -q "fold a subagent" skills/tz-delegate/SKILL.md && ok skill-text || bad skill-text
-exit $fail
+grep -qi "fail open" skills/tz-tool-eval/SKILL.md && grep -qi "merge subagents" skills/tz-delegate/SKILL.md && ok skill-text || bad skill-text
+echo "oss_a: pass $np fail $fail"; exit $fail

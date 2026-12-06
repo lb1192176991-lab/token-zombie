@@ -20,7 +20,7 @@ def main(a):
             shutil.copytree(K / "examples" / "support-desk", d)
             r = subprocess.run([sys.executable, "-I", "evals/run_eval.py", "--variant", "smoke"], cwd=d,
                                env=dict(os.environ, KIT_MODEL="fake"), capture_output=True, text=True, timeout=120)
-            print((r.stdout.strip().splitlines() or ["(no output)"])[-1] if r.returncode == 0 else "smoke failed")
+            print("\n".join((r.stdout.strip().splitlines() or ["(no output)"])[-3:]) if r.returncode == 0 else "smoke failed")
             sys.stderr.write(r.stderr[-300:])
             return r.returncode
     print(__doc__)
