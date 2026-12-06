@@ -1,0 +1,2 @@
+# cache-tax (karanb192, MIT, upstream e9446e0), read 2026-12-06
+Code read: hooks/register.ts (1585 lines). No network calls, no child processes, no telemetry. It is a Claude Code mod; its keep-warm pings cost tokens (the README says so). Not installed as a mod. TZ use: price table + plan maths in bin/tzoss_cachetax.py (plan only, keep-warm OFF). README statusline install fetches from another repo; not used.

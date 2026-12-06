@@ -1,0 +1,2 @@
+# headroom (headroomlabs-ai, Apache-2.0, upstream d72e56f), read 2026-12-06
+RISK: anonymous beacon uploads session counters by default (SECURITY.md); disable with HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1, HEADROOM_OFFLINE=1. Proxy mode sits in the request path. Already installed via uv tool (0.45.0); kept OFF, not default, never run proxy/init. bin/tzoss_headroom.py reports status only.
