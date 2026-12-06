@@ -218,12 +218,13 @@ test('slim bar: one row on terminal, no feed, unknowns as dashes', async ($, on)
   await ui.unmount()
 })
 
-test('desktop mascot has no click target (no grey block); /scratch shows the scratch pose', async ($, on) => {
+test('clicking the TOKEN ZOMBIE title, or /scratch, shows the scratch pose', async ($, on) => {
   world(on, { 'zombie-sleep.svg': '<svg>sleep</svg>', 'zombie-scratch.svg': '<svg>scratch</svg>' })
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
-  expect(await ui.find({ type: 'Button', key: 'tz-poke' })).toBeUndefined()
   expect((await ui.find({ type: 'Svg' }))?.props.source).not.toBe('<svg>scratch</svg>')
+  await ui.press({ plugin: 'token-zombie', key: 'tz-poke' })
+  expect((await ui.find({ type: 'Svg' }))?.props.source).toBe('<svg>scratch</svg>')
   await $.command.run({ command: 'scratch' })
   expect((await ui.find({ type: 'Svg' }))?.props.source).toBe('<svg>scratch</svg>')
   await ui.unmount()

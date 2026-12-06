@@ -472,9 +472,20 @@ export const register: Register = on => {
         >
           <Box key="tz-title" flexDirection="row" flexShrink={0}>
             <Box width={10} flexShrink={0} />
-            <Text weight="bold">
-              TOKEN {zombie(Text, true)}
-            </Text>
+            <Button
+              key="tz-poke"
+              label="Poke the zombie"
+              plain
+              onPress={async () => {
+                const t = await $.clock.now() // same clock the render compares against
+                await update($, scratch, () => t)
+                if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
+              }}
+            >
+              <Text weight="bold">
+                TOKEN {zombie(Text, true)}
+              </Text>
+            </Button>
           </Box>
           {nums.map(([k, v, l, isG]) => (
             <Box key={`n-${k}`} flexDirection="column" alignItems="center" flexShrink={1}>
