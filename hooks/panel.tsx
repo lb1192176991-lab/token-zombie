@@ -521,14 +521,14 @@ export const register: Register = on => {
               key="tz-poke"
               label=" "
               plain
-              hover={{ inverse: false, backgroundColor: 'transparent' }}
+              hover={{ inverse: false, color: 'transparent', backgroundColor: 'transparent' }}
               onPress={async () => {
                 const t = await $.clock.now() // same clock the render compares against
                 await update($, scratch, () => t)
                 if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
               }}
             >
-              <Text inverse={false} backgroundColor="transparent">{Array.from({ length: 5 }, () => ' '.repeat(10)).join('\n')}</Text>
+              <Text inverse={false} color="transparent" backgroundColor="transparent">{Array.from({ length: 5 }, () => ' '.repeat(10)).join('\n')}</Text>
             </Button>
           </Box>
         ) : null}
