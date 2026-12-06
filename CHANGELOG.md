@@ -1,4 +1,18 @@
 # Changelog
+## v2.3.0 (2026-12-06)
+Plain words: one command (`tz do`) now does most jobs, a set of optional free tools sits behind it (all off until you turn them on), and a checklist proves what is built. No savings numbers are claimed for the new tools; they are not measured yet.
+- `tz do VERB`: one entry point for map, find, sym, pack, read, convert, big, plan, memory, remember, cache, cost, check, shrink, keepwarm, hud, loopeval, rules, local. It picks the right tool itself.
+- `tz oss status|on|off|run NAME`: 14 optional open-source tools (caveman, ponytail, LLMLingua, repomix, markitdown, Graphify, Gortex, tokensave, ripwire, planning-with-files, cache-tax, claude-hud, llama.cpp, headroom status). All OFF by default; only one text trimmer at a time.
+- `tz do remember`: clean-room replacement for claude-mem's auto-capture (no background program, no AI call, no telemetry); `tz mem search` finds it.
+- Clean-room tools for projects without a licence: `tzoss_contextmode` (keeps big output out of the chat) and `tzoss_symbols` (read or edit one function). Specs in `docs/clean-room/`.
+- `tz ledger`: a checklist of 202 items with status from file evidence (built, merged, owner-only). Exit code 1 if an item has no evidence.
+- `tz cache`: prompt-cache timer; `tzwarn` adds a once-per-event cache/idle warning to the prompt hook.
+- `tz skillaudit`, `tz hookcap`, `tz handoffcheck`, `tz logchain`: read-only checks.
+- `tz settings --deny`: merges rules that block reading secret files (`.env`, SSH keys). Adds only what is missing, makes a backup first.
+- 7 new skills plus about 20 added rules (cache habits, prove-the-work, agent design, permissions, lean CLAUDE.md, tool evaluation, workflow packs).
+- Bar: clicking the TOKEN ZOMBIE title, or typing `/scratch`, makes the zombie scratch. The grey block over the zombie is gone (the desktop app draws a box on any button over the picture).
+- Licence: Apache 2.0, final. Licences of every adopted tool are in NOTICE.
+- Tests: full suite 3957 pass, 0 fail (baseline 3841); `claude plugin test` 25/0; bar guard 8/0. Open-source test files are no longer vendored.
 ## Unreleased
 - New skills (always-loaded text +268 words, bodies load only on use): `tz-cache-habits`, `tz-prove-the-work`, `tz-agent-design`, `tz-permissions`, `tz-lean-claudemd`, `tz-tool-eval`, `tz-workflow-packs`; `tz-delegate` gets rule 8 (no subagent per task type, no chains). Claims from videos are marked UNVERIFIED in each skill.
 - `skills/token-zombie/references/lessons.md`: 25 rules from the saved notes plus docs facts, one file, no extra always-loaded text.
