@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""TZ adapter for DietrichGebert/ponytail (MIT). Local, no network, no model call.
+  map [DIR]   codebase map (top-level functions/classes per folder, ~2000 chars; PONYTAIL_MAP_CHARS) via node
+  rules       print ponytail's 'reuse first, write less' rules (OFF by default: nothing is injected)"""
+import os, pathlib, shutil, subprocess, sys
+
+P = pathlib.Path(__file__).resolve().parent.parent / "third_party" / "ponytail"
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if a[0] == "rules":
+        print((P / "skills" / "ponytail" / "SKILL.md").read_text())
+        return 0
+    if a[0] == "map":
+        node = shutil.which("node")
+        if not node:
+            sys.exit("tzoss_ponytail: node not found")
+        d = os.path.abspath(a[1] if len(a) > 1 else os.getcwd())
+        r = subprocess.run([node, str(P / "hooks" / "ponytail-map.js"), d], capture_output=True, text=True, timeout=30)
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        return r.returncode
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

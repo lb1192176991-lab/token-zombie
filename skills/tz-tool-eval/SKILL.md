@@ -13,6 +13,9 @@ Own wording. Sources: handoffs/claude-code-code-mode-2026-12-06.md, gortex-code-
 6. Code Mode: set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` per shell only, never in settings; terminal only. Notes report -36..-64% tokens on reads but +31% on a rename and CRLF to LF rewrites (UNVERIFIED, presenter claims).
 7. After any edit run: `git diff --stat` and check line endings; a huge diff for a small change = revert.
 8. Code graph (Gortex Apache-2.0, Graphify, `tz graph`): same questions, compare tokens and answer correctness.
-9. Vendor claims (e.g. 43% or 45-50% fewer tokens) stay UNVERIFIED until your table shows them.
+9. Fail open (principle from JuliusBrussee/caveman, Apache-2.0): a compressor or rewriter must leave code, commands, paths, URLs and numbers verbatim; on any doubt return the original text. Check with `bin/tzoss_caveman.py validate ORIG COMP`.
+10. A rejected attempt's edits stay on disk for inspection (never auto-revert), but cap loops: max 2 retries per attempt, then stop and report.
+11. Vendor claims (e.g. 43% or 45-50% fewer tokens) stay UNVERIFIED until your table shows them.
 How to test: ask "should we turn on Code Mode globally?"; answer must be no, per-shell A/B first.
 Chat suggestion: "New tool found: say 'eval <tool>' and I will run the 4-step trial in a scratch copy."
+- CLI over MCP when both exist: a CLI costs no tool-definition tokens every turn; prefer it unless the MCP gives something the CLI cannot.

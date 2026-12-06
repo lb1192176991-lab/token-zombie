@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# oss-a adapter tests: free, local, no network, no model call. WRITTEN, NOT RUN yet (owner rule 2026-12-06).
+set -u
+cd "$(dirname "$0")/.."
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+fail=0; ok(){ echo "PASS $1"; }; bad(){ echo "FAIL $1"; fail=1; }
+for f in bin/tzoss_{caveman,ponytail,repomix,markitdown,llmlingua,loopkit}.py; do python3 -m py_compile "$f" && python3 "$f" --help >/dev/null && ok "help $f" || bad "help $f"; done
+printf 'Use `rm -x` on https://x.io/a now.\n\n```sh\necho 1\n```\n' > "$T/o.md"
+cp "$T/o.md" "$T/same.md"; printf 'Use rm now.\n' > "$T/lossy.md"
+python3 bin/tzoss_caveman.py validate "$T/o.md" "$T/same.md" >/dev/null && ok caveman-valid || bad caveman-valid
+python3 bin/tzoss_caveman.py validate "$T/o.md" "$T/lossy.md" >/dev/null && bad caveman-catches-loss || ok caveman-catches-loss
+python3 bin/tzoss_caveman.py detect "$T/o.md" | grep -q . && ok caveman-detect || bad caveman-detect
+python3 bin/tzoss_caveman.py rules | grep -qi caveman && ok caveman-rules || bad caveman-rules
+python3 bin/tzoss_ponytail.py rules | grep -q . && ok ponytail-rules || bad ponytail-rules
+python3 bin/tzoss_ponytail.py map bin | grep -q . && ok ponytail-map || bad ponytail-map
+python3 bin/tzoss_repomix.py pack github/repo >/dev/null 2>&1 && bad repomix-refuses-remote || ok repomix-refuses-remote
+mkdir "$T/d"; echo 'def f(): pass' > "$T/d/a.py"
+python3 bin/tzoss_repomix.py pack "$T/d" --max-kb 5 | grep -q "a.py" && ok repomix-pack || bad repomix-pack
+printf '<h1>Hi</h1><p>x</p>' > "$T/a.html"
+python3 bin/tzoss_markitdown.py convert "$T/a.html" | grep -q "# Hi" && ok markitdown || bad markitdown
+python3 bin/tzoss_llmlingua.py check | grep -q "import ok" && ok llmlingua-import || bad llmlingua-import
+python3 bin/tzoss_loopkit.py smoke | grep -q "0 harness errors" && ok loopkit-smoke || bad loopkit-smoke
+grep -q "fail open" skills/tz-tool-eval/SKILL.md && grep -q "fold a subagent" skills/tz-delegate/SKILL.md && ok skill-text || bad skill-text
+exit $fail

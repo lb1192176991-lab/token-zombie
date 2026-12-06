@@ -13,4 +13,5 @@ Own wording. Rule text is also printed by `tz delegate`.
 6. The planner reads the result (diff, test output), not the worker's claim. Re-plan on the top model only when a step fails twice.
 7. Never delegate security, data-deletion or other irreversible decisions to a cheaper model.
 8. No subagent per task type (use a skill) and no subagent that spawns subagents; see tz-agent-design.
+9. Before adding or removing a subagent, score the same fixed task set with and without it (measure); merge subagents that always run together; fold a subagent into a skill + tools one at a time, re-score after each, keep only what holds. Source: anthropics/single-agent-loop-kit (Apache-2.0), own words.
 Pair with `tz split` (independent parts) and `tz route` (model advice). Savings are unmeasured until `tz ab` is run.
