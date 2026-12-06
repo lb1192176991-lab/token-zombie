@@ -514,24 +514,7 @@ export const register: Register = on => {
             <Svg source={claws} alt="claw marks" width={400} height={124} />
           </Box>
         ) : null}
-        {src ? (
-          // a Button cannot hold an Svg, so a clear (blank-text) click target covers the zombie's body. hover/inverse off: no grey block (owner 2026-12-06)
-          <Box key="tz-poke-box" position="absolute" top={0} left={1}>
-            <Button
-              key="tz-poke"
-              label=" "
-              plain
-              hover={{ inverse: false, color: 'transparent', backgroundColor: 'transparent' }}
-              onPress={async () => {
-                const t = await $.clock.now() // same clock the render compares against
-                await update($, scratch, () => t)
-                if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
-              }}
-            >
-              <Text inverse={false} color="transparent" backgroundColor="transparent">{Array.from({ length: 5 }, () => ' '.repeat(10)).join('\n')}</Text>
-            </Button>
-          </Box>
-        ) : null}
+        {/* owner 2026-12-06: no click target over the zombie. The desktop draws a Button natively, with a grey hover/focus block that cannot be styled away; the terminal band keeps its click-to-poke. */}
       </Box>
     )
   })
