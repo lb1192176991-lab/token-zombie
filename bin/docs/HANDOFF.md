@@ -28,7 +28,7 @@ Git: main@2a3c33f (2a3c33f Fix feature counts and unproven claims); 20 uncommitt
 - bin/docs/DEVELOPMENT-STATE.md (17c9b7e67a:66)
 - bin/docs/HANDOFF.md (a798ec85e1:1317)
 - bin/docs/NEXT-SESSION.md (cde3fa8d13:370)
-- gate-report.md (41c487c742:7035)
+- docs/gate-report.md (41c487c742:7035)
 ## Blockers / unresolved
 - none
 ## Errors and findings

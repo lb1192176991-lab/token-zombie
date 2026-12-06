@@ -1,7 +1,7 @@
-# HANDOFF (authoritative, 2026-11-30 16:29, reason: ctx 70%)
+# HANDOFF (authoritative, 2026-12-06 21:27, reason: bar)
 Objective: not set
 Phase: not set
-Git: growth-distribution@8a25de8 (8a25de8 Open source under Apache 2.0, launch video, Windows restore test fix); 0 uncommitted, 0 staged
+Git: main@85c332e (85c332e website: numbers card uses its free space (how they fit, best day and 7-day estimates)); 0 uncommitted, 0 staged
 ## Done
 - none
 ## Partial (NOT complete)

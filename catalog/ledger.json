@@ -2404,14 +2404,20 @@
   {
    "id": "BAR-fix",
    "source": "owner list",
-   "requirement": "Zombie bar fix: hover transparent in hooks/panel.tsx",
+   "requirement": "Zombie bar: no grey block over the zombie; clicking the title or /scratch makes it scratch",
    "kind": "rule",
    "decision": "",
    "check": [
     {
      "t": "grep",
      "p": "hooks/panel.tsx",
-     "re": "hover=\\{\\{ inverse: false, backgroundColor: 'transparent' \\}\\}",
+     "re": "name: 'scratch'",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "hooks/panel.tsx",
+     "re": "key=\"tz-poke\"",
      "lvl": "built"
     },
     {
