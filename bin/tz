@@ -63,6 +63,9 @@ HELP = """tz <command> [args]
   web fetch URL --q "question"                   fetch a page once (15 min cache), print only passages that answer it
   money [transcript]                            cost split of a chat: cached vs uncached input (list-price estimate)
   diffscan [--repo DIR]                         CRLF/LF damage and huge-diff check after edits
+  oss status|on|off|run NAME [ARGS]             opt-in open-source adapters (all OFF by default)
+  ledger [--md]                                 master ledger: every requested item with file-evidence status
+  skillaudit|hookcap|handoffcheck|logchain      read-only audits (skill budget, hook output cap, handoff size, log chain)
   radar run|due                                 report-only watch of saved repos and Claude Code changelog
   tasks | diffcheck                              tokens per task; Stop-style diff check now (dead/duplicate/unused/spread)
   sessions [merge|plan "A" "B"|handoff]       auto handoff, session policy, disjoint parallel plan, child-branch merge list
@@ -243,7 +246,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck'}
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'oss': 'tzoss', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain'}
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)

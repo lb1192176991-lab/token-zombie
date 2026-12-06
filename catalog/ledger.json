@@ -1,0 +1,3743 @@
+{
+ "schema": 1,
+ "note": "Status is computed by bin/tzledger.py from evidence in the repo; edit this file only to add/change items or checks. Path fields may be a|b alternatives (any matches) or globs; dirs are searched recursively (third_party excluded).",
+ "items": [
+  {
+   "id": "IDEA-01",
+   "source": "IDEAS-TABLE row 1",
+   "requirement": "Never switch model mid-chat (cache per model)",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?i)model",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-02",
+   "source": "IDEAS-TABLE row 2",
+   "requirement": "Hooks that inject mid-session: keep prefix stable (append only)",
+   "kind": "rule",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?i)prefix",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-03",
+   "source": "IDEAS-TABLE row 3",
+   "requirement": "Cache warm/cold timer in TZ bar",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcache.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "hooks/panel.tsx",
+     "re": "tzcache",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-04",
+   "source": "IDEAS-TABLE row 4",
+   "requirement": "Tell Claude where the thing is so it reads one file",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md|skills/token-zombie/SKILL.md|bin/tz-guard.py",
+     "re": "(?i)where",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-05",
+   "source": "IDEAS-TABLE row 5",
+   "requirement": "CLAUDE.md under ~200 lines; processes into skills",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "200",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-06",
+   "source": "IDEAS-TABLE row 6",
+   "requirement": "Per-line test: could Claude learn this from the code?",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)learn",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-07",
+   "source": "IDEAS-TABLE row 7",
+   "requirement": "/doctor prompt audit to drop obsolete lines",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "/doctor",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-08",
+   "source": "IDEAS-TABLE row 8",
+   "requirement": "No ALL-CAPS/never without reason; true never-events go to deny rules",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md|skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)reason",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-09",
+   "source": "IDEAS-TABLE row 9",
+   "requirement": "'When instructions and code disagree, code wins' line",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)code wins|code win",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-10",
+   "source": "IDEAS-TABLE row 10",
+   "requirement": "Auto-compact 300k/400k advice only; owner 500k stays",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md|skills/tz-model-choice/SKILL.md|docs|handoffs",
+     "re": "500k",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-11",
+   "source": "IDEAS-TABLE row 11",
+   "requirement": "cleanupPeriodDays: mine old sessions for repeated explanations",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md|skills/tz-lean-claudemd/SKILL.md",
+     "re": "cleanupPeriodDays",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-12",
+   "source": "IDEAS-TABLE row 12",
+   "requirement": "Applied Learning / corrected-twice section",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md|skills/tz-prove-the-work/SKILL.md|skills/token-zombie/references/lessons.md",
+     "re": "(?i)corrected twice|applied learning|lessons",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-13",
+   "source": "IDEAS-TABLE row 13",
+   "requirement": "Every correction becomes a deterministic check",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)correction",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-14",
+   "source": "IDEAS-TABLE row 14",
+   "requirement": "Done means proven: show output before saying finished",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)proven|proof",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-15",
+   "source": "IDEAS-TABLE row 15",
+   "requirement": "Builder never grades itself: fresh reviewer",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)grade|self-approv|fresh",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-16",
+   "source": "IDEAS-TABLE row 16",
+   "requirement": "One-way doors list (send, delete, pay, publish)",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md|skills/careful-zones/SKILL.md",
+     "re": "(?i)one-way",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-17",
+   "source": "IDEAS-TABLE row 17",
+   "requirement": "Measure token share spent on verification",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md|skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)verification tokens|spent on verif",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-18",
+   "source": "IDEAS-TABLE row 18",
+   "requirement": "verify skill: open app, check change, save steps",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)verify skill|verification skill",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-19",
+   "source": "IDEAS-TABLE row 19",
+   "requirement": "Blocking hooks must exit 2 not 1",
+   "kind": "rule",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md|skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)exit 2",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-20",
+   "source": "IDEAS-TABLE row 20",
+   "requirement": "Stop hook blocking finish until check passes",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md|docs/HOOK-SNIPPETS.md",
+     "re": "(?i)stop hook",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-21",
+   "source": "IDEAS-TABLE row 21",
+   "requirement": "Deny rules for .env/keys/licence files",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/settings-deny-secrets.template.json",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "(?i)deny",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-22",
+   "source": "IDEAS-TABLE row 22",
+   "requirement": "/auto mode setup and trusted repos; pair with deny rules",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "(?i)auto mode",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-23",
+   "source": "IDEAS-TABLE row 23",
+   "requirement": "/sandbox for long or untrusted runs",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "/sandbox",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-24",
+   "source": "IDEAS-TABLE row 24",
+   "requirement": "Switch off unused MCP/connectors per project",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-setup-tips/SKILL.md|skills/tz-tool-eval/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "(?i)unused MCP|/mcp",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-25",
+   "source": "IDEAS-TABLE row 25",
+   "requirement": "/btw side question not added to main chat",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "/btw",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-26",
+   "source": "IDEAS-TABLE row 26",
+   "requirement": "/clear on new task; /rewind after 2 failed corrections",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "/rewind",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-27",
+   "source": "IDEAS-TABLE row 27",
+   "requirement": "Effort level: medium default, high for hard work",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-model-choice/SKILL.md",
+     "re": "(?i)effort",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-28",
+   "source": "IDEAS-TABLE row 28",
+   "requirement": "Advisor: start of risky task and once before done",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-model-choice/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)advisor",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-29",
+   "source": "IDEAS-TABLE row 29",
+   "requirement": "Never a subagent per task type; keep bulk-read + reviewer",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-delegate/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)per task type|task-type",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-30",
+   "source": "IDEAS-TABLE row 30",
+   "requirement": "Main agent plans and does (planner/doer split test)",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-delegate/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)planner",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-31",
+   "source": "IDEAS-TABLE row 31",
+   "requirement": "No subagent spawning subagents",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-delegate/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)subagent.{0,40}subagent|chain",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-32",
+   "source": "IDEAS-TABLE row 32",
+   "requirement": "10 golden tasks, repeat runs, report flipped tasks",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "bin/tzbench.py|bin/tztbench.py|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)golden|flip",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-33",
+   "source": "IDEAS-TABLE row 33",
+   "requirement": "Audit skill/subagent count with skill-doctor cost",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzskillaudit.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzskillaudit",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-34",
+   "source": "IDEAS-TABLE row 34",
+   "requirement": "Group tools by intent; tool search when 30-50+ defs",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tztoolprune.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "toolprune",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-35",
+   "source": "IDEAS-TABLE row 35",
+   "requirement": "Code Mode (env var) A/B, per-shell, never global",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)code mode",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-36",
+   "source": "IDEAS-TABLE row 36",
+   "requirement": "Code Mode risks: CRLF rewrite, +31% rename; git diff --stat after",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)CRLF|diff --stat",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzdiffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "diffscan",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-37",
+   "source": "IDEAS-TABLE row 37",
+   "requirement": "Measure money not tokens (cached vs uncached)",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzmoney.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzmoney",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-38",
+   "source": "IDEAS-TABLE row 38",
+   "requirement": "Gortex vs Graphify vs tz graph benchmark",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)gortex",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "third_party/gortex/NOTICE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-39",
+   "source": "IDEAS-TABLE row 39",
+   "requirement": "RTK trims command output (already in use)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|NOTICE|README.md",
+     "re": "(?i)\\brtk\\b",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-40",
+   "source": "IDEAS-TABLE row 40",
+   "requirement": "Ponytail: ask do-I-need-this before writing code",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/ponytail/README.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-41",
+   "source": "IDEAS-TABLE row 41",
+   "requirement": "Caveman short-answer mode (rival); measure not quote",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/caveman/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-42",
+   "source": "IDEAS-TABLE row 42",
+   "requirement": "LLMLingua prompt compression (measure loss)",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/llmlingua/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-43",
+   "source": "IDEAS-TABLE row 43",
+   "requirement": "Repomix single-file packing (DROP: big output)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|NOTICE",
+     "re": "(?i)repomix",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-44",
+   "source": "IDEAS-TABLE row 44",
+   "requirement": "MarkItDown PDF/Office to Markdown for cheap reading",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/markitdown/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-45",
+   "source": "IDEAS-TABLE row 45",
+   "requirement": "llama.cpp local small model for bulk reading",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/llama.cpp/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-46",
+   "source": "IDEAS-TABLE row 46",
+   "requirement": "claude-mem long-term memory vs handoffs",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/claude-mem/NOTICE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-47",
+   "source": "IDEAS-TABLE row 47",
+   "requirement": "Matt Pocock skills Grill Me interview before plan",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/mattpocock-skills/README.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-48",
+   "source": "IDEAS-TABLE row 48",
+   "requirement": "last30days research skill (DROP: not a token saver)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)last30days",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-49",
+   "source": "IDEAS-TABLE row 49",
+   "requirement": "Cheap backend models for bulk read: Qwen4 35B-A3B, Ergo",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)qwen4|ergo",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-50",
+   "source": "IDEAS-TABLE row 50",
+   "requirement": "Qwen4 Max via OpenRouter (DROP: only ~30% cheaper)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)qwen4 max|openrouter",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-51",
+   "source": "IDEAS-TABLE row 51",
+   "requirement": "Run Ergo locally 626 GB (DROP: cannot run)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)ergo",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-52",
+   "source": "IDEAS-TABLE row 52",
+   "requirement": "magpie pooling paid plans (DROP, cost idea only)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|NOTICE",
+     "re": "(?i)magpie",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-53",
+   "source": "IDEAS-TABLE row 53",
+   "requirement": "Cloudflare security-audit-skill as pre-release check",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/security-audit-skill/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/careful-zones/SKILL.md|skills/breaker-agent/SKILL.md",
+     "re": "(?i)security-audit|cloudflare",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-54",
+   "source": "IDEAS-TABLE row 54",
+   "requirement": "Outcome check per task: cost per outcome",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md|skills/tz-tool-eval/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "(?i)cost per outcome|outcome",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-55",
+   "source": "IDEAS-TABLE row 55",
+   "requirement": "Ask whether the task should exist before automating",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/token-zombie/SKILL.md|skills/tz-direction-check/SKILL.md|skills/tz-craft/SKILL.md",
+     "re": "(?i)should exist|should this exist|simplicity",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-56",
+   "source": "IDEAS-TABLE row 56",
+   "requirement": "Anti-slop kill-phrase list for writing",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|skills",
+     "re": "(?i)kill-phrase|kill phrase",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-57",
+   "source": "IDEAS-TABLE row 57",
+   "requirement": "deslop skill (remove AI code clutter)",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|skills",
+     "re": "(?i)deslop",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-58",
+   "source": "IDEAS-TABLE row 58",
+   "requirement": "Never reproduce another company's product without permission",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/careful-zones/SKILL.md|skills/tz-real-users/SKILL.md",
+     "re": "(?i)without permission|another company",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-59",
+   "source": "IDEAS-TABLE row 59",
+   "requirement": "Similarity check at 3 widths (Studio, DROP)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)similarity check",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-60",
+   "source": "IDEAS-TABLE row 60",
+   "requirement": "Gradual rollout + rollback + monitoring line",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-real-users/SKILL.md",
+     "re": "(?i)rollback",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-61",
+   "source": "IDEAS-TABLE row 61",
+   "requirement": "Two-simultaneous-users test as breaker-agent check",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/breaker-agent/SKILL.md",
+     "re": "(?i)two .{0,20}users|simultaneous",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-62",
+   "source": "IDEAS-TABLE row 62",
+   "requirement": "State design decisions before coding (Studio, DROP)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)design decisions",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-63",
+   "source": "IDEAS-TABLE row 63",
+   "requirement": "CLI over MCP when both exist",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md|skills/tz-setup-tips/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "(?i)CLI over MCP|CLI .{0,10}over .{0,5}MCP",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-64",
+   "source": "IDEAS-TABLE row 64",
+   "requirement": "Goal command with finish line + checker (already tz-loop)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-loop/SKILL.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-65",
+   "source": "IDEAS-TABLE row 65",
+   "requirement": "'You are owner/maintainer' prompt (DROP)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)owner/maintainer",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-66",
+   "source": "IDEAS-TABLE row 66",
+   "requirement": "Ask 'why couldn't you find that without me telling you?'",
+   "kind": "rule",
+   "decision": "ADD",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md|skills/token-zombie/SKILL.md",
+     "re": "(?i)without me telling",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-67",
+   "source": "IDEAS-TABLE row 67",
+   "requirement": "Quarterly audit of setup vs official docs",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-setup-tips/SKILL.md|skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)quarterly",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-68",
+   "source": "IDEAS-TABLE row 68",
+   "requirement": "Claude Code Projects orchestrated threads (beta)",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-delegate/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?i)projects",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-69",
+   "source": "IDEAS-TABLE row 69",
+   "requirement": "single-agent-loop-kit migration on TZ subagent set",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/single-agent-loop-kit/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "IDEA-70",
+   "source": "IDEAS-TABLE row 70",
+   "requirement": "Paperclip multi-agent company mgmt (DROP)",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)paperclip",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-ECC",
+   "source": "TZ-CORE-CHECKLIST + README",
+   "requirement": "Study affaan-m/ECC (MIT), list features TZ lacks",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/everything-claude-code/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)\\bECC\\b|everything-claude-code",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-caveman",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Compare caveman (Apache-2.0); measure, do not quote 43%",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/caveman/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "caveman",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_caveman.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_caveman",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-ponytail",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Compare ponytail (MIT) rules vs TZ rules",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/ponytail/README.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "ponytail",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_ponytail.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_ponytail",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-claude-mem",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Compare claude-mem (Apache-2.0) vs handoffs",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/claude-mem/NOTICE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-planning-with-files",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "planning-with-files (MIT) integration",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/planning-with-files/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "planning-with-files",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzplanfiles.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzplanfiles",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-claude-hud",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "claude-hud (MIT) mapped to TZ bar",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/claude-hud/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "claude-hud",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_hud.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_hud",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-context-mode",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "context-mode (no licence): clean-room rebuild from spec",
+   "kind": "clean-room",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/context-mode/NOTICE",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "docs/clean-room/*context*mode*",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/*context*mode*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-serena",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "serena (no licence): clean-room rebuild from spec",
+   "kind": "clean-room",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/serena/README.md",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "docs/clean-room/*serena*",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_symbols.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-harness2",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "harness2 ideas into tz-loop/breaker-agent/careful-zones",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/harness2/FINDINGS.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-loop/SKILL.md|skills/breaker-agent/SKILL.md|skills/careful-zones/SKILL.md",
+     "re": "(?i)harness2",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-security-audit-skill",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Cloudflare security-audit-skill (MIT) checklist items",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/security-audit-skill/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "security-audit-skill",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/careful-zones/SKILL.md|skills/breaker-agent/SKILL.md",
+     "re": "(?i)security-audit|cloudflare",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-LLMLingua",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "LLMLingua (MIT) evaluation",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/llmlingua/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "LLMLingua",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_llmlingua.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_llmlingua",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-repomix",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "repomix (MIT) careful use",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/repomix/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "repomix",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_repomix.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_repomix",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-markitdown",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "markitdown (MIT) PDF/Office to Markdown",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/markitdown/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "markitdown",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_markitdown.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_markitdown",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-llama.cpp",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "llama.cpp (MIT) local model for bulk reading",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/llama.cpp/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "llama.cpp",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_llama.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_llama",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-tokensave",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "tokensave (MIT) code index; read before use",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/tokensave/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "tokensave",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-Graphify",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Graphify (Apache-2.0) code graph",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/graphify/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "Graphify",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_graph.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_graph",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-Gortex",
+   "source": "TZ-CORE-CHECKLIST",
+   "requirement": "Gortex (Apache-2.0) code graph MCP",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/gortex/LICENSE.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "Gortex",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-ripwire",
+   "source": "TZ-CORE-CHECKLIST + research B11",
+   "requirement": "ripwire (Apache-2.0) find-code-without-reading idea / SessionStart text",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/ripwire/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "ripwire",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-headroom",
+   "source": "TZ-CORE-CHECKLIST + research B6",
+   "requirement": "headroom (Apache-2.0) tool-output compression, A/B vs RTK",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/headroom/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "headroom",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_headroom.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_headroom",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-cache-tax",
+   "source": "TZ-CORE-CHECKLIST + research B2",
+   "requirement": "cache-tax (MIT) cold-send cost estimate + keep-warm",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/cache-tax/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "cache-tax",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_cachetax.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_cachetax",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-magpie",
+   "source": "owner list + IDEAS 52",
+   "requirement": "magpie: idea only, clean-room, never install",
+   "kind": "clean-room",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "absent",
+     "p": "third_party/magpie",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|NOTICE",
+     "re": "(?i)magpie",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-single-agent-loop-kit",
+   "source": "TZ-CORE-CHECKLIST + research B1",
+   "requirement": "single-agent-loop-kit (Apache-2.0) with NOTICE",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/single-agent-loop-kit/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "single-agent-loop-kit",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "bin/tzoss_loopkit.py",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzoss_loopkit",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-Tracekit",
+   "source": "research B22",
+   "requirement": "Tracekit idea: hash-chained auto.log (tamper evidence), no signing",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzlogchain.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzlogchain.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzlogchain",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-free-claude-code",
+   "source": "TZ-CORE-CHECKLIST + README",
+   "requirement": "free-claude-code: do NOT install; decision recorded",
+   "kind": "rule",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "absent",
+     "p": "third_party/free-claude-code",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "catalog/tools.json|docs|handoffs|NOTICE",
+     "re": "free-claude-code",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-code-mode",
+   "source": "owner list + IDEAS 35",
+   "requirement": "Code Mode A/B, per-shell, documented",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)code mode",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-advisor",
+   "source": "owner list + IDEAS 28",
+   "requirement": "Advisor: hard steps only",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-model-choice/SKILL.md|skills/tz-agent-design/SKILL.md|bin/tz-guard.py",
+     "re": "(?i)advisor",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-25-rules",
+   "source": "owner list",
+   "requirement": "25 prove-the-work/cache/permissions/agent rules in skills",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "count",
+     "p": "skills/tz-prove-the-work/SKILL.md|skills/tz-cache-habits/SKILL.md|skills/tz-permissions/SKILL.md|skills/tz-agent-design/SKILL.md",
+     "re": "(?m)^\\s*(\\d+[.)]|[-*])\\s+\\S",
+     "min": 25,
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-1",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: agent design",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-2",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: cache habits",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-3",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: lean CLAUDE.md",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-4",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: permissions",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-permissions/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-5",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: prove the work",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-prove-the-work/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-6",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: tool evaluation (Code Mode, code graph)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SKILL-7",
+   "source": "BUILD-FROM-LINKS SKILL CONVERSION cluster",
+   "requirement": "New skill: everyday + coding workflow packs",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?i)how to test",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?i)source",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?m)^description:",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzcache",
+   "source": "owner list + research",
+   "requirement": "Script tzcache: cache warm/cold timer + statusline prompt_cache",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcache.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzcache.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzcache",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzradar",
+   "source": "owner list + research",
+   "requirement": "Script tzradar: report-only radar of watched repos + changelog",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzradar.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzradar.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzradar",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzautolog",
+   "source": "owner list + research",
+   "requirement": "Script tzautolog: auto.log of automatic actions",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzautolog.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzautolog.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzautolog",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzdiffcheck",
+   "source": "owner list + research",
+   "requirement": "Script tzdiffcheck: CRLF/LF + huge diff check",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzdiffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzdiffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzdiffcheck",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzmoney",
+   "source": "owner list + research",
+   "requirement": "Script tzmoney: cached vs uncached cost split",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzmoney.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzmoney.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzmoney",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzwarn",
+   "source": "owner list + research",
+   "requirement": "Script tzwarn: once-per-event chat warnings",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzwarn.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzwarn.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzwarn",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzskillaudit",
+   "source": "owner list + research",
+   "requirement": "Script tzskillaudit: skill description/body budget audit",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzskillaudit.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzskillaudit.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzskillaudit",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzhookcap",
+   "source": "owner list + research",
+   "requirement": "Script tzhookcap: hook output <10k chars + ../ path check",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhookcap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzhookcap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhookcap",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzhandoffcheck",
+   "source": "owner list + research",
+   "requirement": "Script tzhandoffcheck: handoff size/index check",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhandoffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzhandoffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhandoffcheck",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzlogchain",
+   "source": "owner list + research",
+   "requirement": "Script tzlogchain: hash-chained log",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzlogchain.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzlogchain.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzlogchain",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "SCRIPT-tzwarn-test",
+   "source": "owner list",
+   "requirement": "tests/test_tzwarn.sh and test_tzaudit.sh exist (not run)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "tests/test_tzwarn.sh",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "tests/test_tzaudit.sh",
+     "lvl": "built"
+    },
+    {
+     "t": "cmd",
+     "c": [
+      "bash",
+      "-n",
+      "tests/test_tzwarn.sh"
+     ],
+     "lvl": "built"
+    },
+    {
+     "t": "cmd",
+     "c": [
+      "bash",
+      "-n",
+      "tests/test_tzaudit.sh"
+     ],
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CMD-money",
+   "source": "owner list",
+   "requirement": "`tz money` command",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzmoney.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'money': 'tzmoney'",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "(?m)^\\s+money\\b",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "CMD-radar",
+   "source": "owner list",
+   "requirement": "`tz radar` command",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzradar.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'radar': 'tzradar'",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "(?m)^\\s+radar\\b",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "CMD-autolog",
+   "source": "owner list",
+   "requirement": "`tz autolog` command",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzautolog.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'autolog': 'tzautolog'",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "(?m)^\\s+autolog\\b",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "CMD-diffscan",
+   "source": "owner list",
+   "requirement": "`tz diffscan` command",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzdiffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'diffscan': 'tzdiffcheck'",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "(?m)^\\s+diffscan\\b",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "DENY-merge",
+   "source": "owner list + candidate 2",
+   "requirement": "Deny-rule settings merge (template + merge command)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/settings-deny-secrets.template.json",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz-settings.py",
+     "re": "(?i)deny",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "deny",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "BAR-fix",
+   "source": "owner list",
+   "requirement": "Zombie bar fix: hover transparent in hooks/panel.tsx",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "hooks/panel.tsx",
+     "re": "hover=\\{\\{ inverse: false, backgroundColor: 'transparent' \\}\\}",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "hooks/hooks.json",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "CAND-01",
+   "source": "BUILD-FROM-LINKS candidate 1",
+   "requirement": "Hook exit-code check: blocking hooks exit 2",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-permissions/SKILL.md|skills/tz-prove-the-work/SKILL.md|bin/tzhookcap.py",
+     "re": "(?i)exit 2|exit-2",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-02",
+   "source": "BUILD-FROM-LINKS candidate 2",
+   "requirement": "Deny rules for secrets as permissions with a read-blocked test",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/settings-deny-secrets.template.json",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "tests/test_*deny*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-03",
+   "source": "BUILD-FROM-LINKS candidate 3",
+   "requirement": "Prompt-cache safety audit of TZ hooks",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-cache-habits/SKILL.md",
+     "re": "(?i)safe|unsafe",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-04",
+   "source": "BUILD-FROM-LINKS candidate 4",
+   "requirement": "Cache warm/cold timer; measure real TTL",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcache.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzcache.py",
+     "re": "(?i)ttl",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-05",
+   "source": "BUILD-FROM-LINKS candidate 5",
+   "requirement": "CLAUDE.md lean audit with code-wins line",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-lean-claudemd/SKILL.md",
+     "re": "(?i)audit",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-06",
+   "source": "BUILD-FROM-LINKS candidate 6",
+   "requirement": "Code Mode A/B recipe (per-shell)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)A/B",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-07",
+   "source": "BUILD-FROM-LINKS candidate 7",
+   "requirement": "Code-graph benchmark Gortex vs Graphify vs tz graph",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-tool-eval/SKILL.md",
+     "re": "(?i)graphify",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "tests/measure_graph.sh",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-08",
+   "source": "BUILD-FROM-LINKS candidate 8",
+   "requirement": "Compare TZ rules vs Ponytail, caveman, RTK",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "tests/measure_oss_wins.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-09",
+   "source": "BUILD-FROM-LINKS candidate 9",
+   "requirement": "Auto-compact threshold measurement; owner 500k kept",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)auto-compact.{0,60}500k|500k.{0,60}auto-compact",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-10",
+   "source": "BUILD-FROM-LINKS candidate 10",
+   "requirement": "Audit TZ agent use vs subagent-principles",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "re": "(?i)audit",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-11",
+   "source": "BUILD-FROM-LINKS candidate 11",
+   "requirement": "Agents -> skills audit (keep/fold list)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)fold",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-12",
+   "source": "BUILD-FROM-LINKS candidate 12",
+   "requirement": "Skills-first rule for repeated tasks",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?i)2\\+ times|twice|repeated",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-13",
+   "source": "BUILD-FROM-LINKS candidate 13",
+   "requirement": "Everyday-task pack (non-coding)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?i)everyday",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-14",
+   "source": "BUILD-FROM-LINKS candidate 14",
+   "requirement": "Coding workflow pack (verification-first loop)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md",
+     "re": "(?i)verification-first|coding workflow",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "CAND-15",
+   "source": "BUILD-FROM-LINKS candidate 15",
+   "requirement": "Quality metric beside tokens (tokens, cost, time, pass/fail, rework)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "skills/tz-workflow-packs/SKILL.md|skills/tz-tool-eval/SKILL.md|bin/tzbench.py",
+     "re": "(?i)rework",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "QGATE",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "QUALITY GATE: baseline before/after run_all, plugin test, barguard",
+   "kind": "owner-only",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "handoffs/BASELINE*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RULE-A",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "HARD RULE A: non-open-source = clean-room with spec, test, comparison table",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/clean-room/*",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "catalog/tools.json",
+     "re": "clean-room",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RULE-B",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "HARD RULE B: no repeated paid test; PAID-TESTS-LOG entry per paid run",
+   "kind": "owner-only",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "handoffs/PAID-TESTS-LOG-2026-12-06.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RADAR",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Radar: watch list, report-only, licence-change flag, changelog keywords",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzradar.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzradar.py",
+     "re": "(?i)licen[cs]e",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "DNO",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Do-not-override: auto-compact 500k, loop caps unchanged",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|skills",
+     "re": "(?i)do not override|never override",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "AUTO",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Automation: default-ON read-only, auto.log, off switches (TZ_FEAT_*)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzautolog.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz-guard.py|bin/tzfeatures.json",
+     "re": "TZ_FEAT",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "FALLBACK",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Chat-suggestion fallback once per event (dedupe)",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzwarn.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzwarn.py",
+     "re": "(?i)once|dedup",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "NOTICE",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "NOTICE updated for every adapted open-source tool",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "(?i)caveman",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "(?i)ponytail",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "NOTICE",
+     "re": "(?i)headroom|cache-tax",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "SWEEP",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Research sweep result saved",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "handoffs/parts/research-result.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "INTEGRATION",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Integration gate: fresh-session scenario + run_all + plugin test + barguard",
+   "kind": "owner-only",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "handoffs/INTEGRATION*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "FINALREPORT",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Final report table (item, licence, decision, where, works yes/no, old pass/fail, effect)",
+   "kind": "owner-only",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "handoffs/*FINAL-REPORT*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "NODOWN",
+   "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
+   "requirement": "Never write 'agents are dead' in TZ docs/site/posts",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "absent",
+     "p": "docs/AGENTS-ARE-DEAD.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-A1",
+   "source": "research-result.md A1",
+   "requirement": "tzcache reads TTL from statusline prompt_cache.ttl; no tool-set change mid-session",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "bin/tzcache.py",
+     "re": "prompt_cache",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzcache",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A2",
+   "source": "research-result.md A2",
+   "requirement": "One-time idle-source warning; point to /usage",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "bin/tzwarn.py",
+     "re": "(?i)idle",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzwarn",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A3",
+   "source": "research-result.md A3",
+   "requirement": "Bar cache timer + cold cost from statusline prompt_cache fields",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "bin/tzcache.py",
+     "re": "recache_tokens_if_cold",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "hooks/panel.tsx",
+     "re": "tzcache",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A4",
+   "source": "research-result.md A4",
+   "requirement": "Skill-budget audit: descriptions >1.5k chars, bodies >5k tokens",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzskillaudit.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzskillaudit",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A5",
+   "source": "research-result.md A5",
+   "requirement": "Hook output <10k chars, if filters, PostCompact handoff pointer",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhookcap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhookcap",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A6",
+   "source": "research-result.md A6",
+   "requirement": "Check plugin hooks for ../ paths; keep owner 500k",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "bin/tzhookcap.py",
+     "re": "\\\\.\\\\./",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhookcap",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A7",
+   "source": "research-result.md A7",
+   "requirement": "Ablate each TZ feature's token cost/benefit",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog|skills",
+     "re": "(?i)ablat",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-A8",
+   "source": "research-result.md A8",
+   "requirement": "Short indexed handoffs, one per parallel session, size cap",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhandoffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhandoffcheck",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-A9",
+   "source": "research-result.md A9",
+   "requirement": "Read Anthropic evals/infra-noise/harness posts before savings claims",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)infra.{0,10}noise|demystifying evals",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-A10",
+   "source": "research-result.md A10",
+   "requirement": "Read 'prompt caching is everything' post",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)prompt caching is everything",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B1",
+   "source": "research-result.md B1 single-agent-loop-kit",
+   "requirement": "fold-loop into tz-delegate checklist with NOTICE",
+   "kind": "open-source-as-is",
+   "decision": "ADD(idea)",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/single-agent-loop-kit/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "skills/tz-delegate/SKILL.md",
+     "re": "(?i)fold",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B2",
+   "source": "research-result.md B2 cache-tax",
+   "requirement": "cold-send cost estimate; keepwarm opt-in capped",
+   "kind": "open-source-as-is",
+   "decision": "ADD/TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/cache-tax/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzcache.py",
+     "re": "(?i)cold",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B3",
+   "source": "research-result.md B3 claude-mem",
+   "requirement": "do not bundle; compare vs handoffs",
+   "kind": "idea",
+   "decision": "TEST learn-only",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/claude-mem/NOTICE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B4",
+   "source": "research-result.md B4 ECC",
+   "requirement": "study feature list only",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/everything-claude-code/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B5",
+   "source": "research-result.md B5 caveman",
+   "requirement": "measure trim-2; fail-open verbatim code principle",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/caveman/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B6",
+   "source": "research-result.md B6 headroom",
+   "requirement": "A/B vs RTK; proxy mode needs owner",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/headroom/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B7",
+   "source": "research-result.md B7 rtk",
+   "requirement": "keep; radar tracks release",
+   "kind": "open-source-as-is",
+   "decision": "KEEP",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/rtk/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzradar.py|catalog/tools.json",
+     "re": "rtk",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B8",
+   "source": "research-result.md B8 claude-hud",
+   "requirement": "borrow layout ideas; warn <=0.14.2",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/claude-hud/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B9",
+   "source": "research-result.md B9 planning-with-files",
+   "requirement": "digest check for handoff integrity",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/planning-with-files/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B10",
+   "source": "research-result.md B10 ponytail",
+   "requirement": "compare rule text with TZ core",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/ponytail/README.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B11",
+   "source": "research-result.md B11 ripwire",
+   "requirement": "SessionStart how-to-search text",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/ripwire/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B12",
+   "source": "research-result.md B12 gortex",
+   "requirement": "benchmark vs tz graph",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/gortex/LICENSE.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B13",
+   "source": "research-result.md B13 tokensave-dev/tokensave-cli",
+   "requirement": "update saved URL; radar entry",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/tokensave/LICENSE",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzradar.py|catalog/tools.json",
+     "re": "tokensave-dev",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B14",
+   "source": "research-result.md B14 graphify",
+   "requirement": "measure on real repo; claim not quoted",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/graphify/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B15",
+   "source": "research-result.md B15 harness2",
+   "requirement": "keep rejected attempt edits for retry; cap loops",
+   "kind": "idea",
+   "decision": "TEST idea",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/harness2/FINDINGS.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B16",
+   "source": "research-result.md B16 security-audit-skill",
+   "requirement": "copy checklist items with NOTICE",
+   "kind": "open-source-as-is",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/security-audit-skill/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B17",
+   "source": "research-result.md B17 LLMLingua",
+   "requirement": "optional only for EditSutra",
+   "kind": "open-source-as-is",
+   "decision": "DROP default",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/llmlingua/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B18",
+   "source": "research-result.md B18 repomix",
+   "requirement": "--compress only on demand",
+   "kind": "open-source-as-is",
+   "decision": "TEST careful",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/repomix/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B19",
+   "source": "research-result.md B19 markitdown",
+   "requirement": "optional tool for EditSutra/AdSutra",
+   "kind": "open-source-as-is",
+   "decision": "ADD optional",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/markitdown/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B20",
+   "source": "research-result.md B20 context-mode",
+   "requirement": "ELv2: clean-room spec only",
+   "kind": "clean-room",
+   "decision": "LEARN ONLY",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/context-mode/NOTICE",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "docs/clean-room/*context*mode*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B21",
+   "source": "research-result.md B21 serena",
+   "requirement": "licence unclear: clean-room spec only",
+   "kind": "clean-room",
+   "decision": "LEARN ONLY",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/serena/README.md",
+     "lvl": "built"
+    },
+    {
+     "t": "file",
+     "p": "docs/clean-room/*serena*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B22",
+   "source": "research-result.md B22 Tracekit",
+   "requirement": "hash-chained auto.log",
+   "kind": "idea",
+   "decision": "TEST idea",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzlogchain.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B23",
+   "source": "research-result.md B23 awesome-harness-engineering",
+   "requirement": "mine for new tools next sweep",
+   "kind": "idea",
+   "decision": "LEARN ONLY",
+   "check": [
+    {
+     "t": "file",
+     "p": "catalog/tools.json",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "catalog/tools.json|bin/tzradar.py",
+     "re": "awesome-harness-engineering",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-B24",
+   "source": "research-result.md B24 awesome-claude-code-mods",
+   "requirement": "search source for next sweeps",
+   "kind": "idea",
+   "decision": "TEST",
+   "check": [
+    {
+     "t": "file",
+     "p": "catalog/tools.json",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "catalog/tools.json|bin/tzradar.py",
+     "re": "awesome-claude-code-mods",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-Bdrop",
+   "source": "research-result.md Dropped list",
+   "requirement": "Dropped repos (tokenfold, jcodemunch-mcp, deja-vu, ratel, skylos) decision recorded",
+   "kind": "idea",
+   "decision": "DROP",
+   "check": [
+    {
+     "t": "grep",
+     "p": "docs|handoffs|catalog",
+     "re": "(?i)tokenfold|jcodemunch|deja-vu|skylos",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "RES-C1",
+   "source": "research-result.md section C C1",
+   "requirement": "tzcache/bar use prompt_cache fields; cold-cost estimate",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcache.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "hooks/panel.tsx",
+     "re": "tzcache",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-C2",
+   "source": "research-result.md section C C2",
+   "requirement": "Check plugin hooks for ../ and hook output <10k",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhookcap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhookcap",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-C3",
+   "source": "research-result.md section C C3",
+   "requirement": "Skill-budget audit report-only",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzskillaudit.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzskillaudit",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-C4",
+   "source": "research-result.md section C C4",
+   "requirement": "Short indexed handoffs one per parallel session",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzhandoffcheck.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzhandoffcheck",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-C5",
+   "source": "research-result.md section C C5",
+   "requirement": "Radar watch list seed: all section-B repos + changelog keywords",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzradar.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzradar.py|catalog/tools.json",
+     "re": "(?i)changelog",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz|catalog/oss-registry.json|bin/tz-guard.py|bin/tz-start.py|hooks/hooks.json|hooks/tools.ts|hooks/panel.tsx",
+     "re": "tzradar",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "RES-C6",
+   "source": "research-result.md section C C6",
+   "requirement": "Measure before quoting caveman trim-2, headroom, Graphify claims",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "tests/measure_oss_wins.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-superpowers",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate obra/superpowers (MIT)",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/superpowers/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-mattpocock",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate mattpocock/skills (MIT)",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/mattpocock-skills/README.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-liteparse",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate run-llama/liteparse (Apache-2.0)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/liteparse/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-harper",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate Automattic/harper (Apache-2.0)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/harper/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-goldfish",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate google/elephant-goldfish-model (Apache-2.0)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/elephant-goldfish-model/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-context7",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate upstash/context7 (MIT)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/context7/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-anthropic-skills",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate anthropics/skills (no licence)",
+   "kind": "clean-room",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/anthropic-skills/README.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-compound-eng",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate EveryInc/compound-engineering-plugin (MIT)",
+   "kind": "open-source-as-is",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "third_party/compound-engineering/LICENSE",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-cursor-plugins",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate cursor/plugins deslop, create-verification-skill (no licence: ideas only)",
+   "kind": "clean-room",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/clean-room/*cursor*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-ergo",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate Amazon-FMR/Ergo (custom licence; model option)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/*ergo*",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-fold-article",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate claude.com article: when to fold subagents into main loop",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "skills/tz-agent-design/SKILL.md",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "LINK-claude9",
+   "source": "link-library/README.md tagged TZ Core",
+   "requirement": "Evaluate YouTube: Claude 9 new features (unverified)",
+   "kind": "idea",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "docs/*claude*features*",
+     "lvl": "built"
+    }
+   ]
+  }
+ ]
+}

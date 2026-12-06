@@ -252,6 +252,13 @@ try:
                 LIVE[0] = (LIVE[0] + '\n' + tzcache.nudge(_tp, _l, _c, tzcache.left_seconds(_l))).strip() if _l else LIVE[0]
         except Exception:
             _diag('cache-nudge', ev)
+        try:  # tzwarn: once-per-event cache/idle warning, off: TZ_FEAT_CACHE=0 / tzautolog.py off cache-warn
+            import tzwarn
+            _w = tzwarn.warn(data)
+            if _w and _w not in LIVE[0]:
+                LIVE[0] = (LIVE[0] + '\n' + _w).strip()
+        except Exception:
+            _diag('tzwarn', ev)
         try:  # url_queue (>=5 URLs saved as a product-sorted table) + product_router (cwd -> read-first line); own code, no network
             import tzauto
             if _tzl.feature('url_queue'):

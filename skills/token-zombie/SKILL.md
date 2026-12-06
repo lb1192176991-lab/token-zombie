@@ -72,3 +72,4 @@ Plugin hooks (guard on prompt/tool/stop/session-end/precompact, lean start, comp
 - [dashboard](references/dashboard.md): dashboard, companion, in-chat panel
 - [benchmarks](references/benchmarks.md): bench, A/B, no-claim rule
 - [recovery](references/recovery.md): disable, uninstall, restore
+- Before automating, ask whether the task should exist at all; the simplest fix may be to delete the step. Simplicity beats automation.

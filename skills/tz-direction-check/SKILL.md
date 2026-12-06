@@ -10,3 +10,4 @@ Idea source: interview with the Vercel CEO on working with AI agents (2026), as 
 3. Scorecard: counts per mark, then the 3 biggest gaps by user impact.
 4. To-do list ordered by impact; flag anything built that no requirement asked for.
 Read only the docs and entry points, not the whole repo.
+- Ask whether the task should exist before building it (should this exist?); a scorecard of effort is not direction.

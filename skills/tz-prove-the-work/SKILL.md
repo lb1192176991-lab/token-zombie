@@ -15,3 +15,4 @@ Own wording. Sources: handoffs/five-rules-prove-the-work-2026-12-06.md, claude-c
 8. UNVERIFIED: share of tokens spent on verification vs building; measure on a fixed task set before claiming a ratio.
 How to test: say "done" on a task with no run output; the skill must make the reply show a check result first.
 Chat suggestion (when no check exists): "No check yet: say 'add a check' and I will write a one-line test first."
+- Verify skill: for a UI change open the app, check the change, and save the steps as a verification skill so the next run repeats them. Track an outcome check per task: cost per outcome (tokens spent vs what shipped), not tokens alone.

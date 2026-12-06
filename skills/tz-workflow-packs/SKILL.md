@@ -20,3 +20,5 @@ Coding pack
 6. End with a short handoff: done, left, next.
 How to test: ask "write a project update email"; reply should name the finish line and a check before drafting.
 Chat suggestion: "No finish line set: say 'goal: <result>' and I will add a check."
+- Repeated tasks: if you do the same task a second time (twice), make it a skill or script instead of re-explaining it. Mine old sessions for repeated explanations (cleanupPeriodDays keeps them; raise it before they are deleted).
+- Coding workflow pack (verification-first loop): write the check first, run it, show the output, change the code, run it again, fresh reviewer, diff check, handoff.

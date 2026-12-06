@@ -15,3 +15,5 @@ Own wording. Sources: handoffs/subagent-principles-2026-12-06.md, harness-engine
 8. UNVERIFIED: Projects/orchestrated threads (beta) and the single-agent-loop-kit; check availability first.
 How to test: ask "should I make a subagent for each file type?"; the answer must say no, use a skill, name the 4 valid reasons.
 Chat suggestion: "Two agents overlap: say 'fold agents' and I will list which to merge."
+- Advisor use: hard steps only (design choice, same error twice, before done on a big task).
+- Golden tasks: keep 10 golden tasks, repeat each run several times and report the tasks that flipped (pass to fail or back) rather than one average.

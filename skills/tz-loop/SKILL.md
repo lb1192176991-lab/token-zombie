@@ -10,3 +10,4 @@ Own wording from a video on loop engineering (2026). Full version and scaffold s
 2. Checks written first, locked read-only, never edited by the agent; include "wired in" and "really saved" checks.
 3. Fresh builder per feature; keep a change only if the score improves; log every round in results.tsv.
 4. Cap rounds at 3 (ask before more); work on a branch/copy.
+- harness2 ideas (Google Research, Apache-2.0, idea only): score every round with a locked check, keep only improvements, log each round; never let the loop edit its own check.

@@ -12,3 +12,5 @@ Idea source: interview with the Vercel CEO on working with AI agents (2026), as 
 5. First-time user: agent without code access walks each key flow; tally error-free sessions.
 6. Feedback triage (Gmail/Sentry MCP): fix clear bugs, send judgment calls to the owner.
 Run only the steps the release needs.
+- Rollout: ship gradually (small share first), keep a rollback ready, and add a monitoring line that says what to watch and when to roll back.
+- Never reproduce another company's product or code without permission; rebuild only the idea, clean-room.

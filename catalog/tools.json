@@ -679,6 +679,54 @@
    "scan": [],
    "test": "claude plugin test . && bash tests/test_barguard.sh",
    "version": "0.27.2"
+  },
+  {
+   "commit": "",
+   "copied": [],
+   "hooks": [],
+   "install": "not installed (list to mine for new tools)",
+   "kind": "idea",
+   "license": "unknown",
+   "license_hash": "",
+   "name": "awesome-harness-engineering",
+   "notice": false,
+   "path": "",
+   "repo": "https://github.com/search?q=awesome-harness-engineering",
+   "scan": [],
+   "test": "",
+   "version": ""
+  },
+  {
+   "commit": "",
+   "copied": [],
+   "hooks": [],
+   "install": "not installed (list to mine for new tools)",
+   "kind": "idea",
+   "license": "unknown",
+   "license_hash": "",
+   "name": "awesome-claude-code-mods",
+   "notice": false,
+   "path": "",
+   "repo": "https://github.com/search?q=awesome-claude-code-mods",
+   "scan": [],
+   "test": "",
+   "version": ""
+  },
+  {
+   "commit": "",
+   "copied": [],
+   "hooks": [],
+   "install": "~/.local/share/tz-oss/bin/tokensave (opt-in via tz oss)",
+   "kind": "adapter",
+   "license": "MIT",
+   "license_hash": "",
+   "name": "tokensave",
+   "notice": true,
+   "path": "third_party/tokensave",
+   "repo": "https://github.com/tokensave-dev/tokensave-cli",
+   "scan": [],
+   "test": "",
+   "version": ""
   }
  ]
 }

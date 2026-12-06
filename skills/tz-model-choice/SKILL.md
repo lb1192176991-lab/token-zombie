@@ -10,3 +10,4 @@ Own wording from a Fable 5.2 usage video (claims unverified). Full version: TZ S
 3. Set a low subagent model so Explore does not run at top price (confirm setting name).
 4. Top model only for the biggest, hardest or 3D jobs, and only on the owner's request.
 5. Clear brief, fresh session per task. Works on any model; re-check price-based rules when prices change.
+- Advisor: use it only for hard steps: once at the start of a risky task and once before declaring it done; never for small edits or lookups.

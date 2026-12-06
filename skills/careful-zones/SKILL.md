@@ -10,3 +10,5 @@ Idea source: interview with the Vercel CEO on working with AI agents (2026), as 
 3. Quality gate per zone: tests pass, no new lint/type errors, a fresh reviewer agent reads the diff.
 4. After every feature run a security scan (dependency audit, secret scan, a tool such as DeepSec if installed) and fix before moving on.
 5. Never relax a rule to finish a task; ask the owner instead.
+- Never reproduce another company's product without permission (another company's code or brand): clean-room only.
+- Security checklist items adapted from Cloudflare's security-audit-skill (MIT): see skills/tz-permissions items 8-12.

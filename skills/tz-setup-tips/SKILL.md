@@ -13,3 +13,4 @@ Own wording from a video list of Claude Code tips (2026). Confirm each command n
 6. Save plans in the project folder; use branch/fork/subtask instead of long chats.
 7. Only build-eval and hillclimb cost API money: run with a budget.
 8. Run the audit: `node ~/tz-studio/scripts/setup-audit.js` (read-only; `--apply` applies only the safe group, with diff and backup).
+- Quarterly audit: once a quarter compare your setup (settings, hooks, skills, CLAUDE.md) with the official Claude Code docs and remove what the docs now cover.

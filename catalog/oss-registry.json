@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "default": "off",
+ "note": "All adapters are opt-in. `tz oss on NAME` allows `tz oss run NAME ARGS`; nothing is injected into model context or hooked automatically. One trimmer at a time (caveman|ponytail|llmlingua).",
+ "tools": [
+  {
+   "name": "caveman",
+   "adapter": "bin/tzoss_caveman.py",
+   "licence": "Apache-2.0",
+   "third_party": "third_party/caveman",
+   "group": "trimmer",
+   "note": "local validate/detect + style rules; compress.py never used"
+  },
+  {
+   "name": "ponytail",
+   "adapter": "bin/tzoss_ponytail.py",
+   "licence": "MIT",
+   "third_party": "third_party/ponytail",
+   "group": "trimmer",
+   "note": "rules text + codebase map"
+  },
+  {
+   "name": "llmlingua",
+   "adapter": "bin/tzoss_llmlingua.py",
+   "licence": "MIT",
+   "third_party": "third_party/llmlingua",
+   "group": "trimmer",
+   "note": "lossy prompt compression, downloads model on first use"
+  },
+  {
+   "name": "repomix",
+   "adapter": "bin/tzoss_repomix.py",
+   "licence": "MIT",
+   "third_party": "third_party/repomix",
+   "group": "pack",
+   "note": "local dirs only"
+  },
+  {
+   "name": "markitdown",
+   "adapter": "bin/tzoss_markitdown.py",
+   "licence": "MIT",
+   "third_party": "third_party/markitdown",
+   "group": "convert",
+   "note": "local file to markdown"
+  },
+  {
+   "name": "loopkit",
+   "adapter": "bin/tzoss_loopkit.py",
+   "licence": "Apache-2.0",
+   "third_party": "third_party/single-agent-loop-kit",
+   "group": "eval",
+   "note": "offline smoke only"
+  },
+  {
+   "name": "graph",
+   "adapter": "bin/tzoss_graph.py",
+   "licence": "Apache-2.0/MIT",
+   "third_party": "third_party/graphify",
+   "group": "graph",
+   "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off"
+  },
+  {
+   "name": "mem",
+   "adapter": "bin/tzoss_mem.py",
+   "licence": "MIT",
+   "third_party": "third_party/planning-with-files",
+   "group": "mem",
+   "note": "plan trio + gate; claude-mem not wired"
+  },
+  {
+   "name": "ctx",
+   "adapter": "bin/tzoss_contextmode.py",
+   "licence": "clean-room",
+   "third_party": "",
+   "group": "output",
+   "note": "large output out of chat, search later"
+  },
+  {
+   "name": "sym",
+   "adapter": "bin/tzoss_symbols.py",
+   "licence": "clean-room",
+   "third_party": "",
+   "group": "symbols",
+   "note": "symbol-level outline/find/body/replace"
+  },
+  {
+   "name": "cachetax",
+   "adapter": "bin/tzoss_cachetax.py",
+   "licence": "MIT",
+   "third_party": "third_party/cache-tax",
+   "group": "cache",
+   "note": "plan only, keep-warm off"
+  },
+  {
+   "name": "hud",
+   "adapter": "bin/tzoss_hud.py",
+   "licence": "MIT",
+   "third_party": "third_party/claude-hud",
+   "group": "statusline",
+   "note": "not wired with panel.tsx"
+  },
+  {
+   "name": "llama",
+   "adapter": "bin/tzoss_llama.py",
+   "licence": "MIT",
+   "third_party": "third_party/llama.cpp",
+   "group": "local-model",
+   "note": "explicit calls only"
+  },
+  {
+   "name": "headroom",
+   "adapter": "bin/tzoss_headroom.py",
+   "licence": "Apache-2.0",
+   "third_party": "third_party/headroom",
+   "group": "status",
+   "note": "telemetry beacon risk; status only"
+  }
+ ]
+}

@@ -10,3 +10,4 @@ Idea source: interview with the Vercel CEO on working with AI agents (2026), as 
 3. Try per flow: empty, huge, wrong type, special characters, double submit, out-of-order steps, expired session, other user's ids.
 4. Output: each break as steps to reproduce, expected vs actual, severity.
 5. Fix the real ones, add a regression test per fix, rerun the breaker once.
+- Two simultaneous users: run two users at the same time on the same data (double submit, same record edited twice) and check nothing is lost or duplicated.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recommended Claude Code settings for Token Zombie (thinking budget, MCP tool search).
 Adds only keys you have not set yourself, backs up settings.json first, never overwrites a value of yours.
-Usage: tz settings [--dry-run] [--revert]   Env TZ_SETTINGS_AUTO=0 stops the automatic first-run apply.
+Usage: tz settings [--dry-run] [--revert] | tz settings --deny [--dry-run]  (merge secret-file deny rules)   Env TZ_SETTINGS_AUTO=0 stops the automatic first-run apply.
 Applies to NEW chats only."""
 import json, os, shutil, sys, time
 
@@ -9,6 +9,7 @@ WANT = {'MAX_THINKING_TOKENS': '10000',          # simple work stops thinking at
         'ENABLE_TOOL_SEARCH': 'auto'}            # MCP tool definitions load on demand instead of every turn
 # Auto-compact is NOT here: a window of 150000 makes Claude compact at ~118k and, on a machine with a big base context
 # (many skills/MCP tools), it loops "Context window was full". Opt-in only: python3 bin/tz-autocompact.py
+DENY = ['Read(~/.ssh/**)', 'Read(**/.env)', 'Read(**/.env.*)', 'Read(**/*.pem)', 'Read(**/id_rsa*)', 'Read(**/id_ed25519*)']  # secrets: read-only deny rules
 HOME = os.path.expanduser('~/.claude')
 P = os.path.join(os.environ.get('CLAUDE_CONFIG_DIR') or HOME, 'settings.json')
 MARK = os.path.join(HOME, 'token-zombie', 'settings-applied.json')
@@ -73,7 +74,24 @@ def auto():
         return ''
 
 
+def deny(dry=False):
+    """Merge DENY into permissions.deny: adds missing rules only, backs up first, never removes yours."""
+    s = json.load(open(P)) if os.path.exists(P) else {}
+    cur = s.setdefault('permissions', {}).setdefault('deny', [])
+    add = [r for r in DENY if r not in cur]
+    if add and not dry:
+        if os.path.exists(P):
+            shutil.copy2(P, f"{P}.bak-tz-deny-{time.strftime('%Y%m%d-%H%M%S')}")
+        cur.extend(add)
+        json.dump(s, open(P, 'w'), indent=2)
+    return add
+
+
 def main(argv):
+    if '--deny' in argv:
+        add = deny('--dry-run' in argv)
+        print(('would add: ' if '--dry-run' in argv else 'added: ') + (', '.join(add) or 'nothing (all already set)'))
+        return 0
     if '--revert' in argv:
         print('removed:', ', '.join(revert()) or 'nothing')
         return 0

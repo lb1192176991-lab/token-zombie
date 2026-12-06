@@ -15,3 +15,5 @@ Own wording. Sources: handoffs/3-token-habits-prompt-cache-2026-12-06.md, save-u
 8. Switch off unused MCP servers per project; their tool definitions ride on every message.
 How to test: ask "how do I switch to a cheaper model now?" in a long chat; the answer must say new session or subagent, not an in-chat switch.
 Chat suggestion (when it cannot be automated): "Chat is large or cold: say 'handoff', then start a fresh chat."
+- /btw side questions are not added to the main chat, so they do not grow the context the cache re-sends; use them for quick asks.
+- Prompt-cache safety audit of hooks: a hook is safe if its injected text is identical every turn or only appended at the end; unsafe if it changes early prompt text, tool lists or the model mid-chat (breaks the cache for everything after).
