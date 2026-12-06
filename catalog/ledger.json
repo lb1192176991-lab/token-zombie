@@ -3738,6 +3738,31 @@
      "lvl": "built"
     }
    ]
+  },
+  {
+   "id": "TZDO",
+   "source": "owner 2026-12-06",
+   "requirement": "One tz entry point (tz do) routes every job to the right built-in or optional backend",
+   "kind": "rule",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzdo.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzdo.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'do': 'tzdo'",
+     "lvl": "wired"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# tz do router: help, unknown verb, lossy gate, status. Written, not run until owner says.
+D="$(cd "$(dirname "$0")/.." && pwd)"; P=0; F=0; export TZ_STATE=$(mktemp -d)
+ok(){ if eval "$2"; then P=$((P+1)); else echo "FAIL: $1"; F=$((F+1)); fi; }
+ok help 'python3 "$D/bin/tz" do | grep -q "ONE\|one entry"'
+ok unknown '! python3 "$D/bin/tz" do bogus 2>/dev/null'
+ok lossy-gate '! python3 "$D/bin/tz" do shrink --lossy x 2>&1 | grep -v "is off" | grep -q .'
+ok status 'python3 "$D/bin/tz" do status | grep -q caveman'
+echo "pass $P fail $F"; [ $F = 0 ]
