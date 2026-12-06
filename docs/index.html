@@ -252,21 +252,16 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <div class="card rv" style="--i:1"><span class="num">CHOICE</span><h3>You stay in charge</h3><p>Extra protection is off until you turn it on.</p></div>
 <div class="card rv" style="--i:2"><span class="num">LOGS</span><h3>Short, never lost</h3><p>Long logs are trimmed, and every error is kept.</p></div>
 <div class="card rv" style="--i:3"><span class="num">LIMIT</span><h3>Know your limit</h3><p>Gentle warnings as your usage climbs.</p></div>
-<div class="card rv"><span class="num">MODS</span><h3>30 add-on mods</h3><p>Small switchable add-ons for Claude Code, now including a secret guard, a dangerous-command guard, a long-chat nudge and an auto checkpoint.</p></div>
+<div class="card rv"><span class="num">MODS</span><h3>30 add-on mods</h3><p>Small switchable add-ons for Claude Code.</p></div>
 <div class="card rv" style="--i:1"><span class="num">SKILLS</span><h3>Safer builds</h3><p>New careful-zones and breaker-agent skills help Claude avoid risky areas and test its own work.</p></div>
+<div class="card rv" style="--i:2"><span class="num">LICENCES</span><h3>Every borrowed tool is credited</h3><p>Each open-source tool we use is licence-checked and listed in NOTICE.</p></div>
+<div class="card rv" style="--i:3"><span class="num">PRIVATE</span><h3>Stays on your computer</h3><p>No telemetry. Nothing is sent anywhere.</p></div>
 </div></div></section>
 
 <section id="see"><div class="wrap">
-<div class="head rv"><p class="eyebrow">See it</p><h2>The numbers, right where you work.</h2><p class="lead">A small bar inside Claude Code for quick signals, and a dashboard for the details.</p></div>
+<div class="head rv"><p class="eyebrow">See it</p><h2>The numbers, right where you work.</h2><p class="lead">A small bar inside Claude Code shows quick signals, and the zombie shows the state.</p></div>
 <div class="show">
-<div class="card rv"><img class="d" src="img/dashboard.png" alt="TOKEN ZOMBIE dashboard" loading="lazy"><div class="cap"><h3>Dashboard</h3><p>Usage, savings and warnings on one page. Opens on your computer only.</p></div></div>
-<div class="card rv" style="--i:1"><div class="mb"><div class="zs" role="img" aria-label="Animated zombie mascot cycling through idle, working, excited, alert and asleep"></div><div class="zl"><b>idle</b><b>working</b><b>excited</b><b>alert</b><b>asleep</b></div></div><div class="cap"><h3>The zombie tells you the state</h3><p>Idle, working, excited, alert or asleep, so you know at a glance when to act.</p></div></div>
-
-<div class="card vid rv"><video controls playsinline preload="metadata" poster="media/tz-launch-poster.jpg" aria-label="TOKEN ZOMBIE demo video, 41 seconds"><source src="media/tz-launch.mp4" type="video/mp4"></video><div class="cap"><h3>Watch the 41-second demo</h3><p>Sample test log and recreated screens. Results vary by project.</p></div></div></div></div></section>
-
-<section id="numbers"><div class="wrap">
-<h2>What the four numbers mean</h2>
-<style>
+<div class="card rv"><img class="d" src="img/toolbar-new.png" alt="The TOKEN ZOMBIE bar with the zombie, inside Claude Code" loading="lazy"><div class="cap"><h3>What the four numbers mean</h3><style>
 .tzt{list-style:none;padding:0;margin:20px 0;max-width:640px}
 .tzt li{padding:10px 0;opacity:0;transform:translateY(8px);animation:tzt .5s ease forwards}
 .tzt li:nth-child(2){animation-delay:1.2s}.tzt li:nth-child(3){animation-delay:2.4s}.tzt li:nth-child(4){animation-delay:3.6s}.tzt li:nth-child(5){animation-delay:4.8s}
@@ -288,48 +283,9 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <tr><th>Saved in 7 days</th><td>about 41.9M tokens</td></tr>
 </table>
 <p>Estimated from starting fresh chats, after their extra cost. Not a bill, and your results will differ.</p>
-<style>.tzn{border-collapse:collapse;margin:12px 0}.tzn th,.tzn td{border-bottom:1px solid var(--line);padding:8px 24px 8px 0;text-align:left}</style>
-</div></section>
-<section id="offer" style="background:#0a110c;border-block:1px solid var(--line)"><div class="wrap">
-<div class="head rv"><p class="eyebrow">What you get</p><h2>One install. Free and open source.</h2><p class="lead">The goal: you stop hitting your limit and stop re-explaining your work. Five tools working together. Nothing to configure before it starts helping.</p></div>
-<div class="stack rv">
-<div class="row"><span class="n">1</span><div><h3>Token usage you can read</h3><p>See where each chat spends. Measured numbers are kept apart from estimates.</p></div><span class="inc">INCLUDED</span></div>
-<div class="row"><span class="n">2</span><div><h3>Zombie detection</h3><p>Spots repeated work and stuck helpers, so you can stop them early.</p></div><span class="inc">INCLUDED</span></div>
-<div class="row"><span class="n">3</span><div><h3>Output trimming with recall</h3><p>Long output is cut down, and the original is always kept.</p></div><span class="inc">INCLUDED</span></div>
-<div class="row"><span class="n">4</span><div><h3>Save-your-place handoffs</h3><p>A short note, so a fresh chat continues without re-explaining.</p></div><span class="inc">INCLUDED</span></div>
-<div class="row" style="border-bottom:0"><span class="n">5</span><div><h3>Toolbar, dashboard and commands</h3><p>A bar in Claude Code and a simple dashboard, all showing the same numbers.</p></div><span class="inc">INCLUDED</span></div>
-<div class="total"><div class="price">One plugin. Free and open source.</div><p>It costs $0: no account, no subscription, no upsell, no tracking. Remove the plugin any time with <code>/plugin uninstall token-zombie</code>.</p><a class="btn primary" href="https://github.com/rishavm713-create/token-zombie">Install free</a></div>
-</div>
-<div class="grid g4 guar">
-<div class="card rv"><h3>Blocks only the dangerous</h3><p>Stops harmful actions. Everything else is just friendly advice.</p></div>
-<div class="card rv" style="--i:1"><h3>Stays on your computer</h3><p>Nothing is sent anywhere.</p></div>
-<div class="card rv" style="--i:2"><h3>Nothing is lost</h3><p>Trimmed output is kept and can be recalled.</p></div>
-<div class="card rv" style="--i:3"><h3>Easy to undo</h3><p>Remove it any time with one command.</p></div>
-</div></div></section>
+<style>.tzn{border-collapse:collapse;margin:12px 0}.tzn th,.tzn td{border-bottom:1px solid var(--line);padding:8px 24px 8px 0;text-align:left}</style></div></div>
+<div class="card rv" style="--i:1"><div class="mb"><div class="zs" role="img" aria-label="Animated zombie mascot cycling through idle, working, excited, alert and asleep"></div><div class="zl"><b>idle</b><b>working</b><b>excited</b><b>alert</b><b>asleep</b></div></div><div class="cap"><h3>The zombie tells you the state</h3><p>Idle, working, excited, alert or asleep, so you know at a glance when to act.</p></div></div>
 
-<section id="faq"><div class="wrap">
-<div class="head rv"><p class="eyebrow">Questions</p><h2>Straight answers.</h2></div>
-<div class="grid g2 faq">
-<div class="card rv"><h3>How much does it cost?</h3><p>Nothing. TOKEN ZOMBIE is open source under the Apache 2.0 licence. Third-party parts keep their own licences.</p></div>
-<div class="card rv" style="--i:1"><h3>Does it send my data anywhere?</h3><p>No. It stays on your computer.</p></div>
-<div class="card rv"><h3>Will it break my chats?</h3><p>No. It mostly gives advice, and only blocks harmful actions. Anything trimmed can be brought back.</p></div>
-<div class="card rv" style="--i:1"><h3>How much will I save?</h3><p>It depends on how you work. Type <code>tz gain</code> to see your own number.</p></div>
-</div></div></section>
-
-<section id="install" style="padding-top:0"><div class="wrap">
-<div class="install rv">
-<div><p class="eyebrow">Get started · free</p><h2>Install it in 30 seconds.</h2><p class="lead">Paste the two lines into Claude Code and you are covered.</p><p class="lead" style="font-size:15px">Verified on Claude Code (macOS and Linux; Windows in beta). Other agents get a rules file only and are experimental. <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/COMPAT.md">Compatibility</a> · <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK-METHOD.md">Benchmark method</a> · <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/TEST_EVIDENCE.md">Test evidence</a></p></div>
-<div><div class="cmd"><small>PASTE INTO CLAUDE CODE</small><span id="cmd">/plugin marketplace add rishavm713-create/token-zombie<br>/plugin install token-zombie@token-zombie</span></div><a class="btn primary copy" href="https://github.com/rishavm713-create/token-zombie">Get it on GitHub</a><p class="step2">Then run <code>/token-zombie:tz</code>. <a href="https://github.com/rishavm713-create/token-zombie#install">Full guide</a></p></div>
-</div></div></section>
-
-<section id="maker" style="background:#0a110c;border-top:1px solid var(--line)"><div class="wrap">
-<div class="maker">
-<img class="rv" src="img/rishav.webp" alt="Rishav Mishra, creator of TOKEN ZOMBIE" loading="lazy" width="900" height="900">
-<div class="rv" style="--i:1"><p class="eyebrow">Built by Rishav Mishra</p>
-<blockquote>“I built this because I hit the problem myself. I made it open source because I <span>don’t want access to the solution to become another limitation</span> for someone else.”</blockquote>
-<p class="lede-c">Built by Rishav Mishra. TOKEN ZOMBIE started with a simple idea: make AI coding helpers more efficient, waste less and help people build better software. It runs on your own computer and works inside Claude Code.</p>
-<div class="who">RISHAV MISHRA, CREATOR</div>
-<div class="sites"><a href="https://rishavm713-create.github.io/">Portfolio ↗</a><a href="https://editsutra.github.io/">EditSutra ↗</a><a href="https://rishavm713-create.github.io/sutra-intelligence-site/">SŪTRA INTELLIGENCE ↗</a><a href="studio.html">TZ Studio · private beta</a><a href="https://github.com/rishavm713-create/token-zombie/discussions">Discussions ↗</a></div></div>
 </div></div></section>
 
 <footer><div class="wrap">
