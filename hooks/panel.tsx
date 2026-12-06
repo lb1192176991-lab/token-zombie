@@ -506,24 +506,6 @@ export const register: Register = on => {
           </Button>
           </Box>
         </Box>
-        {src ? (
-          // owner 2026-12-06: the click target is drawn BEFORE the mascot, so the zombie covers the host's button box; sized to the zombie's footprint
-          <Box key="tz-poke-box" position="absolute" top={0} left={1} width={10} height={5}>
-            <Button
-              key="tz-poke"
-              label=" "
-              plain
-              hover={{ inverse: false, color: 'transparent', backgroundColor: 'transparent' }}
-              onPress={async () => {
-                const t = await $.clock.now() // same clock the render compares against
-                await update($, scratch, () => t)
-                if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
-              }}
-            >
-              <Text inverse={false} color="transparent" backgroundColor="transparent">{Array.from({ length: 5 }, () => ' '.repeat(10)).join('\n')}</Text>
-            </Button>
-          </Box>
-        ) : null}
         <Box key="tz-mascot" position="absolute" top={0} left={1}>
           {src ? <Svg source={crop} alt={`TOKEN ZOMBIE mascot: ${pose}`} width={81} height={101} /> : <Text>🧟</Text>}
         </Box>
