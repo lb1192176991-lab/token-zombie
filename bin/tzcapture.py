@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""tz do remember [TRANSCRIPT.jsonl]: clean-room replacement for claude-mem's auto-capture. No daemon, no LLM, no network, no telemetry.
+Reads a chat transcript on demand, writes handoffs/capture/<session>.md (asks, files edited, commands, failures) that `tz mem search` indexes.
+Deterministic extraction only (no summary model), so it costs nothing and never changes model-visible text unless you search it."""
+import glob, json, os, sys
+
+CAP = 40  # max asks and max files listed
+
+
+def newest():
+    d = os.path.expanduser('~/.claude/projects/' + os.getcwd().replace('/', '-'))
+    fs = sorted(glob.glob(d + '/*.jsonl'), key=os.path.getmtime)
+    return fs[-1] if fs else None
+
+
+def extract(path):
+    asks, files, cmds, fails = [], [], 0, []
+    for line in open(path, errors='replace'):
+        try: m = json.loads(line)
+        except ValueError: continue
+        c = (m.get('message') or {}).get('content')
+        if m.get('type') == 'user' and isinstance(c, str) and not c.startswith('<'):
+            asks.append(c.strip().replace('\n', ' ')[:200])
+        if not isinstance(c, list): continue
+        for b in c:
+            if not isinstance(b, dict): continue
+            if b.get('type') == 'tool_use':
+                i = b.get('input') or {}
+                if b.get('name') in ('Edit', 'Write', 'NotebookEdit') and i.get('file_path') and i['file_path'] not in files:
+                    files.append(i['file_path'])
+                if b.get('name') == 'Bash': cmds += 1
+            if b.get('type') == 'tool_result' and b.get('is_error'):
+                t = b.get('content')
+                fails.append((t if isinstance(t, str) else json.dumps(t))[:160].replace('\n', ' '))
+    return asks, files, cmds, fails
+
+
+def main(a):
+    p = a[0] if a else newest()
+    if not p or not os.path.exists(p):
+        print('no transcript found; pass a .jsonl path', file=sys.stderr); return 2
+    asks, files, cmds, fails = extract(p)
+    sid = os.path.basename(p)[:-6]
+    out = os.path.join('handoffs', 'capture'); os.makedirs(out, exist_ok=True)
+    f = os.path.join(out, sid[:12] + '.md')
+    L = [f'# Capture {sid[:12]} (auto, deterministic, no model)', '', f'bash commands: {cmds}; failed tool calls: {len(fails)}', '', '## Asked']
+    L += [f'- {x}' for x in asks[:CAP]] + ['', '## Files edited'] + [f'- {x}' for x in files[:CAP]] + ['', '## Failures'] + [f'- {x}' for x in fails[:10]]
+    open(f, 'w').write('\n'.join(L) + '\n')
+    print(f'wrote {f}: {len(asks)} asks, {len(files)} files, {len(fails)} failures. Search: tz mem index && tz mem search "words"')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

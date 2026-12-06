@@ -3763,6 +3763,37 @@
      "lvl": "wired"
     }
    ]
+  },
+  {
+   "id": "TZ-REMEMBER",
+   "source": "owner 2026-12-06",
+   "requirement": "Clean-room claude-mem auto-capture without daemon/LLM/telemetry (tz do remember)",
+   "kind": "clean-room",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcapture.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzcapture.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzdo.py",
+     "re": "tzcapture",
+     "lvl": "wired"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzmem.py",
+     "re": "handoffs/capture",
+     "lvl": "wired"
+    }
+   ]
   }
  ]
 }

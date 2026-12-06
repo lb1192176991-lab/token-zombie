@@ -5,7 +5,7 @@ Store: ~/.claude/token-zombie/mem.db (sqlite FTS5; pure-python BM25 over the sam
 import glob, hashlib, math, os, re, sqlite3, sys
 
 CHUNK, OVERLAP = 1500, 2
-SRC = ('HANDOFF.md', 'handoffs/*.md', 'docs/*.md')
+SRC = ('HANDOFF.md', 'handoffs/*.md', 'handoffs/capture/*.md', 'docs/*.md')
 
 
 def db_path():
