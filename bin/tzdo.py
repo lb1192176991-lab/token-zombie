@@ -2,7 +2,7 @@
 """tz do VERB ARGS: one entry point for every TZ Core job. Picks the right built-in or optional open-source backend itself.
 Free, local, no network; an explicit verb is the consent (safe verbs need no `tz oss on`). Lossy/risky ones stay gated.
 Verbs: map [DIR] [--deep] | find WORDS | sym outline|find|body|refs FILE.. | pack DIR | read FILE | convert FILE | big -- CMD |
- plan | memory WORDS | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
+ plan | memory WORDS | keepwarm --minutes M --ctx T | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
 import os, subprocess, sys
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,10 @@ def route(v, a):
     if v == 'cache': return [tz('cache', *a)]
     if v == 'cost': return [tz('money', *a)]
     if v == 'check': return [tz('ledger'), tz('skillaudit'), tz('hookcap'), tz('handoffcheck'), tz('logchain')]
+    if v == 'keepwarm': return [oss('cachetax', 'plan', *a)]  # plan only, sends nothing
+    if v == 'hud': return [oss('hud', *a)]  # reads statusline JSON on stdin
+    if v == 'loopeval': return [oss('loopkit', *(a or ['smoke']))]
+    if v == 'rules': return [oss('ponytail', 'rules')]
     if v == 'local': return [oss('llama', *a)]
     if v == 'shrink':
         f = [x for x in a if x != '--lossy']
