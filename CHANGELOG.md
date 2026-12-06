@@ -1,4 +1,11 @@
 # Changelog
+## Unreleased
+- `tz do finish --test CMD`: writes the done message from evidence (tests, git, ledger) and refuses on gaps.
+- Ledger stale-proof hashes: `tz ledger --sync` records them; changed code shows as STALE.
+- Zombie scratch plays a sound (assets/sounds/zombie.wav, see NOTICE).
+- Optional `tz oss` adapter for the 100x CLI (off by default, not vendored).
+- Default rule: never stop a task until the owner says stop or a newer command overrides it.
+
 ## v2.3.0 (2026-12-06)
 Plain words: one command (`tz do`) now does most jobs, a set of optional free tools sits behind it (all off until you turn them on), and a checklist proves what is built. No savings numbers are claimed for the new tools; they are not measured yet.
 - `tz do VERB`: one entry point for map, find, sym, pack, read, convert, big, plan, memory, remember, cache, cost, check, shrink, keepwarm, hud, loopeval, rules, local. It picks the right tool itself.

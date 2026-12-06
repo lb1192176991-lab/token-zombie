@@ -241,3 +241,5 @@ jarrodwatts/claude-hud, (c) 2026 Jarrod Watts, MIT: status layout idea (third_pa
 cloudflare/security-audit-skill, (c) 2025-2026 Cloudflare, Inc., MIT: checklist items in skills/tz-permissions (third_party/security-audit-skill).
 ggml-org/llama.cpp, (c) 2023-2026 The ggml authors, MIT: optional local-model adapter (third_party/llama.cpp).
 harness2 (Google Research, Apache-2.0): idea only. headroom (Apache-2.0): evaluated, status adapter only (third_party/headroom).
+- 100x (MIT, DeadInternetStudios/100x-engineer-skill): optional adapter only, not vendored; runs the user-installed CLI.
+- assets/sounds/zombie.wav: clip (0:09-0:15, Track 2) of "Zombie sound effect copyright free ... SBM No Copyright Music" (youtube.com/watch?v=tgmLsdTZPu0); owner states it is free to use. Played when the zombie scratches.

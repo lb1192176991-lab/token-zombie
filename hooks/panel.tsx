@@ -23,6 +23,7 @@ const stats = atom(ST, { inp: 0, out: 0, cr: 0, cw: 0, ms: 0, turns: 0, spawns: 
 const files = atom(FI, { sig: '', status: null, isStale: false, host: null, isHostFresh: false, mode: 'full', mood: null }, { shape: 'files-3' })
 const acts = atom(AC, [], { shape: 'acts-1' })
 const note = atom(NO, { label: '', lines: [], err: '' }, { shape: 'note-1' })
+const zsound = ($: any) => void $.audio.play({ asset: 'sounds/zombie.wav' }, { gain: 0.7 }).catch(() => {}) // zombie scratch sound (see NOTICE)
 const scratch = atom({ plugin: 'token-zombie', key: 'scratch' }, 0, { shape: 'scratch-1' }) // ms time of the last mascot click: scratch pose for 3 s
 const hand = atom({ plugin: 'token-zombie', key: 'handoff' }, { cwd: '', state: 'no' }, { shape: 'handoff-1' }) // bar button: is this chat's handoff saved?
 const tick = atom({ plugin: 'token-zombie', key: 'tick' }, 0, { shape: 'tick-1' }) // written every poll so the cache countdown re-renders
@@ -300,6 +301,7 @@ export const register: Register = on => {
 
   on('command.run', { command: 'scratch' }, async $ => {
     const t = await $.clock.now() // same clock the render compares against
+    zsound($)
     await update($, scratch, () => t)
     if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
     return { text: 'The zombie scratches.' }
@@ -428,7 +430,8 @@ export const register: Register = on => {
             plain
             onPress={async () => {
               const t = await $.clock.now()
-              await update($, scratch, () => t)
+              zsound($)
+    await update($, scratch, () => t)
               if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
             }}
           >
@@ -478,7 +481,8 @@ export const register: Register = on => {
               plain
               onPress={async () => {
                 const t = await $.clock.now() // same clock the render compares against
-                await update($, scratch, () => t)
+                zsound($)
+    await update($, scratch, () => t)
                 if (typeof setTimeout === 'function') setTimeout(() => void update($, tick, () => Date.now()).catch(() => {}), 3100)
               }}
             >

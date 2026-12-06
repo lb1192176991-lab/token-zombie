@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Master ledger: status of every requested item, computed from repo evidence only.
-Usage: tzledger.py [--md] [--json] [--only STATUS]   exit 1 if any non-owner item has no evidence.
+Usage: tzledger.py [--md] [--json] [--sync] [--only STATUS]  (--sync records file hashes; later changes show as STALE)   exit 1 if any non-owner item has no evidence.
 Statuses: NOT STARTED / BUILT (built checks pass) / MERGED (built + files committed, clean) / OWNER-ONLY.
 WIRED column: Y if every 'wired' check passes, N if some fail, - if the item has none (cannot be proven wired)."""
-import glob, json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "catalog", "ledger.json")
+LOCK = os.path.join(ROOT, "catalog", "ledger.lock.json")  # item id -> hash of the files its checks cover, at the last --sync
 
 
 def git(*a):
@@ -92,10 +93,30 @@ def evaluate(it):
     return st, w, (all(built) if built else False)
 
 
+def item_hash(it):
+    fs = set()
+    for c in it["check"]:
+        if c["t"] in ("file", "grep", "pysyntax", "count"):
+            fs.update(f for f in files_for(c["p"]) if not f.startswith("handoffs/") and f != "catalog/ledger.lock.json")  # handoffs change every session
+    h = hashlib.sha256()
+    for f in sorted(fs):
+        h.update(f.encode() + b"\0" + read(f).encode(errors="replace"))
+    return h.hexdigest()[:16] if fs else ""
+
+
 def main(argv=None):
     a = sys.argv[1:] if argv is None else argv
     items = json.load(open(LEDGER))["items"]
     rows = [(i, *evaluate(i)) for i in items]
+    if "--sync" in a:  # owner has read the changes and re-checked: record what each proof now covers
+        json.dump({i["id"]: item_hash(i) for i in items}, open(LOCK, "w"), indent=0, sort_keys=True)
+        print("synced", LOCK)
+        return 0
+    try:
+        lock = json.load(open(LOCK))
+    except (OSError, ValueError):
+        lock = {}
+    stale = [r[0]["id"] for r in rows if r[1] in ("BUILT", "MERGED") and r[0]["id"] in lock and lock[r[0]["id"]] != item_hash(r[0])]
     counts = {}
     for _, st, _, _ in rows:
         counts[st] = counts.get(st, 0) + 1
@@ -106,7 +127,8 @@ def main(argv=None):
         lines.append(f"| {i['id']} | {i['kind']} | {st} | {w} | {i['requirement'][:90]} |")
     summ = ["counts: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) + f", total={len(rows)}",
             f"wired Y={sum(r[2]=='Y' for r in rows)} N={sum(r[2]=='N' for r in rows)} none={sum(r[2]=='-' for r in rows)}",
-            f"NOT WIRED (not proven wired): {len(nowired)}", f"NO/PARTIAL EVIDENCE: {len(noevid)}"]
+            f"NOT WIRED (not proven wired): {len(nowired)}", f"NO/PARTIAL EVIDENCE: {len(noevid)}",
+            f"STALE (covered files changed since last --sync): {len(stale)}" + (": " + ", ".join(stale) if stale else "")]
     if "--json" in a:
         print(json.dumps([{"id": i["id"], "status": st, "wired": w} for i, st, w, _ in rows])); return
     only = a[a.index("--only") + 1] if "--only" in a else None

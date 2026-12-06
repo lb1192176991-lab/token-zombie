@@ -6,4 +6,7 @@ ok help 'python3 "$D/bin/tz" do | grep -q "ONE\|one entry"'
 ok unknown '! python3 "$D/bin/tz" do bogus 2>/dev/null'
 ok lossy-gate '! python3 "$D/bin/tz" do shrink --lossy x 2>&1 | grep -v "is off" | grep -q .'
 ok status 'python3 "$D/bin/tz" do status | grep -q caveman'
+ok finish-refuses 'out=$(python3 "$D/bin/tz" do finish --no-test "none" 2>&1); [ $? != 0 ] && echo "$out" | grep -q "NOT READY"'
+ok finish-needs-arg '! python3 "$D/bin/tz" do finish 2>/dev/null'
+ok oss-100x-off 'python3 "$D/bin/tz" do status | grep "^100x" | grep -q " off "'
 echo "pass $P fail $F"; [ $F = 0 ]

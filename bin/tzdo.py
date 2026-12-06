@@ -2,7 +2,7 @@
 """tz do VERB ARGS: one entry point for every TZ Core job. Picks the right built-in or optional open-source backend itself.
 Free, local, no network; an explicit verb is the consent (safe verbs need no `tz oss on`). Lossy/risky ones stay gated.
 Verbs: map [DIR] [--deep] | find WORDS | sym outline|find|body|refs FILE.. | pack DIR | read FILE | convert FILE | big -- CMD |
- plan | memory WORDS | remember [TRANSCRIPT] | keepwarm --minutes M --ctx T | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
+ plan | memory WORDS | remember [TRANSCRIPT] | keepwarm --minutes M --ctx T | finish --test CMD | verify [100x ARGS] | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
 import os, subprocess, sys
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +29,8 @@ def route(v, a):
     if v == 'check': return [tz('ledger'), tz('skillaudit'), tz('hookcap'), tz('handoffcheck'), tz('logchain')]
     if v == 'remember': return [[PY, os.path.join(B, 'tzcapture.py'), *a]]  # clean-room claude-mem auto-capture, no daemon/LLM
     if v == 'keepwarm': return [oss('cachetax', 'plan', *a)]  # plan only, sends nothing
+    if v in ('verify', '100x'): return [oss('100x', *a)]  # 100x CLI: status | report | doctor ...
+    if v == 'finish': return [[PY, os.path.join(B, 'tzfinish.py'), *a]]  # done message from evidence; refuses on gaps
     if v == 'hud': return [oss('hud', *a)]  # reads statusline JSON on stdin
     if v == 'loopeval': return [oss('loopkit', *(a or ['smoke']))]
     if v == 'rules': return [oss('ponytail', 'rules')]

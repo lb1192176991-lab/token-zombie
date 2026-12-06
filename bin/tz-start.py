@@ -18,7 +18,7 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
         'loop until it passes. Review, audit and commit skills only on demand. '
         'Reading, searching and bulk-scanning go to a cheap subagent (Agent with model haiku for search, sonnet for analysis); the main chat only wires and checks. '
         'Advisor (only if "Advisor Tool" is on): consult it only for hard work: a design choice between approaches, the same error twice, '
-        'a multi-file build, or before declaring a big task done. Never for small edits, questions or lookups. Looks impossible: never answer "impossible"; list workarounds and ask via `tz findway ask "TASK" "BLOCKER"`. Big build: `tz buildflow plan`; build all parts (syntax check only), test once at the end, parallel sessions never share a file. Suggest /compact only after a task is finished, never mid-task. Big task: suggest new sessions for its parts. '
+        'a multi-file build, or before declaring a big task done. Never for small edits, questions or lookups. Looks impossible: never answer "impossible"; list workarounds and ask via `tz findway ask "TASK" "BLOCKER"`. Big build: `tz buildflow plan`; build all parts (syntax check only), test once at the end, parallel sessions never share a file. Suggest /compact only after a task is finished, never mid-task. Never stop or hand off a task until the owner says stop or a newer command overrides it; size, tokens and time are never a reason to quit. Big task: suggest new sessions for its parts. '
         'Mark a deliberate shortcut in a code comment as `shortcut: <limit>, <when to upgrade>`; never cut input '
         'validation or data-loss error handling. '
         'End with one line: what you skipped or did not check.')
