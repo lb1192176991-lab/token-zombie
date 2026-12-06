@@ -70,7 +70,7 @@ section{padding:52px 0;position:relative}
 .hero{padding:88px 0 96px;overflow:hidden}
 .hero{position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:760px;height:760px;right:-220px;top:-260px;background:radial-gradient(circle,#7cfc0022,transparent 65%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{to{transform:translate(-80px,90px) scale(1.12)}}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #3a6a45;background:#0e2014;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.14em;padding:8px 14px;border-radius:99px;margin-bottom:26px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #7cfc0088;animation:pl 2s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 10px #7cfc0000}100%{box-shadow:0 0 0 0 #7cfc0000}}
@@ -84,7 +84,8 @@ section{padding:52px 0;position:relative}
 @keyframes float{50%{transform:translateY(-10px)}}
 .bar{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);align-items:center;font-size:12px;color:#6f8576;letter-spacing:.12em}
 .bar i{width:10px;height:10px;border-radius:50%;background:#2a3d30}
-.frame img.shot{padding:18px}
+.frame img.shot{padding:10px}
+.hero .frame{align-self:center;transform:scale(1.06);transform-origin:center}
 
 /* stats */
 .stats{border-block:1px solid var(--line);background:#0a110c;padding:0}
