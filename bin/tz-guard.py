@@ -244,6 +244,14 @@ try:
             LIVE[0] = (LIVE[0] + '\n' + tztips.prompt_tips(data)).strip()
         except Exception:
             _diag('tips', ev)
+        try:  # cache nudge: once per event, off switch: tzautolog.py off cache-nudge
+            import tzcache
+            _tp = data.get('transcript_path')
+            if _tp and os.path.exists(_tp):
+                _l, _c = tzcache.read(_tp)
+                LIVE[0] = (LIVE[0] + '\n' + tzcache.nudge(_tp, _l, _c, tzcache.left_seconds(_l))).strip() if _l else LIVE[0]
+        except Exception:
+            _diag('cache-nudge', ev)
         try:  # url_queue (>=5 URLs saved as a product-sorted table) + product_router (cwd -> read-first line); own code, no network
             import tzauto
             if _tzl.feature('url_queue'):

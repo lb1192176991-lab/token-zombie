@@ -145,3 +145,5 @@ TOKEN ZOMBIE is open source under the **Apache License 2.0**. The design and glu
 ---
 
 A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · [Portfolio](https://rishavm713-create.github.io/) · [EditSutra](https://editsutra.github.io/)
+
+**New (unreleased):** cache timer and once-per-event nudge, report-only update radar, 7 short skills for cache habits, proving work, agent design, permissions, lean rules files, tool testing and workflow packs. See CHANGELOG.md and docs/TZ-SCRIPTS.md.

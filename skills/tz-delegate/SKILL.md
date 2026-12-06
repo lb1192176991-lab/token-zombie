@@ -12,4 +12,5 @@ Own wording. Rule text is also printed by `tz delegate`.
 5. Every delegated brief names the files, the goal and the check that proves it done. Say what the worker must NOT touch.
 6. The planner reads the result (diff, test output), not the worker's claim. Re-plan on the top model only when a step fails twice.
 7. Never delegate security, data-deletion or other irreversible decisions to a cheaper model.
+8. No subagent per task type (use a skill) and no subagent that spawns subagents; see tz-agent-design.
 Pair with `tz split` (independent parts) and `tz route` (model advice). Savings are unmeasured until `tz ab` is run.

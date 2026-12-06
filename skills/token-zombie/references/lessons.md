@@ -24,3 +24,10 @@ Outcome
 - Ask whether the task should exist before automating it, and what moved (leads, views, money, bugs fixed) for the tokens spent. (54, 55)
 Release
 - Before real users: gradual rollout, rollback plan, monitoring; test two simultaneous users on anything with money, tickets or stock; never copy another company's product without permission. (58, 60, 61)
+From the Claude Code docs sweep (handoffs/parts/research-result.md, 2026-12-06; read from docs by a subagent, UNVERIFIED by us, re-check with `tz radar`)
+- Cache is an exact prefix: model, effort, fast-mode switches, MCP tool add/remove, compaction and Claude Code upgrades invalidate it; skills and hooks only append, so they are cache-safe. (A1)
+- `/usage` shows the cache hit share and what caused misses; idle resends (background check-ins) cost too. (A2)
+- Status line stdin has `prompt_cache` (warm, ttl, expires_at); a bar can read it for free instead of guessing the TTL. (A3, to wire later)
+- A skill description is in context every turn (cap 1,536 chars): keep it short; `disable-model-invocation` hides it. (A4)
+- Hook output is capped at 10,000 chars; plugin hooks using `../` outside the plugin fail since 2.1.335. (A5, A6)
+- Memory/notes: small always-loaded index, save only what cannot be recovered from the code. (A8)
