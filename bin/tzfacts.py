@@ -3,6 +3,7 @@
 # Adapted from microsoft/TokenEconomizer tokeneconomizer/microskills/{lifecycle.py,envfacts.py,observe.py} (MIT, Copyright (c) 2026
 # Microsoft), see NOTICE. Divergences: reads Claude Code transcripts; no model-backed proposer; only the form_repair,
 # absent_tool and boundary families; much narrower shell parsing; `python3` may repair a missing `python`.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, glob, hashlib, json, os, re, shlex, sys, time
 
 # upstream lifecycle constants (lifecycle.py, envfacts.py)

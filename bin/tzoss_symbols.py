@@ -12,6 +12,7 @@ and .sh use a regex start + brace matching; other files are not supported.
 Edits are a dry run (unified diff to stdout) unless --apply; --apply refuses if a Python result does not parse, writes
 atomically, and refuses ambiguous names (use Class.method). shortcut: non-Python spans use brace counting that ignores
 braces inside strings/comments poorly; upgrade to a real parser per language if a span is wrong (check the dry run)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, difflib, os, re, sys, tempfile
 
 SKIP = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', 'dist', 'build', 'third_party'}

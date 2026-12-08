@@ -4,6 +4,7 @@
 # Metavariable grammar adapted from ast-grep crates/core/src/meta_var.rs and parity cases from
 # crates/core/src/match_tree/mod.rs (MIT, Copyright (c) 2022 Herrington Darkholme), see NOTICE.
 # The matcher itself is new: upstream matches tree-sitter nodes, this matches Python `ast` nodes.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, ast, itertools, json, os, re, shutil, subprocess, sys, textwrap, tokenize, warnings
 from tzmap import _files
 

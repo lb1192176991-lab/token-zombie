@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Model routing ADVISOR. Honest: tz cannot switch the main model of a running chat; it advises the model for the next task / subagents,
 # honours override (--model or env TZ_MODEL), and logs every decision to ~/.claude/token-zombie/routing.jsonl.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzopt, tzprice

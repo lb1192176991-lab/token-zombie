@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # `tz adapters [--rules NAME [--out FILE]]`: capability table of supported agents; --rules prints/writes generated rules text.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adapters

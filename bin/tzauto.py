@@ -4,6 +4,7 @@
              (keywords from PRODUCT-MAP.md); unmatched go to 'unsorted', none dropped. GitHub repos get a licence-check TODO.
   product_router: cwd inside a product folder listed in PRODUCT-MAP.md -> one line naming its 'read first' file.
 Both return a short context line or ''. Never raise."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, time
 
 URL = re.compile(r'https?://[^\s<>"\')\]]+')

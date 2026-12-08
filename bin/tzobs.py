@@ -4,6 +4,7 @@ search (compact index) -> timeline (neighbours) -> get (full detail). Rows live 
 strip_tags / normalize_title / exact_title_match / content_hash adapted from claude-mem src/utils/tag-stripping.ts,
 src/services/dedup/normalize.ts, src/services/sqlite/observations/store.ts (Apache-2.0, Copyright 2026 Alex Newman), see NOTICE.
 Changed: ported to stdlib Python; recording, recall and injection are own code following claude-mem behaviour."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import fnmatch, hashlib, json, os, re, sys, time, unicodedata
 
 import tzdb, tzfit, tzgate, tzmem

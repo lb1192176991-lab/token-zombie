@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # tz go: one command. Checks install state and prints the single next step. Dry-run by default; --yes runs install.sh.
 # tz gain: same data as `tz stats` under the name people expect.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..'))

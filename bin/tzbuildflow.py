@@ -6,6 +6,7 @@ Rule: build everything first (syntax check only), test once at the end, split bi
   tz buildflow show                    parts, parallel groups, test command
   tz buildflow done NAME               mark a part built (syntax-checked only)
   tz buildflow test                    print the single test command once all parts are done"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys
 
 RULE = ('Build flow: build all parts first and check syntax only (py_compile / node --check); run the tests ONCE at the end with the one recorded '

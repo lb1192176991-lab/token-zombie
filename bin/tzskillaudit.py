@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Skill budget audit (research A4). Report only; --apply adds `disable-model-invocation: true` to skills named with --hide.
 Usage: tzskillaudit.py [--root DIR] [--cap 1536] [--hide NAME ...] [--apply] [--json]. Off: TZ_FEAT_SKILLAUDIT=0. Stdlib, free."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, glob, json, os, re, sys
 
 CAP = 1536

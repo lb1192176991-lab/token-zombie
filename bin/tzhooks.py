@@ -4,6 +4,7 @@
 #   transcript in a temp HOME (live ~/.claude untouched). Wall ms per run = python start + hook body, MEASURED on this machine.
 # `tz hooks live [--json]`: per-event count / total / max body ms that the guard recorded in ~/.claude/token-zombie/hook-times.json
 #   (MEASURED in-process; excludes interpreter start, which `bench` includes) + chars TZ injected (EST tokens = chars/4).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import atexit, shutil
 import json, os, statistics, subprocess, sys, tempfile, time
 

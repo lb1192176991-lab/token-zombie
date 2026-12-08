@@ -3,6 +3,7 @@
 # Tag rules adapted from tree-sitter/tree-sitter crates/tags/src/tags.rs (MIT, Copyright (c) 2018 Max Brunsfeld), see NOTICE.
 # Optional runtime use of py-tree-sitter (MIT, Copyright (c) 2019 Max Brunsfeld, GitHub). No grammar or query is bundled:
 # TAGS_QUERY comes from whichever grammar package the user installed. Every tree-sitter failure falls back (fail open).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, importlib, io, os, re, sys, tokenize
 from collections import Counter
 

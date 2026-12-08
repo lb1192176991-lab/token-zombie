@@ -2,6 +2,7 @@
 # Token-zombie guard: task limit, not number limit. Big chat never stops a task; it moves the rest to a fresh session.
 # UserPromptSubmit: from LIMIT growth, each new prompt gets "finish task, then handoff + fresh session for a new task".
 # PostToolUse: from HARD growth, once per 25k step, "write handoff and move the rest of this task to a fresh session now".
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys, time
 T0 = time.perf_counter()
 FAILED = [False]

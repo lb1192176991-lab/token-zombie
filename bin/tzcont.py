@@ -4,6 +4,7 @@
 #   tz expensive [--cwd D] [--transcript F] [--session S]   real signals -> verified checkpoint + fresh-session startup line
 #   tz waste-audit [--cwd D] [--transcript F]             duplicated handoff docs, repeated reads, long/repeated pasted briefs
 # Never rewrites HANDOFF.md or dated handoffs; never runs tests or commands other than read-only git.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, hashlib, json, os, re, sys, time
 
 D = os.path.dirname(os.path.realpath(__file__))

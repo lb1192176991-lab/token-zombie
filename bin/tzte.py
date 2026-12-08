@@ -3,6 +3,7 @@
 #   tz te backfill [--dry-run]   fill the "blank start" gap now: import earlier Claude Code sessions for EVERY
 #                                project folder in ~/.claude/projects, not only on each folder's first session.
 # No model calls; the import reads local logs only. Needs history_import=on (set below if off).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))

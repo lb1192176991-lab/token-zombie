@@ -3,6 +3,7 @@
 start -> handoffs/YYYY-MM-DD-start.md  (git state, last test, decisions, left/next, suggested pack)
 done  -> handoffs/YYYY-MM-DD-done.md   (what was done, test result, git, decisions; turns the packs it turned on off again)
 pack on|off P -> ~/.claude/skillpack on|off P, recorded so `done` can undo it. Advice only: never starts a session."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzhandoff as H

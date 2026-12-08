@@ -7,6 +7,7 @@
 # see NOTICE and third_party/aider/LICENSE.
 # Changes: ast/regex header lines instead of tree-sitter TreeContext, with line numbers; whitespace match checked
 # in any direction; hint output capped; node --check / bash -n instead of tree-sitter; no automatic flake8.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, os, re, shlex, shutil, subprocess, sys
 from difflib import SequenceMatcher
 from itertools import accumulate

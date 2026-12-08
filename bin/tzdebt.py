@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """tz debt: list deliberate-shortcut code comments as a debt ledger; reads and reports only."""
 # adapted from DietrichGebert/ponytail skills/ponytail-debt/SKILL.md (MIT, Copyright (c) 2026 DietrichGebert), see NOTICE
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, os, re, subprocess, sys
 
 MARKERS = ('shortcut', 'ponytail')

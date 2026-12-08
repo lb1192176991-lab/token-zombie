@@ -2,6 +2,7 @@
 """TZ adapter for anthropics/single-agent-loop-kit (Apache-2.0). Free offline check only.
   smoke   run the kit's stand-in-model smoke eval (KIT_MODEL=fake, no API key, no cost); results go to a temp copy
   skill   print the kit's SKILL.md path (fold/merge/measure method; read on demand, not loaded)"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, shutil, subprocess, sys, tempfile
 
 K = pathlib.Path(__file__).resolve().parent.parent / "third_party" / "single-agent-loop-kit"

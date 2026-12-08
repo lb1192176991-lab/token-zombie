@@ -2,6 +2,7 @@
 # `tz learn`: mine repeated tool failures from chat logs and propose corrections. Dry run by default; --apply writes a marked block
 # into CLAUDE.local.md (or --target FILE). Local only, MEASURED from logs. Idea seen in Headroom `learn` (Apache-2.0); independent code.
 # `tz learn capture|recall|check|review` is the verified-lesson loop in tzcompound.py.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import collections, glob, json, os, re, sys
 
 B, E = '<!-- TZ-LEARN -->', '<!-- /TZ-LEARN -->'

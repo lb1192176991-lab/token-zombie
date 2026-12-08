@@ -1,4 +1,5 @@
 # tz mode: show or set the mode profile (off|lite|full|ultra) in ~/.claude/token-zombie/config.json.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys, time
 from tzlib import PROFILES, DEFAULTS, ADVICE, cfg, mode, _conf
 

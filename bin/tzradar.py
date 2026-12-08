@@ -6,6 +6,7 @@ Usage: tzradar.py run | seed | list | due        (state: $TZ_STATE or ~/.claude/
   seed    : write the watch list (radar-watch.json) from the saved notes if missing. Edit it freely; 'decision' is yours.
   due     : exit 0 if the last run is older than 7 days (for an optional weekly schedule), else exit 1.
 Env: TZ_GH = gh executable (tests use a fake). Free: only GitHub API reads. Needs `gh auth login` for rate limits."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 
 PERMISSIVE = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'Unlicense', '0BSD', 'CC0-1.0'}

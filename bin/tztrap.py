@@ -7,6 +7,7 @@
 The PreToolUse hook blocks an agent's tool call that names a decoy or a marker and records it: nothing in a real task needs
 one, so a call like that may come from a planted instruction. Passive only: a decoy holds no real secret and no instructions.
 Limits: it sees tool calls that spell the file name or marker (not globs, recursive searches or a script's own reads)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import base64, json, os, re, secrets, sys, time
 
 REG = os.path.join('.tz', 'traps.json')

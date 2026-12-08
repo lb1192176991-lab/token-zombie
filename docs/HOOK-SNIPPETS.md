@@ -4,7 +4,7 @@
 Goal: nudge Claude to use `tz web fetch` instead of raw WebFetch. Add to PreToolUse in hooks/hooks.json, matcher `WebFetch`, command hook that prints this additionalContext (advice, not a block):
 
 ```json
-{"matcher": "WebFetch", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-guard.py"}]}
+{"matcher": "WebFetch", "hooks": [{"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/bin/tzpy\" \"${CLAUDE_PLUGIN_ROOT}/bin/tz-guard.py\""}]}
 ```
 and in the guard output for tool_name WebFetch: `TOKEN ZOMBIE: for page lookups run: tz web fetch URL --q "question" (keeps only relevant passages, 15 min cache).`
 # Hook snippets (not applied: hooks/ and bin/tz-start.py / tz-guard.py belong to the build session)
@@ -60,7 +60,7 @@ Both rules are already in the lean rules (bin/tz-start.py LEAN). Optional one-li
 ## loop guard
 PostToolUse hook (all tools; hooks/ owner adds it). Feature 77, `bin/tzloopguard.py`. Adds one instruction line when a loop is detected (same call x4, same error x3, 5 of last 6 calls failing, 10 calls with nothing new, 6 subagents in 10 min); fails open.
 ```json
-{"matcher": "*", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/bin/tz-loopguard-hook.py"}]}
+{"matcher": "*", "hooks": [{"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/bin/tzpy\" \"${CLAUDE_PLUGIN_ROOT}/bin/tz-loopguard-hook.py\""}]}
 ```
 or inline in an existing PostToolUse handler that has the parsed hook JSON `data`:
 ```python

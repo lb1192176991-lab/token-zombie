@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """tz diag FILE...: cheap post-edit check; prints one line per problem, nothing when clean (idea: Continuous-Claude-v3 post-edit diagnostics, MIT; own code).
 Checks: .py (compile), .json (parse), .sh (bash -n), .js/.mjs (node --check, only if node exists). Exit 1 on any problem. Fail-open: unknown types pass."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, shutil, subprocess, sys
 
 

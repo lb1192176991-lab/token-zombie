@@ -5,6 +5,7 @@
 # analyze(cmd, cwd) -> (ok, reason, rule_id) | None.  None = text could not be parsed and shows no dangerous raw text.
 # Feature safety_net (on) = bypass fixes: more wrappers, cd tracking, subshells, stdin redirects, braces.
 # Features safety_extra / safety_strict / custom_rules (off) add the rules in tzrules.py.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, shlex
 
 SHELLS = {'bash', 'sh', 'zsh', 'dash', 'ksh'}

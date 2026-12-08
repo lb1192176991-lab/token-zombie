@@ -3,6 +3,7 @@
 # Blocked-command list adapted from mattpocock/skills skills/misc/git-guardrails-claude-code (MIT, Copyright (c) 2026
 # Matt Pocock), see NOTICE; matching is done on TZ's parsed shell commands (tzshell) instead of raw-text grep.
 # `tz safe` already blocks the destructive ones by default; this adds "no push at all" and stays on with TZ_SAFE=0.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzlib, tzshell

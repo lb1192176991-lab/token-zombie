@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # ONE pricing table for TOKEN ZOMBIE. All values are EST list prices (USD per 1M tokens), not billing data.
 # Override: ~/.claude/token-zombie/prices.json, e.g. {"prices": {"sonnet": [3, 15]}, "cache": {"read": 0.1}}
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys
 
 AS_OF = '2026-11-23'

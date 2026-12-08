@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # `tz pr [--base BRANCH]`: prepares a commit message and PR body from the real diff. Read-only: never commits, pushes or opens anything.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import shutil, json, os, re, subprocess, sys
 
 SECRET = re.compile(r'AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE[ ]KEY-----|(?:api[_-]?key|secret|token|password)\s*[=:]\s*["\'][^"\'\s]{12,}["\']', re.I)

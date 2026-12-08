@@ -9,6 +9,7 @@ phase gate. No hook, daemon, MCP tool or model call; does not replace `tz mem` (
                               daemon and an LLM compression pass that costs model usage, plus setup telemetry
 Idea ported (clean, not copied): the completion gate = status field AND unchecked boxes must both agree.
 shortcut: Markdown is parsed by regex on `**Status:**` and `- [ ]`; upgrade if plans use another layout."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

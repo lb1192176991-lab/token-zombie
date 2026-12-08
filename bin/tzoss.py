@@ -2,6 +2,7 @@
 """Registry for optional open-source adapters (catalog/oss-registry.json). All OFF by default; stdlib, no network.
 Usage: tzoss.py status | on NAME | off NAME | run NAME [ARGS...]   (run refused unless NAME is on)
 State: $TZ_STATE or ~/.claude/token-zombie/oss.json. Only one trimmer (caveman|ponytail|llmlingua) may be on."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

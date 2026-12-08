@@ -4,6 +4,7 @@
 # (MIT, Copyright (c) 2025 Juan Peláez / 23blocks), see NOTICE. Ported to stdlib Python; times are seconds.
 # TZ mapping: "agent at a bare shell" = checkpoint state 'running' with the run and its workers dead.
 # Automatic passes (from tzsup.tick) need feature crash_restart (default OFF): a restart spends model tokens.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzagent, tzworkers

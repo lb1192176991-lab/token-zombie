@@ -1,4 +1,5 @@
 # Shared helpers for token-zombie hooks: read token usage from a Claude Code chat log (jsonl).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re
 
 # All thresholds are tunable: env TZ_<KEY> beats ~/.claude/token-zombie/config.json beats these defaults.

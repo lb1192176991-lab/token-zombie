@@ -1,5 +1,6 @@
 """tzdepth: response-depth budget advisor. Idea+table from everything-claude-code
 skills/token-budget-advisor (MIT, see third_party/everything-claude-code/LICENSE); stdlib rebuild."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import re
 
 MULT = {'simple': (3, 8), 'medium': (8, 20), 'medium-high': (10, 25), 'complex': (15, 40), 'creative': (10, 30)}

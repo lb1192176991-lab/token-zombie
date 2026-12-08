@@ -3,6 +3,7 @@
 # dashboard's top edge, both hands gripping it, legs dangling in front. CSS-only animation (the dashboard CSP
 # allows inline style, no script). No external assets, no network.
 # Visual states: idle | working | excited | alert | sleep  (see visual_state()).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import time
 
 VSTATES = ('idle', 'working', 'excited', 'alert', 'sleep', 'scratch')  # scratch = click pose only, never from visual_state()

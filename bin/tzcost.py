@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz costly`: which kinds of tool output cost the most (MEASURED chars from your chat logs, tokens EST = chars/4), saved to costly.json so
 # the policy hook warns before the same kind runs again. `tz noise`: proposed Read-deny rules for noise paths (dry run; --apply writes, with a backup).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, re, sys
 STATE = os.path.expanduser('~/.claude/token-zombie')
 NOISE = ['Read(./node_modules/**)', 'Read(**/package-lock.json)', 'Read(**/yarn.lock)', 'Read(**/pnpm-lock.yaml)', 'Read(**/Cargo.lock)',

@@ -2,6 +2,7 @@
 """tz do finish --test "CMD": build the 'done' message from evidence, refuse if there is none.
 Runs CMD (your tests), reads git and the ledger, prints what was checked. Exit 1 on any gap. No model, no network.
 Usage: tzfinish.py --test "CMD" | --no-test "reason it cannot run"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

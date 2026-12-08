@@ -8,6 +8,7 @@ ask the owner with AskUserQuestion. Then the window resets so it never nags. Fai
   handoff written, owner told, fresh session suggested; cooldown after a failure; lock = max 1 compact job at a time.
   tz loopguard compact start|ok|fail [BEFORE AFTER]|status
   tz loopguard status | reset | check          State: $TZ_HOME/loopguard-<sid>.json (default ~/.claude/token-zombie)"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, sys, time
 
 SAME_CALL, SAME_ERR, STORM, STORM_WIN, NO_PROGRESS, AGENTS, AGENT_WIN = 4, 3, 5, 6, 10, 6, 600

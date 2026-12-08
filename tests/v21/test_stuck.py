@@ -57,7 +57,9 @@ ok('alive(live child)', tzagent.alive(_c.pid))
 _c.kill(); _c.wait()
 ok('alive(child after exit) false', not tzagent.alive(_c.pid))
 ok('alive(bad input) false', not any(tzagent.alive(x) for x in ('x', None, -1, 0)))
-if os.name != 'nt': ok('alive(1) true (PermissionError = exists)', tzagent.alive(1))  # POSIX init; access denied still means it exists
+if os.name == 'nt': ok('alive(4) true: System process, OpenProcess access denied = exists', tzagent.alive(4))
+else: ok('alive(1) true (PermissionError = exists)', tzagent.alive(1))  # POSIX init; access denied still means it exists
+ok('alive(nonexistent) false', not tzagent.alive(2 ** 22 + 12345))
 ok('alive(dead) false', not tzagent.alive(2 ** 22 + 12345))
 ok('claim fresh', tzagent.claim('t1', ['a.py']) == [])
 ok('claim clash', tzagent.claim('t2', ['a.py', 'b.py']) == ['a.py'] and not os.path.exists(tzagent._cpath('b.py')))
@@ -75,6 +77,13 @@ _t = iter([0.0, 10.0, 10.0, 10.0]); _real = tzagent._clock; tzagent._clock = lam
 rid, rows, sp, m = tzagent.run('t', os.path.join(H, 'w'), wall=5)
 tzagent._clock = _real
 ok('wall=5 with 10 s elapsed stops before first call', rows[0]['status'] == 'wall' and len(rows) == 1)
+tzagent._clock = lambda: next(_t2); _t2 = iter([0.0] + [1.0] * 50)  # 1 s elapsed < wall 5: the call is made
+rid, rows, sp, m = tzagent.run('t', os.path.join(H, 'w'), wall=5)
+ok('wall=5 with 1 s elapsed makes the call', rows[0]['status'] != 'wall')
+_t2 = iter([0.0] + [1e9] * 50)  # wall=None: no limit even after ~31 years
+rid, rows, sp, m = tzagent.run('t', os.path.join(H, 'w'), wall=None)
+tzagent._clock = _real
+ok('wall=None never stops for time', all(r['status'] != 'wall' for r in rows))
 rid, rows, sp, m = tzagent.run('t2', os.path.join(H, 'w'), max_errors=2)
 ok('max-errors 2', [r['status'] for r in rows] == ['error', 'error', 'errors'])
 rid, rows, sp, m = tzagent.run('t3', os.path.join(H, 'w'))

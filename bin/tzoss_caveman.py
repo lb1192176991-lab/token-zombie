@@ -4,6 +4,7 @@
   detect FILE         is FILE natural language (compressible) or code/config
   rules               print the caveman output-style rules (OFF by default: nothing is injected)
 Never runs caveman-compress itself: it sends the file to an LLM provider (costs usage)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import importlib.util, pathlib, sys, types
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "third_party" / "caveman" / "skills"

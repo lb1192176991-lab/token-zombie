@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Headroom (headroomlabs-ai/headroom, Apache-2.0, third_party/headroom): status only. OFF by default and not recommended: it has an opt-out telemetry beacon and its proxy changes the request path.
 Usage: tzoss_headroom.py status. Never starts the proxy, never runs init/install, never edits settings."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, shutil, subprocess, sys
 OFF = {'HEADROOM_BEACON': 'off', 'HEADROOM_TELEMETRY': 'off', 'DO_NOT_TRACK': '1', 'HEADROOM_OFFLINE': '1'}
 

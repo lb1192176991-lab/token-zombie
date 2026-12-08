@@ -3,6 +3,7 @@
 # Rule ids, matcher semantics and the rulebook format are adapted from kenryu42/cc-safety-net src/core/rules/
 # {custom,custom-match-options,custom-subcommand,secret,destructive}.ts, src/core/policy/rulebook.ts and
 # src/gate/analyzer/{network,namespace}.ts (MIT, Copyright (c) 2026 J Liew), see NOTICE. Rebuilt in Python.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, re, sys
 
 import tzshell as S

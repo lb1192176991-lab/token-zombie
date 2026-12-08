@@ -5,6 +5,7 @@
 First 'compress' downloads model weights from HuggingFace (free, large). HF telemetry is disabled here.
 Lossy: never use on code, commands, paths or numbers (fail open; see tz-tool-eval rule 9).
 Install (user-level): uv venv ~/.tz/oss/ll-venv && uv pip install --python ~/.tz/oss/ll-venv/bin/python llmlingua"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, subprocess, sys
 
 PY = pathlib.Path(os.environ.get("TZ_OSS_HOME", pathlib.Path.home() / ".tz" / "oss")) / "ll-venv" / "bin" / "python"

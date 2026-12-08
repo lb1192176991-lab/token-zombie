@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz scaffold "<idea>" [--dir D] [--fields a,b,c]`: writes a working SaaS skeleton from local templates. 0 tokens, stdlib only.
 # App: signup/login (scrypt, sessions), one CRUD resource per account, JSON API + simple HTML, sqlite, tests. Idea words pick the resource name.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, sys
 
 STOP = {'a', 'an', 'the', 'saas', 'app', 'tool', 'for', 'to', 'that', 'lets', 'let', 'me', 'build', 'make', 'my', 'of', 'and', 'with', 'track', 'tracking', 'manage', 'managing', 'platform', 'service', 'product', 'simple', 'small'}

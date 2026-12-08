@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Dashboard: static self-contained HTML from status.json + ledger + bench evidence + registry. No AI calls, no external requests.
 # `tz dash --out f.html` ; `tz dash --serve [--port N]` binds 127.0.0.1 only.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tzmascot import mascot_state, svg, ASCII

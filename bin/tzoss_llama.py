@@ -2,6 +2,7 @@
 """Optional local-model helper for cheap bulk tasks (ggml-org/llama.cpp, MIT, third_party/llama.cpp). Free, offline, explicit call only; never auto-run.
 Usage: tzoss_llama.py check | classify --labels a,b,c TEXT | summarize TEXT
 Model: $TZ_LLAMA_MODEL (a .gguf path; ChatML models such as Qwen3). Binary: llama-completion on PATH."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, shutil, subprocess, sys
 
 BIN = 'llama-completion'

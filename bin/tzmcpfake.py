@@ -2,6 +2,7 @@
 # Local MCP test server for `tz preflight --smoke` S4 (stdio, newline-delimited JSON-RPC 2.0, no network, no deps).
 # One tool `bigtext`: returns ~20k chars; a salted code word sits only in the MIDDLE, so a model that can quote it
 # received the untrimmed output (the trim keeps head + tail). Salt: env TZ_SMOKE_SALT.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys
 
 SALT = os.environ.get('TZ_SMOKE_SALT', 'nosalt')

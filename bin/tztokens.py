@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz tokens [--days N] [--json]`: every token in every chat log (incl. subagent logs), by day and model, per category. MEASURED from logs; no blended total hides a category.
 # Each API reply counted once (message id). Thinking is inside output. Cost is not shown here (tz price/attr do that, EST).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import collections, datetime as dt, glob, json, os, sys
 
 CATS = ('input_tokens', 'output_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens')

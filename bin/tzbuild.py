@@ -8,6 +8,7 @@
 #   tz dbschema [dir]       tables/columns from SQL and ORM models; flags foreign keys without index
 #   tz coord post|list|claim|done|handoff|wait ...   shared note board between sessions (file: ~/.claude/token-zombie/coord.json)
 #   tz stack [idea|design|web|off]      turn on the skill packs an idea-to-product build needs (calls ~/.claude/skillpack)
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 
 STATE = os.path.expanduser('~/.claude/token-zombie')

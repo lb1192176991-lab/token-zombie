@@ -2,6 +2,7 @@
 """TOKEN ZOMBIE policy engine: deterministic advice rules, no model call, NEVER blocks a tool call.
 evaluate(event, state) is pure (no mutation); update(event, state) records what the rules need.
 User overrides: ~/.claude/token-zombie/policy.json (deep-merged over DEFAULT). Kill switch: TZ_POLICY=0."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys
 
 DEFAULT = {'rules': {

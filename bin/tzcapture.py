@@ -2,6 +2,7 @@
 """tz do remember [TRANSCRIPT.jsonl]: clean-room replacement for claude-mem's auto-capture. No daemon, no LLM, no network, no telemetry.
 Reads a chat transcript on demand, writes handoffs/capture/<session>.md (asks, files edited, commands, failures) that `tz mem search` indexes.
 Deterministic extraction only (no summary model), so it costs nothing and never changes model-visible text unless you search it."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, sys
 
 CAP = 40  # max asks and max files listed

@@ -3,6 +3,7 @@
 Free, local, no network; an explicit verb is the consent (safe verbs need no `tz oss on`). Lossy/risky ones stay gated.
 Verbs: map [DIR] [--deep] | find WORDS | sym outline|find|body|refs FILE.. | pack DIR | read FILE | convert FILE | big -- CMD |
  plan | memory WORDS | remember [TRANSCRIPT] | keepwarm --minutes M --ctx T | finish --test CMD | mutate FILE --test CMD | judge [--yes] | sizes URL | verify [100x ARGS] | hud | loopeval [smoke|skill] | rules | cache | cost | check | shrink FILE [--lossy] | local summarize|classify.. | status"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, subprocess, sys
 
 B = os.path.dirname(os.path.abspath(__file__))

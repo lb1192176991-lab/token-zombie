@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Companion: token-authenticated, localhost-only live dashboard. Reads local status + savings ledger; no network/AI.
 # Token file ~/.claude/token-zombie/companion.token (mode 600), send as ?token= or header X-TZ-Token.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hmac, json, os, secrets, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tzmascot import mascot_state, svg, EMOJI

@@ -10,6 +10,7 @@ Install location: $TZ_OSS_HOME or ~/.local/share/tz-oss (bin/ for binaries, grap
 Safety: telemetry env is always set (tokensave uploads a daily counter otherwise); subcommands that install agent
 integrations, start servers/daemons, call LLMs or fetch URLs are refused. gortex needs a daemon you start yourself.
 shortcut: allow-lists are by first argument only; upgrade to per-flag checks if a tool adds a dangerous flag."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, subprocess, sys
 
 HOME = os.environ.get('TZ_OSS_HOME') or os.path.join(os.path.expanduser('~'), '.local', 'share', 'tz-oss')

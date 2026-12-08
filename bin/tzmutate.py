@@ -2,6 +2,7 @@
 """tz do mutate FILE --test "CMD": plant one small bug in FILE, run CMD, expect it to FAIL, then restore FILE.
 A test that still passes with a bug planted does not protect that line. Tries up to --max (default 5) edits.
 Works on a temp copy of the file's content; the original is always restored (also on Ctrl-C). Python/JS/shell-style operators only."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, subprocess, sys
 
 SWAPS = [('==', '!='), ('!=', '=='), ('<=', '>'), ('>=', '<'), (' < ', ' > '), (' > ', ' < '), (' and ', ' or '), (' or ', ' and '),

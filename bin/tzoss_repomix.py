@@ -3,6 +3,7 @@
   pack DIR [--max-kb N]   pack a LOCAL directory (compressed, no remote, no file written) and print up to N KB (default 200)
 Local paths only: a remote URL or owner/repo shorthand is refused (repomix would clone from the network).
 Install (user-level): npm install --prefix ~/.tz/oss/repomix repomix@1.19.0"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, subprocess, sys
 
 BIN = pathlib.Path(os.environ.get("TZ_OSS_HOME", pathlib.Path.home() / ".tz" / "oss")) / "repomix" / "node_modules" / ".bin" / "repomix"

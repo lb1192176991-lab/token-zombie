@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # tz bench: reproducible before/after on a synthetic project in a temp fake HOME. Real bytes are MEASURED; anything that depends on
 # the model obeying advice is EST; what the platform controls (startup system prompt, provider cache) is UNKNOWN. tok = chars/4 (est conversion).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import atexit, shutil
 import json, os, subprocess, sys, tempfile, time
 D = os.path.dirname(os.path.abspath(__file__))

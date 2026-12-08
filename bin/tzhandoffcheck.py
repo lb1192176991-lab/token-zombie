@@ -2,6 +2,7 @@
 """Handoff size cap + digest (research A8 + B9). Suggestion only; --apply trims the file to the cap and writes a digest line.
 Usage: tzhandoffcheck.py FILE [--max-lines 30] [--max-chars 4000] [--apply] | --verify FILE
 Digest line: `<!-- tz-digest sha256:<hex> lines:<n> -->` (last line) = sha256 of everything above it. Off: TZ_FEAT_HANDOFFCHECK=0."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, hashlib, re, sys
 
 TAG = re.compile(r'\n?<!-- tz-digest sha256:([0-9a-f]{64}) lines:(\d+) -->\s*\Z')

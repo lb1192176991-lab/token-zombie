@@ -3,6 +3,7 @@
 # and kills the process the moment the per-session cap or the remaining aggregate cap is reached. Raw stream is kept as evidence.
 # Total tokens = input + output + cache_read + cache_write (cached tokens are NOT treated as free). Never reads credentials or live settings:
 # the session uses only the CLAUDE_CONFIG_DIR you give it.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys, time
 
 SESSION_CAP, AGG_CAP = 1_500_000, 5_000_000

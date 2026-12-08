@@ -2,6 +2,7 @@
 # `tz rework [TRANSCRIPT] [--json]`: rework / loop signals counted from a chat log. All MEASURED counts, no token claims, no network.
 # Signals: tool calls that errored; the same call (tool+input) repeated; the same failing call repeated (retry loop); files edited 3+ times;
 # test-like Bash commands that failed and later passed (fail->pass cycles). Counts show where work was repeated, not that it was wasted.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys, collections
 
 TEST = re.compile(r'\b(pytest|unittest|npm (run )?test|yarn test|go test|cargo test|make test|bash tests/|jest|vitest)\b')

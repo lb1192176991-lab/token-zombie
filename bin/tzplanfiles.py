@@ -2,6 +2,7 @@
 """tzplanfiles: task_plan.md / findings.md / progress.md init, phase check, plan attestation, catch-up.
 adapted from OthmanAdi/planning-with-files scripts/{init-session.sh,check-complete.sh,attest-plan.sh,session-catchup.py} and templates/ (MIT, Copyright (c) 2026 Ahmad Adi), see NOTICE.
 Stdlib only; CLI only (no hook; re-injection stays in tzfit.plan_inject)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, glob, hashlib, json, os, re, sys
 from tzhandoff import tail_lines
 

@@ -4,6 +4,7 @@
 # Host limits: MCP servers and plugins load at session start (on/off applies to the NEXT chat); a skill's listing follows the
 # skills folder, but text of a skill already invoked stays in the chat. App built-ins (Chrome, computer use, scheduled tasks,
 # MCP registry, browser pane, iOS simulator) are managed by the desktop app, not by files TZ may edit: reported, never changed.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, shutil, subprocess, sys, time
 
 H = os.path.expanduser('~')

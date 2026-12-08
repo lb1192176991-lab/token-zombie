@@ -8,6 +8,7 @@ pinned scan, tests pass after the update; a rollback copy is made first and rest
 (tz choice: update / skip this version / hold) with the reason. Copied code (NOTICE) is never merged: a diff file is written instead.
 Scan = own regex diff check (shortcut: SkillSpector --no-llm is not wired; swap in when installed and its output format is verified).
 CLI: tz update [status|check|pin [NAME]|apply NAME|log|list]. Tests inject a fake upstream: TZ_UPDATE_FAKE=<dir>/<name>/(.tzver, files)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

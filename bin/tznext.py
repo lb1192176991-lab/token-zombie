@@ -3,6 +3,7 @@
 Cycle check, atomic claim and hybrid ready order adapted from beads (MIT, Copyright (c) 2025 Beads Contributors) cycles.go + ready sort, see NOTICE.
 Claims, parent-child, defer, compaction, prime and JSONL live in tzbeads.py.
 Local files only. Never runs a gated task; never launches sessions. status: done|active|blocked|pending; gate: paid|commit|install|publish."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, re, sys, time
 
 import tzbeads

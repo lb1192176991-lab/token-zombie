@@ -2,6 +2,7 @@
 # `tz attr [LOG] [--json]`: MEASURED per-tool attribution from a chat log: calls and result chars per MCP server and per subagent (Task/Agent) call.
 #   Tokens = chars/4 (EST). Result sizes only: input cost of the schemas is in `tz startup`.
 # `tz conflicts FILE...`: instruction rules that say both always/never (or must/must not) about the same words across files. Heuristic, advice only.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys, collections
 
 

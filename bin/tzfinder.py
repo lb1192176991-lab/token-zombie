@@ -5,6 +5,7 @@
 #  tz skills stage DIR --yes   copy a vetted skill into ~/.claude/token-zombie/skills-staged/NAME (refuses RED unless --force)
 #  tz skills unstage NAME      remove it again
 # The catalog is a starting list (catalog/skills-seed.json + optional ~/.claude/token-zombie/catalog.json), licences are as reported, not verified.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.expanduser('~/.claude/token-zombie')

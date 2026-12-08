@@ -4,6 +4,7 @@ anthropics/claude-plugins-official hookify (Apache-2.0); no code copied. Rules: 
   ---\nname: x\nenabled: true\nevent: bash|file|prompt|stop|all\npattern: REGEX\naction: warn|block\nconditions:\n  - field: command\n    operator: regex_match|contains|equals|not_contains|starts_with|ends_with\n    pattern: ...\n---\nmessage
 CLI: tz hookify new NAME EVENT PATTERN [warn|block] [message...] | list | test NAME TEXT | on NAME | off NAME
 evaluate(event, fields, dir) is for a hook to call (see docs/HOOK-SNIPPETS.md); this module registers no hook itself."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, os, re, sys
 
 FIELD = {'bash': 'command', 'file': 'content', 'prompt': 'user_prompt', 'stop': 'transcript'}

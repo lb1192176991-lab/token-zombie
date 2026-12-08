@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # One local SQLite ledger (~/.claude/token-zombie/tz.db): events, alerts (evidence -> intervention -> outcome), vault (spilled originals).
 # Every writer fails open: a DB problem never blocks a hook. No network. Counts are MEASURED from hook events.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sqlite3, sys, time
 
 SCHEMA = '''

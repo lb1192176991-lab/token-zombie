@@ -2,6 +2,7 @@
 # Token-zombie optimization: duplicate-read + repeated-output detection (live cache and log analysis), output filter,
 # task mode + model advice, savings ledger. Advice only: a full read is NEVER blocked here.
 # Tokens are est = chars/4. measured = counted from real bytes/log; est = a guess about what the model would have used.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, re, sys, time
 import tzprice
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

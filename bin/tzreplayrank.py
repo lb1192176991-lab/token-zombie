@@ -6,6 +6,7 @@
 #   slice start ID [--allow-red] [--timeout S] -- CMD...   |  slice verify ID [--no-revert]  |  slice restore|drop ID  |  slice list
 # Tokens are EST = chars/4. A slice covers the git worktree only: not ignored files, submodules, the index, or a command's outside effects.
 # Off switch for auto-revert: --no-revert or TZ_SLICE_REVERT=0.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, hashlib, json, os, re, shutil, stat, subprocess, sys
 
 TIERS = ('turn', 'session', 'task', 'rare')  # upstream order: every-turn > per-session > per-task > rarely loaded

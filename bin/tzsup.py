@@ -3,6 +3,7 @@
 # -> handoff prep at CRITICAL -> write ~/.claude/token-zombie/status.json (read by dash/companion/statusline).
 # Honest limit: the host cannot be forced to open a fresh session; next-session emits the exact command/brief. Launch only with --yes.
 # One exception, opt-in: feature crash_restart (default OFF) lets tick() resume crashed `tz agent` runs (tzbackoff).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, shlex, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzusage, tzhandoff

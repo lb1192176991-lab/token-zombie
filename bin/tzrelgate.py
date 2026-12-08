@@ -6,6 +6,7 @@ Code only for now: the first push is exempt. After v1 a release step runs `tz ga
   tz gate release list | status     items with state | one-line verdict
   tz gate release require           exit 0 only if every item is ok/na (or exempt); for a pre-push step
   tz gate release exempt [reason]   first push exemption (before v1)"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

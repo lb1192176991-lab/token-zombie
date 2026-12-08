@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz bench harbor [--dataset NAME] [--n N]`: prints (or, with --run, runs) the Harbor/Terminal-Bench command for a tz agent vs plain claude A/B.
 # Nothing is installed or downloaded; if harbor is missing it says how. Result numbers come only from Harbor itself (never invented here).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import shutil, subprocess, sys
 
 

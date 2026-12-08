@@ -3,6 +3,7 @@
 # adapted from ccusage rust/adapters/claude/src/{paths,dedupe,advisor,usage_wire,usage_wire/iterations,daily/record,
 # daily/response_chain}.rs and rust/crates/ccusage-cli/src/home.rs (MIT, Copyright (c) 2025 ryoppippi), see NOTICE.
 # Token counts are [actual] (read from the logs). Money is [est]: TZ's own list-price table (tzprice), never fetched.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzprice

@@ -4,6 +4,7 @@ Parsing, resolve rule, pass@k and defaults adapted from terminal-bench terminal_
 (Apache-2.0, laude-institute/terminal-bench contributors), ported to stdlib Python and changed, see NOTICE.
 `run` is NOT Docker and NOT isolation: the task's scripts run as you, with your files, network and environment.
 Do not allow-list `tz tbench run` in Claude Code permissions. Nothing is installed or downloaded here."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, math, os, re, shutil, signal, subprocess, sys, tempfile
 
 REQUIRED = ('instruction', 'difficulty')

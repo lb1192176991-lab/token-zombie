@@ -3,6 +3,7 @@
 # v2.1 tips: instruction-file report/fix, model/plan nudges, bulk-read block, size gate, idle cost, defaults.
 # All functions are pure or take paths/dicts as arguments and never raise. '' = no advice. Token numbers are [est] = chars // 4.
 # paste_warn limit: a hook cannot merge messages or convert a paste before it enters the chat; it can only warn afterwards.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, sys, json, time, shutil
 
 DEF = {'instr_warn_tokens': 3000, 'bulk_read_n': 8, 'size_soft': [50000, 100000], 'size_cap': 150000,

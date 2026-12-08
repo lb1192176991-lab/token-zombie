@@ -2,6 +2,7 @@
 """tz scrub FILE...: replace secret values (from env vars named like KEY/TOKEN/SECRET/PASSWORD, or --secret V) with [REDACTED] in place-safe copies on stdout.
 JSON/JSONL stay valid: digit-only secrets are replaced only inside string tokens (adapted from harbor redaction.py, Apache-2.0, see third_party/harbor/NOTICE).
 mark_untrusted(): wraps tool output as data (idea from morluto/rea provenance flag, MIT). Fail-open, stdlib only."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, sys
 
 _STR = re.compile(r'"[^"\\\n]*(?:\\.[^"\\\n]*)*(?:"|\\?$)', re.MULTILINE)

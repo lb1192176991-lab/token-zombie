@@ -3,6 +3,7 @@
 # Minimal loop in the spirit of mini-SWE-agent (MIT; --wall/--max-errors from agents/default.py): one `claude -p` call per phase, small step cap, token budget, stop on failed test.
 # Every phase is one ledger event (tz.db) and one checkpoint file. Permissions: edits only inside the work dir, no push/rm -rf/sudo.
 # CLAUDE_BIN overrides the host binary (tests use tests/fake/claude.py). Fail-open: a ledger error never stops the run.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser('~/.claude/token-zombie')

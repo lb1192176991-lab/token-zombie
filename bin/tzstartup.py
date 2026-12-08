@@ -3,6 +3,7 @@
 #         EST      = chars/4 of a logged part (a rule of thumb, not a count).
 #         UNKNOWN  = measured total minus all itemised parts (tool-schema JSON overhead, untracked text).
 # No AI calls. Reads each log only up to the first reply (+ a 3 MB tail for tool-use names).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import datetime as dt, glob, json, os, re, statistics
 from tzlib import cfg
 

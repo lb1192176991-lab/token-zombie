@@ -6,6 +6,7 @@ Findings are saved and shown on the NEXT prompt (prompt(data)), so the Stop hook
 UserPromptSubmit (prompt(data)): pending Stop lines, last auto-test result, one-time autotest question (tz choice), bulk-reading subagent hint,
 and records the context size so the Stop report can say what this task cost.
 Never raises. Feature switches: stop_diff_checks, autotest (default on = ask once), task_report, subagent_hint."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, hashlib, json, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

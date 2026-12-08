@@ -3,6 +3,7 @@
 Intensity levels for the write-less rules, idea from ponytail (MIT, see NOTICE; wording is our own). Setting is stored with
 tz choice (key writeless_level, default normal). `text()` is what a SessionStart hook may append (see docs/HOOK-SNIPPETS.md).
 `tz delegate` prints the model-delegation rule (skill: skills/tz-delegate)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

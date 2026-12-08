@@ -2,6 +2,7 @@
 """tz mem index|search "q": local full-text memory over handoffs/*.md, HANDOFF.md, docs/*.md. On demand only, never run from a hook.
 Chunker adapted from memsearch (MIT, Copyright Zilliz) chunker.py: ~1500 chars, 2-line overlap, sha256[:16] ids; see NOTICE.
 Store: ~/.claude/token-zombie/mem.db (sqlite FTS5; pure-python BM25 over the same table when FTS5 is missing)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, hashlib, math, os, re, sqlite3, sys
 
 CHUNK, OVERLAP = 1500, 2

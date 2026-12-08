@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # adapted from obra/superpowers skills/verification-before-completion (MIT, Copyright (c) 2025 Jesse Vincent), see NOTICE
 """unverified_claim: Stop-time advice when a reply claims success with no check run after the last change. Never blocks."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys
 
 TAIL = 2_000_000  # bytes of transcript read: a turn longer than this only loses its oldest calls

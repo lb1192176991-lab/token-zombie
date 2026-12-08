@@ -4,6 +4,7 @@ anthropics/claude-plugins-official ralph-loop (Apache-2.0); no code copied. Alwa
   tz ralph start "PROMPT" [--max N] [--promise TEXT] | status | cancel
 decide(last_text) is for the Stop hook (docs/HOOK-SNIPPETS.md): returns a block reason that feeds the same prompt back, or
 None to let Claude stop (promise seen, max reached, or no loop). State: <cwd>/.claude/tz-ralph.json. Never starts on its own."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys, time
 
 DEFAULT_MAX = 10

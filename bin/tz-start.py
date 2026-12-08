@@ -2,6 +2,7 @@
 # Token-zombie lean start: inject only HANDOFF.md's top block (up to the first '---' line, max 15 lines)
 # and the head of the newest handoffs/*.md (max 30 lines), so a huge HANDOFF.md is never read whole.
 # source=compact: inject only the continuation note from tz-compact.py.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, sys, time
 
 TOP, DAILY, CAP = 15, 30, 2080  # lines, lines, chars

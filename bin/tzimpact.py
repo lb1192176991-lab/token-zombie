@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """`tz impact NAME [--depth N]`: who calls a symbol, by depth, importing files, tests to run, risk level.
 Idea from SylphxAI/repomap `impact` (MIT); independent code, stdlib only, Python call graph by function, other files by word."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzmap

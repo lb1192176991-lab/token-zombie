@@ -6,6 +6,7 @@ Defensive only: it parses strings and never opens a connection. Deny wins, defau
 Scope file .tz/scope.json: {"in_scope": ["example.com", "*.example.org", "10.0.0.0/8", "re:^ci[0-9]+\\.corp\\.net$"],
                             "out_of_scope": ["admin.example.com"]}
 """
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, ipaddress, json, os, re, shlex, sys
 from urllib.parse import urlsplit
 

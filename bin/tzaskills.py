@@ -3,6 +3,7 @@
 validate_text adapted from anthropics/skills skills/skill-creator/scripts/quick_validate.py (Apache-2.0, Copyright 2026 Anthropic, PBC), see NOTICE.
 Changes: stdlib frontmatter reader instead of PyYAML (a subset of YAML, not a full parser), reads text instead of a path,
 Claude Code frontmatter keys are accepted unless strict, budget report and hook advice added. Read-only, no network."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, json, os, re, sys
 
 ALLOWED = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility'}

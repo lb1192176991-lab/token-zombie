@@ -2,6 +2,7 @@
 # Token-zombie PreCompact: before the chat is summarised, save a small verified continuation note
 # (git changed files, last test command + result from the log, next step from the task list).
 # tz-start.py injects it after compaction (SessionStart source=compact). Runs only on compaction, never per tool call.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 
 TEST = re.compile(r'\b(pytest|unittest|(npm|yarn|pnpm|bun) (run )?test|go test|cargo test|jest|vitest|mocha|rspec|tox|ctest|'

@@ -3,6 +3,7 @@
 Usage: tzledger.py [--md] [--json] [--sync] [--only STATUS]  (--sync records file hashes; later changes show as STALE)   exit 1 if any non-owner item has no evidence.
 Statuses: NOT STARTED / BUILT (built checks pass) / MERGED (built + files committed, clean) / OWNER-ONLY.
 WIRED column: Y if every 'wired' check passes, N if some fail, - if the item has none (cannot be proven wired)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

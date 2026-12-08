@@ -4,6 +4,7 @@
 #   tz skills check DIR [--json] [--strict]    DIR = one skill or a tree of skills; exit 1 on errors (--strict: on warnings too)
 # Three cost tiers, all [est] chars/4: listed (name+description, every chat) | load (SKILL.md body, per invocation) |
 # on demand (other .md files, only if opened).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import fnmatch, json, os, re, sys
 
 LONG = 250        # chars; same threshold tzstartup uses to advise shortening

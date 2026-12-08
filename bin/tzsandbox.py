@@ -3,6 +3,7 @@
 Independent implementation from the behaviour described in the context-mode README (ELv2): no code, prompts or assets copied.
 "Sandbox" is about OUTPUT only: the code runs as you, with your files, network and environment. It is NOT isolation,
 so do not allow-list `tz sandbox` in Claude Code permissions (that would allow any code)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, os, shlex, shutil, signal, sqlite3, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzmem, tzops, tzout

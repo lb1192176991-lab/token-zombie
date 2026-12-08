@@ -2,6 +2,7 @@
 # `tz squad list|diff|pause|resume|kill|open`: lifecycle of per-task worktrees (extends `tz worktree`, same worktrees.json).
 # Rebuilt from the documented behaviour of smtg-ai/claude-squad (AGPL-3.0): no code, text or assets copied. See third_party/claude-squad/.
 # Local git only: never pushes, never starts an agent or tmux (`open` prints the commands), never auto-accepts prompts.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, shlex, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tzmore import _slug

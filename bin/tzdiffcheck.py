@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """After edits: flag CRLF/LF damage and huge diffs. Usage: tzdiffcheck.py [--repo DIR] [--staged] [--base REF] [--max-total N] [--max-file N]
 Exit 0 clean, 1 problem found (one line per problem). Read-only: runs git diff/show only."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import subprocess, sys
 
 def git(repo, *a):

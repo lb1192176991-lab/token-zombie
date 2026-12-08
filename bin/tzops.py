@@ -2,6 +2,7 @@
 # tz safe|impact|diffcheck|run. Destructive-command rule catalogue (ids/reasons/examples in RULES below) is adapted from cc-safety-net
 # src/core/rules/destructive.ts, Copyright (c) 2026 J Liew, MIT licence (see NOTICE), rewritten as regexes; diff scope check follows
 # the karpathy-skills idea of "every changed line traces to the task" (MIT, Joseph Kim). Rules rewritten here, no code copied.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

@@ -4,6 +4,7 @@
 # `tzfind2.py --eval [DIR]`: hit@10 on this repo's own git history (commit subject -> files changed).
 # Own implementation of Okapi BM25 (k1=1.2, b=0.75); aider (Apache-2.0, see NOTICE) only supplies the PageRank personalization in tzrank.
 # (bin/tzfinder.py is the skill-catalog finder and `tz find` is handoff-note search: neither is the right home.)
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import math, os, re, subprocess, sys
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

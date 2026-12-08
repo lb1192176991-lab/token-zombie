@@ -3,6 +3,7 @@
 # A worker is one of: cli (command template with {prompt}, no shell), http (OpenAI-compatible /chat/completions,
 # e.g. llama-server or Ollama on localhost), offline (no model, deterministic tz tools only).
 # Registry: ~/.claude/token-zombie/workers.json. Nothing is called unless you run/test it. Stdlib only.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, platform, shlex, shutil, subprocess, sys, urllib.request
 def run_pg(argv, cwd=None, timeout=900):
     """subprocess.run in its own process group; on timeout the WHOLE group is killed, so grandchildren (test runners, servers) do not leak.

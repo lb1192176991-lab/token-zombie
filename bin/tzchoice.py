@@ -7,6 +7,7 @@ stored so the same question is never asked twice.
   get(key)                                      -> remembered value or None
   CLI: tz choice list | get KEY | set KEY VALUE | forget KEY
 File: ~/.claude/token-zombie/choices.json (or $TZ_HOME). Never raises."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys, time
 
 

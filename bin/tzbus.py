@@ -3,6 +3,7 @@
 # status.json = written by the supervisor tick. activity.json = written by every hook event (tiny).
 # Activity is MEASURED only from hook events: working after Prompt/Tool events, idle after Stop/SessionEnd.
 # No event for ACT_STALE seconds while "working" (Stop never arrived: crash/interrupt) or no hooks installed => UNKNOWN. Never guessed from file mtimes.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, time
 
 ACT_STALE = 900

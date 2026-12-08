@@ -3,6 +3,7 @@
 # adapted from HKUDS/CLI-Anything cli-anything-plugin/skill_generator.py (Apache-2.0, Copyright 2026 HKUDS CLI-Anything Team), see NOTICE
 # Modified for TOKEN ZOMBIE: command extraction only (no SKILL.md files), first docstring line, no filler text,
 # commands without a local group are kept, directory scan and CLI added.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, ast, json, os, sys
 
 WIDTH = 120  # chars per output line; WHY: one long docstring must not flood the chat

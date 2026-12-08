@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Two-line status renderer, layout idea from jarrodwatts/claude-hud (MIT, third_party/claude-hud): line 1 model | project | branch, line 2 context bar (green/yellow/red).
 Reads Claude Code statusline JSON on stdin; stdlib only; no network, no files written. NOT wired anywhere (hooks/panel.tsx untouched)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys
 
 

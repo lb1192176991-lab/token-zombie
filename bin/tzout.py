@@ -3,6 +3,7 @@
 # (hookSpecificOutput.updatedToolOutput, same shape as the tool's own output; host keeps the original on a shape mismatch).
 # The full text is kept locally: `tz recall <id> [--grep P] [--lines A-B]`. Bash: only stdout still > TZ_OUT_MAX after rtk.
 # Independent implementation; idea seen in context-mode (ELv2), no code copied. Verified on claude 2.1.318 (Read, Glob).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """tz do judge [--yes]: second-vendor review of the uncommitted diff by Codex (read-only sandbox), so one model does not check itself.
 Without --yes it only prints what would be sent. Sends the diff to OpenAI through your Codex login and uses its usage."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

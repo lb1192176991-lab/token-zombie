@@ -7,6 +7,7 @@
 #   REFETCH     tz recall / re-reads after a trim, measured in TZ-on logs (cost of the trim)
 # A removed result of C chars at reply r stays in context for k later replies: saved input-eq = C/4 * (cache write + cache read * (k-1)).
 # Cache expiry is ignored (every later reply billed as a cache read): that UNDER-counts savings. Compaction ends the carry.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzprice, tzout

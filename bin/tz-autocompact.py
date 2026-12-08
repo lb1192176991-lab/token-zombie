@@ -4,6 +4,7 @@ Shows the exact change, asks y/N, backs up settings.json, then applies it.
 Usage: python3 bin/tz-autocompact.py [tokens] [--yes] [--dry-run] [--force]   (default 200000)
 Applies to NEW chats only. Nothing is changed unless you answer y (or pass --yes).
 """
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, shutil, sys, time
 
 args = sys.argv[1:]

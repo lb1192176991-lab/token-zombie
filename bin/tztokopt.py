@@ -3,6 +3,7 @@
 # Independent TOKEN ZOMBIE design. Idea source: the public README of alexgreensh/token-optimizer (PolyForm Noncommercial);
 # no code or wording reused. Opt-in (feature 'read_delta', default off) because it denies a Read. Each change is
 # answered once: repeating the same Read always goes through.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import difflib, hashlib, json, os, re, sys
 from tzlib import feature
 

@@ -2,6 +2,7 @@
 """TZ adapter for microsoft/markitdown (MIT, optional). Local files only: no plugins, no Azure, no LLM client.
   convert FILE [--max-kb N]   file (pdf, docx, html, csv, ...) -> markdown on stdout (default cap 200 KB)
 Install (user-level): uv venv ~/.tz/oss/md-venv && uv pip install --python ~/.tz/oss/md-venv/bin/python 'markitdown[docx,pdf]==0.1.10'"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, subprocess, sys
 
 PY = pathlib.Path(os.environ.get("TZ_OSS_HOME", pathlib.Path.home() / ".tz" / "oss")) / "md-venv" / "bin" / "python"

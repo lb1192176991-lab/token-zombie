@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hook output-risk scan (research A5). Report only. Claude Code caps hook output at 10,000 chars and rejects '../' outside the plugin root (2.1.335+).
 Usage: tzhookcap.py [--root DIR] [--json] | tzhookcap.py --stdin   (measure one hook output piped in). Exit 1 if findings. Off: TZ_FEAT_HOOKCAP=0."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, json, os, re, sys
 
 LIMIT = 10000

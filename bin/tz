@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Rishav Mishra, creator of TOKEN ZOMBIE. MIT licence (see LICENSE); third-party credits in NOTICE.
 # tz: one CLI over the token-zombie modules. Shared config/state: ~/.claude/token-zombie/ (config.json, env TZ_<KEY>).
 # Old scripts (tz-guard.py, tz-status.py, tz-start.py, tz-compact.py, tz-vet.sh) are unchanged and still work alone.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, subprocess, sys
 os.environ.setdefault('PYTHONUTF8', '1')  # child scripts: UTF-8, not the Windows code page
 for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252: non-ASCII output would crash

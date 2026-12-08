@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Content-aware crushing for big tool output: detect JSON / unified diff / repetitive log, shrink structurally.
 # Always paired with tzout.spill (original kept; `tz recall ID`). Pure stdlib. Idea of a content router seen in Headroom (Apache-2.0); independent code.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, re, statistics
 import tzrtk
 # Ideas adapted (independent code): Headroom (Apache-2.0) SmartCrusher outlier retention; RTK (Apache-2.0) strip-ANSI / collapse-blank stages.

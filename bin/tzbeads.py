@@ -2,6 +2,7 @@
 """tz next extras: hash ids, claims with a lease, parent-child / discovered-from / defer, compaction, prime, JSONL export/import.
 base36 hash id + adaptive length adapted from beads internal/idgen/hash.go and internal/storage/domain/adaptive.go (MIT, Copyright (c) 2025 Beads Contributors), see NOTICE.
 Claim, readiness, compaction eligibility and prime follow beads behaviour in own Python code. Local files only; no network, no model calls."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import contextlib, hashlib, json, math, os, re, sys, time
 
 import tznext

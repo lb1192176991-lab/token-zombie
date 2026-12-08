@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz features [--md]`: the 69-feature board with honest status. D = done (command exists + tested), P = partial, M = missing (reason: host API or not built).
 # '*' after a command marks a feature added in the 69-features upgrade. Source of truth: bin/tzfeatures.json.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys
 
 NAME = {'D': 'DONE', 'P': 'PARTIAL', 'M': 'MISSING'}

@@ -4,6 +4,7 @@ other tool, other route), then ask the owner which one to take through tz choice
   tz findway rule                       the rule text (also in the lean rules)
   tz findway ask "TASK" "BLOCKER" [-w "workaround" ...]   print the AskUserQuestion line; default workarounds are generic
   tz findway answer KEY VALUE           same as tz choice set KEY VALUE"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzchoice

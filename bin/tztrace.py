@@ -5,6 +5,7 @@
 # ee/ dirs, (c) 2023-2026 ClickHouse, Inc.), see NOTICE: packages/shared/src/domain/{traces,observations}.ts,
 # packages/shared/src/server/pricing-tiers/calculateModelUsageCosts.ts, worker/src/services/IngestionService/index.ts,
 # web/src/features/traces/fns/{calculateAggregatedUsage,traceAggregation,treeBuilding}.ts
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzprice

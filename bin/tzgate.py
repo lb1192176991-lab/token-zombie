@@ -3,6 +3,7 @@
 # Checks: diff scope, file ownership, TZ Safe on added lines, secret scan, syntax, public-API compatibility (tzapi), tests (exit code AND tests actually ran), regression link, project-configured lint/type/audit, build, checkpoint.
 # Status ladder: FAILED < GENERATED (files changed) < IMPLEMENTED (diff/safe/secret/ownership clean) < TESTED (tests and build pass).
 # Repair is bounded: repair_prompt() is used at most MAX_REPAIRS times by the caller, then the run stops and reports.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MAX_REPAIRS = 2

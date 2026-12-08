@@ -4,6 +4,7 @@
 #  tz vault-find WORDS..   spilled outputs whose tool/target match the words (task-level retrieval; restore with `tz recall ID`)
 #  tz overlap [SESSION_DIR] files edited by 2+ subagents of one session (conflict risk)
 #  tz skills-outcome [DIR]  per skill: chats it ran in and their average rework score (tzrework); correlation, not proof of effect
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

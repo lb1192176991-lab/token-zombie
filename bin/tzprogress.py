@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # `tz progress`: project completion from the real task files (tz next). Percent = done / total tasks; no tasks = unknown, never invented.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

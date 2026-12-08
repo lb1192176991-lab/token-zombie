@@ -3,6 +3,7 @@
 # Adapted from OpenHands software-agent-sdk openhands-sdk/openhands/sdk/conversation/stuck_detector.py (MIT, Copyright (c) 2025 All Hands AI), see NOTICE.
 # Divergences: events are hook payloads, not SDK event classes; observations are normalised (timestamps/pids stripped) before comparing;
 # each pattern speaks once per streak (state file) instead of the SDK's single is_stuck() boolean.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, re, tempfile
 
 TH = dict(obs=4, err=3, mono=3, alt=6)   # OpenHands defaults: action_observation, action_error, monologue, alternating_pattern

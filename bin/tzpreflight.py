@@ -4,6 +4,7 @@
 # `tz preflight --validate D`           read-only check of a finished run: per arm status ok, 0 permission denials, >=1 file changed.
 # `tz preflight --smoke --yes [--evidence D]`  PAID (capped, shared 900k): S1 edit + command + acceptance; S2 Read, S3 WebFetch,
 #   S4 local MCP: the trimmed output must reach the model (it echoes the recall id). Never runs without --yes.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import atexit
 import time, glob, json, os, shutil, subprocess, sys, tempfile
 

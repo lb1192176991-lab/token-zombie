@@ -1,5 +1,6 @@
 """tz systems [--json] [--session S]: one view per intelligence system from state files only (no transcript scan, no model call).
 Each system: happening / did / impact / evidence / status (MEASURED, EST, UNKNOWN, UNSUPPORTED). Writes systems.json for the panel."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import collections, glob, json, os, sys, time
 from tzopt import STATE, _load
 

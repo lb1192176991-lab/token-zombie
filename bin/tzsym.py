@@ -2,6 +2,7 @@
 """`tz sym PATTERN`: find symbols by name path ("Class/method") and list real code references, with no language server."""
 # Idea from oraios/serena (symbol lookup by name path, referencing symbols, file overview). Rebuilt from observed behaviour:
 # no Serena code, prompts or docstrings. See third_party/serena/LICENSE and NOTICE.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, ast, io, os, re, sys, tokenize, warnings
 import tzcompress as tc
 from tzmap import _files, _rel

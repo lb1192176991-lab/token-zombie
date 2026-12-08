@@ -2,6 +2,7 @@
 # `tz compress FILE.py`: structural (AST) skeleton of a Python file: signatures, class layout and one docstring line, bodies -> "...".
 # Validated: the result must parse and keep every class/function name; otherwise FAIL OPEN (the original is returned unchanged).
 # Reversible: the full source is kept in the recall vault (`tz recall ID`). Never applied automatically.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

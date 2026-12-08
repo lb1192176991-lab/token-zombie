@@ -3,6 +3,7 @@
 # Rebuilt from the behaviour documented by ultraworkers/claw-code (ROADMAP "Stale-branch detection before broad
 # verification"); provenance unverified, so no upstream code, text or assets are used.
 # Local refs only: never fetches, never merges or rebases.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, shlex, subprocess, sys
 
 SHOWN = 3  # missing commit titles listed; more would cost context on every re-sent turn

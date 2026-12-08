@@ -2,6 +2,7 @@
 # Token-zombie task continuity: `handoff` writes a verified state file, `resume` checks it against reality.
 # Files in <project>/handoffs/: YYYY-MM-DD-tz.md (DAILY note, <=30 lines, read by tz-start.py),
 # tasks/<slug>.json (active task state, evidence = paths), MASTER.md (stable project facts). resume never writes to the work tree.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, subprocess, sys, time
 
 MEM_TAIL = 10

@@ -3,6 +3,7 @@
 # Behaviour adapted from yvgude/lean-ctx (Apache-2.0), see third_party/lean-ctx/NOTICE. Independent stdlib code.
 # Every partial view says what it left out; when a mode cannot be applied the FULL text is printed with the reason.
 # Credential files (tzshell's secret-path rules) are refused: nothing is printed or saved.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, difflib, hashlib, os, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzshell

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz map [dir]`: compact repo map (file -> top-level defs), the idea from Aider's repo-map, so a chat reads ~1 page instead of many files.
 # `tz xcheck [--json FILE]`: cross-check tz token totals against ccusage (MIT, npm) if installed; never downloads anything itself.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, glob, json, os, re, shutil, subprocess, sys
 SKIP = {'.git', 'node_modules', 'dist', 'build', '.next', 'coverage', '__pycache__', '.venv', 'venv'}
 JS = re.compile(r'^(?:export\s+)?(?:async\s+)?(?:function\s+(\w+)|class\s+(\w+)|const\s+(\w+)\s*=\s*(?:async\s*)?\()', re.M)

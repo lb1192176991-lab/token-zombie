@@ -2,6 +2,7 @@
 # `tz budget [check] | set KEY AMOUNT|off`: spend budgets (tokens / EST USD, per chat and per 7 days) with a warning ladder.
 # alert_level / is_raised / budget_of adapted from ruvnet/ruflo plugins/ruflo-mods/hooks/cost/budget.ts (MIT, Copyright (c) 2024-2026 ruvnet), see NOTICE.
 # This is cumulative SPEND. Chat SIZE warnings (limit/hard, size_gate/size_cap) and provider plan % (plan_warn/stop) live elsewhere.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import datetime as dt, glob, json, math, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzprice

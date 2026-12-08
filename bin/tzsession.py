@@ -9,6 +9,7 @@ without a card is the owner's standing choice `autosession` (tz choice): always 
   split_text(tasks, cwd)    the instruction line for `tz split` / auto_split, policy-aware
   merge_list(cwd)           branches of the child sessions + the question to ask before merging
 shortcut: file sets come from paths named in the task text; two tasks naming no files fall in separate groups (assumed independent), upgrade by asking the owner when a task names nothing."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

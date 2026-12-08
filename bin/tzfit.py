@@ -3,6 +3,7 @@
 fit(): idea adapted from claude-mem src/services/context/ContextBudget.ts (Apache-2.0, Copyright Alex Newman), see NOTICE. Re-written, not copied.
 plan_inject(): policy from planning-with-files (MIT, OthmanAdi) hash-change re-read + Continuous-Claude startup pointer (behaviour only), see NOTICE.
 Stdlib only; never raises into a hook."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, hashlib, json, os, re, sys
 
 CAP = 9000

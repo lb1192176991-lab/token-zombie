@@ -2,6 +2,7 @@
 # GitHub registry (local). Inspects a LOCAL cloned dir only; no network. `--net` is accepted only with --yes and only stores
 # URL metadata (nothing fetched: fetching is intentionally not implemented, so no network code exists here).
 # registry.json in ~/.claude/token-zombie: key = repo (owner/name or dir name).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, time
 VET = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tz-vet.sh')
 LIC = [('MIT', r'MIT License|Permission is hereby granted, free of charge'), ('Apache-2.0', r'Apache License,? Version 2\.0'),

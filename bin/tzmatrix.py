@@ -9,6 +9,7 @@
 # file (offset+limit), without one it retries the full Read. That rule is an assumption and is labelled as such.
 # Method ideas (paired arms, leave-one-out, false-positive guard) from TokenEconomizer compare_arms.py (MIT, see NOTICE)
 # and SWE-bench PASS_TO_PASS; rewritten here, no code copied.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import atexit
 import json, os, shutil, statistics as S, subprocess, sys, tempfile, time
 B = os.path.dirname(os.path.abspath(__file__))

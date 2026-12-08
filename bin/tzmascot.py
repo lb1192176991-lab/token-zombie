@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Zombie mascot: state is a pure function of the status bus dict. Frames: ASCII + SVG + one emoji for the statusline.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 STATES = ('CHOMP', 'HAPPY', 'ALERT', 'SLEEP', 'CELEBRATE')
 EMOJI = {'CHOMP': '🧟', 'HAPPY': '😊', 'ALERT': '🚨', 'SLEEP': '😴', 'CELEBRATE': '🎉'}
 ASCII = {'CHOMP': '(x_x) nom nom', 'HAPPY': '(^_^)', 'ALERT': '(O_O)!', 'SLEEP': '(-_-) zzz', 'CELEBRATE': '\\(^o^)/'}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # `tz similar [QUERY..] [--n N]`: read-only GitHub repo search (via the user's `gh`) for tools like tz, ranked by recent maintenance then stars.
 # Prints name / stars / last push / licence / description. Nothing is cloned or installed: vet a repo with `tz skills preview DIR` after cloning it yourself.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, subprocess, sys, time
 
 DEFAULT = 'claude code token saving'

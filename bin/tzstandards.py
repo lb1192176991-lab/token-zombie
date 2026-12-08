@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # `tz standards [dir]`: detects the project's coding conventions from its files (sampled, read-only): indent, quotes, test/lint tools.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import collections, os, re, sys
 
 EXT = ('.py', '.ts', '.tsx', '.js', '.jsx', '.sh')

@@ -3,6 +3,7 @@
 # adapted from headroomlabs-ai/headroom crates/headroom-core/src/transforms/log_compressor.rs
 # (Apache-2.0, Copyright 2025 Headroom Contributors), see NOTICE. Changed: ported to stdlib Python and simplified;
 # unlike upstream, error/failure lines and traces are never capped. Pure stdlib.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import re, sys
 
 MIN_LINES = 50    # upstream min_lines_for_ccr: shorter input is not worth a recall round-trip

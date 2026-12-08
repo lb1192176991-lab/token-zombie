@@ -6,6 +6,7 @@ swebench/harness/log_parsers/{python,go,rust,javascript,java}.py (MIT,
 Copyright (c) 2023 Carlos E Jimenez, John Yang, Alexander Wettig, Shunyu Yao,
 Kexin Pei, Ofir Press, Karthik R Narasimhan), see NOTICE
 """
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse
 import json
 import re

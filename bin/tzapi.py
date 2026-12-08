@@ -2,6 +2,7 @@
 # Public API compatibility for Python: compares the public functions, classes and methods of a file at HEAD with the working tree.
 # Used by `tz gate` so a worker cannot silently change an existing public interface (rename/remove/reorder params, drop a default,
 # replace named params with *args, add a required param). Python only (ast); JS/TS exports are NOT checked. Stdlib only.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import ast, os, subprocess, sys
 
 

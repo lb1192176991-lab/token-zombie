@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Mod's mode-switch sound effects (assets/sounds/mode-*.wav). Deterministic; stdlib only.
 Usage: python3 bin/tzsfx.py [out_dir]   (default: <repo>/assets/sounds)"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import math, os, struct, sys, wave
 
 RATE = 22050

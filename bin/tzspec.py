@@ -3,6 +3,7 @@
 # adapted from Fission-AI/OpenSpec src/core/{parsers/requirement-blocks.ts,parsers/code-fence.ts,
 # specs-apply.ts,validation/*,../utils/task-progress.ts}, schemas/spec-driven (MIT,
 # Copyright (c) 2025 FISSION AI INC), see NOTICE. Ported to stdlib Python and cut down.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import datetime
 import os
 import re

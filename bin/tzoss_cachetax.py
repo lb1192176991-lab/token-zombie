@@ -2,6 +2,7 @@
 """Keep-warm planner (idea + price table from karanb192/cache-tax, MIT, third_party/cache-tax). Plans only: sends nothing, calls no API.
 Usage: tzoss_cachetax.py plan --minutes M --ctx TOKENS [--model opus-5-5] [--every 50] [--ttl 60]
 Real pings cost tokens, so keep-warm stays OFF: this prints a plan, and says OFF unless TZ_KEEPWARM=1. Pings are capped (default 4, hard 12)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, math, os, sys
 # $ per million tokens [cache read, 1h cache write, output]; copied from cache-tax hooks/register.ts, list prices as stated there (unverified here).
 PRICES = {'fable-5-2': (0.2, 16, 40), 'opus-5-5': (0.2, 8, 20), 'opus-5': (0.5, 10, 25), 'opus-4-5': (0.5, 10, 25),

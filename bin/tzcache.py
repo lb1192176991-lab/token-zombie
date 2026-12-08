@@ -4,6 +4,7 @@ Usage: tzcache.py [transcript.jsonl] [--nudge | --hook]  (default: newest transc
   --nudge: print ONE line only when cache has <5 min left or is cold on a big chat, once per event (tzautolog 'cache-nudge'); else nothing.
   --hook : same, as UserPromptSubmit additionalContext JSON (not wired into hooks/ yet; the integrator does that).
 TTL measured 2026-12-06 on this account: warm up to ~60 min idle (see handoffs/BUILD-RESULTS-2026-12-06.md)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, sys, datetime as D
 TTL = 3600  # shortcut: fixed 60 min; API-key users get 5 min, set TZ_CACHE_TTL
 TTL = int(os.environ.get('TZ_CACHE_TTL', TTL))

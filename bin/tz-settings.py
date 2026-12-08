@@ -3,6 +3,7 @@
 Adds only keys you have not set yourself, backs up settings.json first, never overwrites a value of yours.
 Usage: tz settings [--dry-run] [--revert] | tz settings --deny [--dry-run]  (merge secret-file deny rules)   Env TZ_SETTINGS_AUTO=0 stops the automatic first-run apply.
 Applies to NEW chats only."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, shutil, sys, time
 
 WANT = {'MAX_THINKING_TOKENS': '10000',          # simple work stops thinking at 10k; raise or delete for hard builds

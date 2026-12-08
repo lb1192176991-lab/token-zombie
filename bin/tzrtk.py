@@ -4,6 +4,7 @@
 # (Apache-2.0, Copyright 2026 RTK AI Labs), see NOTICE and third_party/rtk/LICENSE. Changed: ported to Python; works on already
 # captured text (never reruns commands); returns None when unsure; keeps unrecognised lines. cargo/go/js filters are
 # line-drop rebuilds from behaviour. Nothing from the BUSL-1.1 engine/ or proxy/ directories is used.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, shutil, subprocess, sys
 from collections import Counter
 

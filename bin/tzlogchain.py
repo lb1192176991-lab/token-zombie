@@ -3,6 +3,7 @@
 Line format: `<prev16>|<line>|<hash16>`, hash16 = sha256(prev16+"|"+line)[:16]; first prev = 16 zeros; "|" in text becomes "/".
 Library: append(path, line) -> str; verify(path) -> (ok, bad_line_no or None). CLI: append FILE TEXT | verify FILE.
 Adopt in tzautolog.py: replace its log-file write with `tzlogchain.append(path, line)` and run `verify` from tz status. Off: TZ_FEAT_LOGCHAIN=0 (append writes plain)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, os, sys
 
 GENESIS = '0' * 16

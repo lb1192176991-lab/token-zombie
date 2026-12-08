@@ -4,6 +4,7 @@
 # (tokeneconomizer/plugin/fold.py enough_evidence, plugin/denylist.py, toolprune/tools.py PROTECTED_TOOLS, plugin/config.py defaults)
 # (MIT, Copyright (c) Microsoft Corporation), see NOTICE. Re-implemented stdlib-only against Claude Code transcripts.
 # Also: mcp_dup(), PreToolUse advice for a repeated identical MCP call (own design; idea source token-optimizer, no code reused).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, fnmatch, glob, hashlib, json, os, re, sys, time
 
 # TokenEconomizer defaults (config.py:194-199): evidence prompts, min sessions, session floor; high-risk tools need 3x.

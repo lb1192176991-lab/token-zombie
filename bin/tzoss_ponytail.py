@@ -2,6 +2,7 @@
 """TZ adapter for DietrichGebert/ponytail (MIT). Local, no network, no model call.
   map [DIR]   codebase map (top-level functions/classes per folder, ~2000 chars; PONYTAIL_MAP_CHARS) via node
   rules       print ponytail's 'reuse first, write less' rules (OFF by default: nothing is injected)"""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, shutil, subprocess, sys
 
 P = pathlib.Path(__file__).resolve().parent.parent / "third_party" / "ponytail"

@@ -7,6 +7,7 @@
 # invoked = the model called the Skill tool. Agents: starting -> running (background) -> done | failed; MEASURED from hooks only.
 # Dedupe is ADVICE ONLY, never a deny: only Grep/Glob (read-only, file-state keyed: any possibly-mutating tool invalidates) and
 # WebSearch/WebFetch (same input within 30 min). Bash and every other tool are never deduped (side effects). Compaction clears it all.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, time
 try:
     import fcntl

@@ -2,6 +2,7 @@
 """Automation log + once-per-event reminders + per-automation off switch + chat-suggestion text. Stdlib, free, no network.
 Usage: tzautolog.py status | on NAME | off NAME | once NAME KEY TEXT [--ttl SEC] | log NAME EVENT [MSG] | suggest KIND [k=v ...]
 State dir: $TZ_STATE or ~/.claude/token-zombie (auto.log, auto.json switches, auto-seen.json dedupe). Never raises from the library calls."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, sys, time
 
 # True = read-only, free, reversible, capped: ON by default. False = changes files, installs, spends, sends data or loops: OFF until `on`.

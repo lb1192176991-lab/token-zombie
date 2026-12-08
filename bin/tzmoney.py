@@ -2,6 +2,7 @@
 """Money split of a chat: cached vs uncached input, with and without caching. Uses tzprice (EST list prices, never billing data).
 Usage: tzmoney.py [transcript.jsonl] [--json]   (default: newest transcript under ~/.claude/projects)
 Library: split(model, input, cache_read, cache_write_5m, cache_write_1h, output) -> dict."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzprice

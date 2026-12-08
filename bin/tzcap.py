@@ -2,6 +2,7 @@
 # Token-zombie capability intelligence: inventory of skills / parked skills / plugins / MCP servers, overlap detection,
 # relevance advice per prompt, security grade (GREEN/YELLOW/RED) via tz-vet.sh. Read-only: never installs, enables or edits anything.
 # Startup cost is split: skill descriptions (est, chars/4) | plugin tools & MCP schemas (UNKNOWN: not in config) | hooks.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, subprocess, sys, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

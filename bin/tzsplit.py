@@ -3,6 +3,7 @@
 #   tz split "task A" "task B" ..   one session per task: cheapest fitting model, worktree cmd, lock for shared resources, test last
 #   tz lock acquire|release|status NAME [--ttl S]   atomic lock dir for a shared resource (live test, device, port); stale after ttl (default 1800s)
 #   tz hsize [DIR] [--json]          handoff size check: daily notes <=30 lines, master top block <=15 lines, weekly merge due
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, re, sys, time, glob
 from tzlib import feature, mode, _conf
 

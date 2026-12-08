@@ -7,6 +7,7 @@
 # Also adapted: get_ranked_tags personalization (mentioned idents x10, mentioned files, path-part match) and
 # get_ranked_tags_map_uncached token-budget binary search (--tokens); aider/coders/base.py get_ident_mentions idea.
 # --tokens / --lines maps list key project files first and can show definition lines (tzaider, same source).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import math, os, re, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

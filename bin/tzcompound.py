@@ -3,6 +3,7 @@
 # merge review findings, and (opt-in) nudge after a check goes from fail to pass. check_frontmatter, check_claims and merge are
 # adapted from EveryInc/compound-engineering-plugin skills/ce-compound/scripts/validate-{frontmatter,doc-claims}.py and
 # skills/ce-code-review/scripts/findings-mechanics.py (MIT, Copyright (c) 2025 Every), see NOTICE.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import collections, datetime, glob, hashlib, json, os, re, subprocess, sys
 
 COMMANDS = ('capture', 'recall', 'check', 'review')

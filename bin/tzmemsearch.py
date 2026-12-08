@@ -4,6 +4,7 @@ disposable and rebuildable. search prints short hits with ids; expand ID prints 
 chunk / clean / split_long / extract_section and the incremental-index rules adapted from memsearch src/memsearch/chunker.py,
 core.py, cli.py, scanner.py (MIT, Copyright (c) 2025 Zilliz Inc.), see NOTICE.
 Changed: stdlib only; FTS5 bm25 replaces Milvus and embeddings; chunk ids carry no model name."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import argparse, hashlib, json, os, re, sqlite3, sys
 
 import tzmem

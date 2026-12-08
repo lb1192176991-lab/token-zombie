@@ -2,6 +2,7 @@
 # tz rollback: snapshot a work dir before an agent run, restore only the files the run changed.
 # Snapshot = `git stash create` commit (or HEAD when clean) + the untracked-file list. Never touches files the run did not change.
 # Limit: untracked files that existed before the run and were edited by it are not restored (git does not track them).
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, os, subprocess, sys
 STATE = os.path.expanduser('~/.claude/token-zombie')
 

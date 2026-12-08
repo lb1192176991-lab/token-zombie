@@ -8,6 +8,7 @@
 status: one line per phase. next: print only the first unfinished phase (plus the out-of-scope section).
 gate: exit 0 only when every box up to phase N is ticked; 2 = not passed; 1 = usage/read error.
 --run also executes phase N's automated `commands` (read the plan first: they run in your shell)."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, re, shlex, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

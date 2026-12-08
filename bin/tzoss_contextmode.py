@@ -11,6 +11,7 @@ Stdlib only, no network, no model call, no hook, no daemon; runs only when calle
 Digest = size, line count, first 8 + last 8 lines, repeated-line collapse, error-looking lines (<= 10), and the id.
 Store: $TZ_HOME/ctx (default ~/.claude/token-zombie/ctx), files <id>.txt, id = sha1(text)[:10]. Outputs older than 7 days
 are pruned on every put. shortcut: chunks are fixed 30-line windows; upgrade to symbol/paragraph chunks if recall is poor."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, math, os, re, subprocess, sys, time
 
 CHUNK, KEEP_DAYS, DEFAULT_MAX = 30, 7, 2000

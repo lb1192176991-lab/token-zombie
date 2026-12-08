@@ -2,6 +2,7 @@
 """History condenser: keep the first K and last L events, replace old bulky tool results with a placeholder.
 Idea from OpenHands software-agent-sdk condenser (keep_first / max_size / forgotten events) and mini-swe-agent
 head+tail output cut (MIT); independent code, no LLM call. Every cut keeps head and tail and says how much was elided."""
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import json, sys
 
 PLACEHOLDER = '[tz: %d chars of old tool output elided]'
