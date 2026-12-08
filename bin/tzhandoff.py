@@ -391,7 +391,8 @@ def main(argv):
         if not confirm(rec, a.yes):
             return 2
     text, drift = resume(cwd, a.run_test)
-    print(text)
+    import tzbriefrule
+    print(tzbriefrule.with_rule(text))
     return 1 if 'no-state' in drift else 0
 
 

@@ -5,6 +5,7 @@ done  -> handoffs/YYYY-MM-DD-done.md   (what was done, test result, git, decisio
 pack on|off P -> ~/.claude/skillpack on|off P, recorded so `done` can undo it. Advice only: never starts a session."""
 import json, os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tzbriefrule
 import tzhandoff as H
 
 SKILLPACK = os.path.expanduser('~/.claude/skillpack')
@@ -69,6 +70,7 @@ def start(cwd, task=''):
     if mem:
         lines.append('Decisions: ' + ' | '.join(m[2:][:100] for m in mem))
     lines.append('Rules: read only this note; one task; build all then test once; no commit without owner OK.')
+    lines.extend(tzbriefrule.RULES)
     return _write(cwd, 'start', lines)
 
 
