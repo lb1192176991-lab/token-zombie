@@ -1,3 +1,15 @@
+# Test evidence
+
+## Latest: v2.4.0, CI run 48046408260 on 9ca5522 (2026-12-08, MEASURED, GitHub Actions)
+`bash tests/run_all.sh` on each runner, all 0 failures:
+- macOS (macos-latest): TOTAL pass 4072, fail 0, skip 7
+- Linux (ubuntu-latest): TOTAL pass 4068, fail 0, skip 7
+- Windows (windows-latest, suite split in 3 shards): pass 1435 + 1285 + 1336 = 4056, fail 0, skip 13; plus 7/7 native PowerShell checks (no Git Bash, no UTF-8 override)
+Skips are not counted as passes. Later commits on main (8b4d5c4) changed only website/README text.
+
+---
+Older records below are kept as history.
+
 # Test evidence (2026-11-25, Mac)
 ## v2.1.0 (main, feat/v2.1.0 fbc9bf8 + 59cd7ea)
 `bash tests/run_all.sh` on merged main (14bbb73 + docs): TOTAL pass 3685, fail 0, skip 2 (MEASURED, 2026-11-25). skips: real tree-sitter not installed. test_v21 (incl. matrix 109/0, ~12 min) pass 2588, fail 0. Windows CI (11 failures) is deferred.

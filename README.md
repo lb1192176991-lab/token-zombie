@@ -104,11 +104,11 @@ Find code and notes without reading whole files into the chat.
 ### 📊 Shows the numbers
 A small bar in Claude Code: chat size, tokens used and tokens saved. Measured values are always kept apart from estimates.
 
-> 🧟 **Try it: click the TOKEN ZOMBIE name in the bar** (or type `/scratch`). The zombie scratches, with sound.
-
 </td>
 </tr>
 </table>
+
+🧟 **Try it:** click the **TOKEN ZOMBIE** name in the bar. The zombie scratches, with sound.
 
 <br>
 
@@ -178,10 +178,10 @@ Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.m
 
 TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on real chats with no model calls (`tz hooktext --after`):
 
-| Period | TZ's own text before | After | Change |
+| Period | TZ's own text before | After | Saved |
 |---|---:|---:|---:|
-| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **−34%** |
-| Last 2 days | 196,700 tokens | 75,304 tokens | **−62%** |
+| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **34%** |
+| Last 2 days | 196,700 tokens | 75,304 tokens | **62%** |
 
 > [!NOTE]
 > This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
