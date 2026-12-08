@@ -5,7 +5,7 @@
 Baseline ("without TZ") = the tool output the model would see with no hook: the input, unchanged.
 TZ = the output after the real hook command from hooks/hooks.json (or `tz logc`), run as a separate process like Claude Code does.
 Hooks run with HOME set to a fresh folder inside DIR, so the user's own ~/.claude state is never read or changed."""
-import csv, hashlib, json, os, platform, re, shutil, statistics, subprocess, sys, tempfile, time
+import collections, csv, hashlib, json, os, platform, re, shutil, statistics, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, 'bin')
@@ -13,6 +13,7 @@ TZPY = ['sh', os.path.join(BIN, 'tzpy')]
 GUARD = TZPY + [os.path.join(BIN, 'tz-guard.py')]
 # an oracle independent of tzlogc's own is_error(): a line the model must still see after trimming
 ERR = re.compile(r'(?i)\b(error|err!|fail(ed|ure|ures)?|fatal|panic|exception|traceback)\b|✕|●|segmentation fault|caused by')
+FALSE_POS = '-Wno-error='  # a compiler flag that names "error"; the oracle matches it but it is not an error line
 RID = re.compile(r'tz recall ([0-9a-f]{10})')
 EST = 'ESTIMATE: tokens = ceil(chars/4), a heuristic, not the Claude tokenizer'
 
@@ -59,8 +60,20 @@ def hook_text(out, key):
         return None
 
 
+def err_lines(text):
+    """Every error line (stripped), one entry per occurrence, known false positive excluded."""
+    return [ln.strip() for ln in text.replace('\r', '\n').split('\n') if ERR.search(ln) and FALSE_POS not in ln]
+
+
 def errors(text):
-    return {ln.strip() for ln in text.replace('\r', '\n').split('\n') if ERR.search(ln)}
+    return set(err_lines(text))
+
+
+def err_occ_kept(text, seen):
+    """Per occurrence: an error line that appears k times in the input and j times in the output counts min(k, j) kept.
+    Counting distinct strings instead overstates retention: a repeated line hidden in the middle looks kept when a copy survives."""
+    a, b = collections.Counter(err_lines(text)), collections.Counter(err_lines(seen))
+    return sum(a.values()), sum(min(n, b[e]) for e, n in a.items())
 
 
 def tok(n):
@@ -93,8 +106,10 @@ def workload(kind, name, text, env, path):
             store = 0
     errs = errors(text)
     kept = sum(1 for e in errs if e in seen)
+    occ, occ_kept = err_occ_kept(text, seen)
     return {'input': name, 'workload': kind, 'chars_in': len(text), 'chars_out': len(seen), 'est_tok_in': tok(len(text)),
             'est_tok_out': tok(len(seen)), 'changed': int(new is not None), 'has_cr': int('\r' in text), 'err_lines': len(errs), 'err_kept': kept,
+            'err_occ': occ, 'err_occ_kept': occ_kept,
             'recall_id': rid, 'recall_exact': exact, 'store_exact': store, 'out_sha': hashlib.sha256(seen.encode()).hexdigest()[:16],
             'wall_ms': round(m[0] * 1000, 2), 'cpu_ms': round(m[1] * 1000, 2), 'rss_mib': round(m[2], 1)}
 
@@ -133,7 +148,10 @@ def stats(xs):
 
 
 def summarize(rows, lat):
-    s = {'token_note': EST, 'workloads': {}, 'hooks': {}}
+    s = {'token_note': EST, 'err_note': f'error lines: independent regex oracle, lines containing {FALSE_POS!r} excluded; '
+         'err_lines/err_kept count distinct lines per input, err_occ/err_occ_kept count every occurrence (headline)',
+         'pct_note': 'nearest rank: sorted[round(p*(n-1))], Python round-half-to-even; n=100: P50 = 51st smallest, P95 = 95th',
+         'workloads': {}, 'hooks': {}}
     for kind in sorted({r['workload'] for r in rows}):
         rs = [r for r in rows if r['workload'] == kind]
         ch = [r for r in rs if r['changed']]
@@ -144,6 +162,7 @@ def summarize(rows, lat):
             'saved_pct_all': round(100 * (1 - cout / cin), 2) if cin else 0,
             'ratio_changed_median': round(statistics.median(r['chars_out'] / r['chars_in'] for r in ch), 4) if ch else None,
             'err_lines': sum(r['err_lines'] for r in rs), 'err_kept': sum(r['err_kept'] for r in rs),
+            'err_occ': sum(r['err_occ'] for r in rs), 'err_occ_kept': sum(r['err_occ_kept'] for r in rs),
             'err_lines_changed_only': sum(r['err_lines'] for r in ch), 'err_kept_changed_only': sum(r['err_kept'] for r in ch),
             'recall_checked': sum(1 for r in rs if r['recall_id']), 'recall_exact': sum(1 for r in rs if r['recall_exact'] == 1),
             'store_exact': sum(1 for r in rs if r['store_exact'] == 1), 'inputs_with_cr': sum(1 for r in rs if r['has_cr']),
@@ -156,7 +175,7 @@ def summarize(rows, lat):
     return s
 
 
-DET = ('input', 'workload', 'chars_in', 'chars_out', 'est_tok_in', 'est_tok_out', 'changed', 'err_lines', 'err_kept',
+DET = ('input', 'workload', 'chars_in', 'chars_out', 'est_tok_in', 'est_tok_out', 'changed', 'err_lines', 'err_kept', 'err_occ', 'err_occ_kept',
        'recall_id', 'recall_exact', 'store_exact', 'has_cr', 'out_sha')
 
 
@@ -164,6 +183,9 @@ def compare(a, b):
     da, db = (json.load(open(os.path.join(d, 'deterministic.json'))) for d in (a, b))
     same = da == db
     print('deterministic results identical:', same)
+    # real_* logs are outputs of local git/python, so they differ across machines even when TZ behaves the same
+    fixed = [[r for r in d if not r['input'].startswith('real_')] for d in (da, db)]
+    print(f'identical without machine-dependent real_* logs ({len(fixed[0])} rows):', fixed[0] == fixed[1])
     if not same:
         for x, y in zip(da, db):
             if x != y:
@@ -174,13 +196,13 @@ def compare(a, b):
         w = sb['hooks'].get(k, {}).get('wall_ms', {})
         p, q = v['wall_ms']['p50'], w.get('p50', 0)
         print(f"{k:40} {p:8.1f} {q:8.1f} {100 * (q - p) / p:+6.1f}%   {v['wall_ms']['p95']:8.1f} {w.get('p95', 0):8.1f}")
-    return 0 if same else 1
+    return 0 if same or fixed[0] == fixed[1] else 1
 
 
 def main(argv):
     if argv[:1] == ['--compare'] and len(argv) == 3:
         return compare(argv[1], argv[2])
-    opt = {'--out': os.path.join(ROOT, 'bench', 'results', time.strftime('run-%Y%m%d-%H%M%S')), '--corpus': '', '--rounds': '30'}
+    opt = {'--out': os.path.join(ROOT, 'bench', 'results', time.strftime('run-%Y%m%d-%H%M%S')), '--corpus': '', '--rounds': '100'}
     for i in range(0, len(argv), 2):
         if argv[i] not in opt or i + 1 >= len(argv):
             print(__doc__); return 2
@@ -226,13 +248,15 @@ def main(argv):
     json.dump(s, open(os.path.join(out, 'summary.json'), 'w'), indent=1)
     json.dump(info, open(os.path.join(out, 'machine.json'), 'w'), indent=1)
     with open(os.path.join(out, 'commands.txt'), 'w') as fh:
-        fh.write(f"cd {ROOT}\npython3 bench/run.py {' '.join(argv)}\n# hook env: {json.dumps({k: v for k, v in env.items() if k != 'PATH'})}\n"
-                 f"# hook commands: {' '.join(GUARD)} | {' '.join(TZPY)} bin/tz-start.py | third_party/tokeneconomizer/scripts/te-hook"
-                 f" | {' '.join(TZPY)} bin/tzlogc.py FILE | {' '.join(TZPY)} bin/tz recall ID\n")
+        # repo-relative, no local paths: these files are committed as raw results
+        rel = lambda x: x.replace(home, '<temp HOME>').replace(ROOT + os.sep, '').replace(ROOT, '.')
+        fh.write(rel(f"cd <repo root>\npython3 bench/run.py {' '.join(argv)}\n# hook env: {json.dumps({k: v for k, v in env.items() if k != 'PATH'})}\n"
+                     f"# hook commands: {' '.join(GUARD)} | {' '.join(TZPY)} bin/tz-start.py | third_party/tokeneconomizer/scripts/te-hook"
+                     f" | {' '.join(TZPY)} bin/tzlogc.py FILE | {' '.join(TZPY)} bin/tz recall ID\n"))
     shutil.rmtree(work, ignore_errors=True)
     for k, v in s['workloads'].items():
         print(f"{k:14} inputs {v['inputs']:4} changed {v['changed']:4} chars {v['chars_in']:>9} -> {v['chars_out']:>9} "
-              f"({v['saved_pct_all']}% less) errors kept {v['err_kept']}/{v['err_lines']} recall exact {v['recall_exact']}/{v['recall_checked']} (stored bytes exact {v['store_exact']})")
+              f"({v['saved_pct_all']}% less) error lines kept {v['err_occ_kept']}/{v['err_occ']} (distinct {v['err_kept']}/{v['err_lines']}) recall exact {v['recall_exact']}/{v['recall_checked']} (stored bytes exact {v['store_exact']})")
     for k, v in s['hooks'].items():
         print(f"{k:40} P50 {v['wall_ms']['p50']:7.1f} ms  P95 {v['wall_ms']['p95']:7.1f} ms  CPU {v['cpu_ms']['p50']:6.1f} ms  RSS {v['rss_mib_max']:5.1f} MiB")
     print('results:', out, ' deterministic sha256:', s['deterministic_sha256'][:16], f" ({info['seconds_total']} s)")
