@@ -54,7 +54,9 @@ def jsave(name, d):
 def gh(*args):
     """Parsed JSON (or raw text); None on any failure (404, no auth, offline)."""
     try:
-        r = subprocess.run([os.environ.get('TZ_GH', 'gh'), 'api'] + list(args), capture_output=True, text=True, timeout=30)
+        gh = os.environ.get('TZ_GH', 'gh')
+        pre = [sys.executable] if os.name == 'nt' and os.path.isfile(gh) and open(gh, 'rb').read(2) == b'#!' else []  # Windows cannot run a #! script
+        r = subprocess.run(pre + [gh, 'api'] + list(args), capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.TimeoutExpired): return None
     if r.returncode: return None
     try: return json.loads(r.stdout)

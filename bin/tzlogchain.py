@@ -25,7 +25,7 @@ def append(path, line):
     if os.environ.get('TZ_FEAT_LOGCHAIN') == '0': out = line
     else:
         prev = _last(path); out = '%s|%s|%s' % (prev, line, _h(prev, line))
-    with open(path, 'a', encoding='utf-8') as f: f.write(out + '\n')
+    with open(path, 'a', encoding='utf-8', newline='') as f: f.write(out + '\n')
     return out
 
 

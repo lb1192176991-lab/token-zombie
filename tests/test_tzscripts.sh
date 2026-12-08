@@ -85,7 +85,7 @@ ok "nudge respects off switch" '[ -z "$($C "$T/cold2.jsonl" --nudge)" ]'
 $A on cache-nudge >/dev/null; mkt 92 100000 "$T/cold3.jsonl"
 ok "--hook prints additionalContext JSON" '$C "$T/cold3.jsonl" --hook | python3 -c "import json,sys;d=json.load(sys.stdin);assert d[\"hookSpecificOutput\"][\"additionalContext\"]"'
 # ---- tzdiffcheck
-R="$T/repo"; git init -q "$R"; git -C "$R" config user.email t@t; git -C "$R" config user.name t
+R="$T/repo"; git init -q "$R"; git -C "$R" config user.email t@t; git -C "$R" config user.name t; git -C "$R" config core.autocrlf false
 python3 -c "print('\n'.join('line %d' % i for i in range(60)))" > "$R/a.txt"; seq 1 10 > "$R/b.txt"; git -C "$R" add -A; git -C "$R" commit -qm init
 D="python3 $Z/bin/tzdiffcheck.py --repo $R"
 ok "diffcheck clean tree" '$D | grep -q "diff ok"'

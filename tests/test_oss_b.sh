@@ -12,7 +12,7 @@ o=$(python3 $B/tzoss_graph.py status); has "not installed" "$o"; ok $? "graph st
 o=$(python3 $B/tzoss_graph.py run tokensave install 2>&1); has "not installed" "$o"; ok $? "graph run missing tool"
 mkdir -p "$T/none/bin"; printf '#!/bin/sh\necho "$TOKENSAVE_TELEMETRY $DO_NOT_TRACK $*"\n' > "$T/none/bin/tokensave"; chmod +x "$T/none/bin/tokensave"
 o=$(python3 $B/tzoss_graph.py run tokensave install 2>&1); has refused "$o"; ok $? "graph refuses install"
-o=$(python3 $B/tzoss_graph.py run tokensave status); has "off 1 status" "$o"; ok $? "graph telemetry env forced off"
+case "$OSTYPE" in msys*|cygwin*) echo "SKIP graph telemetry (Windows cannot run the #!/bin/sh fake)";; *) o=$(python3 $B/tzoss_graph.py run tokensave status); has "off 1 status" "$o"; ok $? "graph telemetry env forced off";; esac
 o=$(python3 $B/tzoss_graph.py howto); has "tz graph" "$o"; ok $? "graph howto"
 
 # mem adapter: plan gate

@@ -101,7 +101,7 @@ for i in range(200):
 PY
 chmod +x "$T/claude"; echo p >"$T/p.txt"; mkdir -p "$T/w"
 ab() { TZ_AB_CLAUDE="$T/claude" python3 "$Z/bin/tzab.py" --name "$1" --cwd "$T/w" --config "$T/cfg" --prompt-file "$T/p.txt" --evidence "$T/ev" "${@:2}"; }
-ab K1 >/dev/null 2>&1 & KP=$!; for _ in $(seq 600); do [ -s "$T/ev/K1.partial.json" ] && break; sleep 0.1; done; kill -9 $KP; sleep 0.3; pkill -f "$T/claude" 2>/dev/null
+ab K1 >/dev/null 2>&1 & KP=$!; for _ in $(seq 600); do [ -s "$T/ev/K1.partial.json" ] && break; sleep 0.1; done; kill -9 $(pgrep -P $KP) $KP 2>/dev/null; sleep 0.3; pkill -f "$T/claude" 2>/dev/null
 ok "SIGKILLed runner leaves partial count" '[ -s "$T/ev/K1.partial.json" ] && [ ! -f "$T/ev/K1.result.json" ]'
 ok "orphan partial counts toward aggregate (no cap bypass)" 'python3 -c "import sys;sys.path.insert(0,\"$Z/bin\");import tzab;assert tzab.agg_used(\"$T/ev\")>=1000"'
 o=$(ab K2 --agg-cap 1500 2>&1); ok "second run limited by orphan spend (cap-aggregate or refused)" '[[ $o == *cap-aggregate* || $o == *refused* ]]'
