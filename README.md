@@ -25,7 +25,7 @@ and saves your place so a fresh chat picks up exactly where you stopped.
 <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 44 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, measured savings, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
+<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 39 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, measured savings, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
 
 <br>
 
