@@ -29,7 +29,7 @@ if [ "$OS" != "Windows_NT" ]; then
 else
   export PYTHONUTF8=1  # hooks read/write UTF-8, not the Windows code page
   c="${TEMP:-${TMP:-/tmp}}/tz-python"
-  if [ -s "$c" ]; then read -r p < "$c"; exec $p "$@"; fi
+  if [ -s "$c" ]; then read -r p < "$c"; command -v "${p%% *}" >/dev/null 2>&1 && exec $p "$@"; : > "$c"; fi  # cached Python gone: look again
   for p in "py -3" python python3; do
     if ok "$p"; then printf '%s\n' "$p" > "$c" 2>/dev/null; exec $p "$@"; fi
   done
