@@ -3,7 +3,7 @@
 <h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
 
 <p align="center">
-A free, local plugin for Claude Code that trims noisy output, warns before a chat gets expensive,<br>
+A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy tool output without hiding errors, warns before a chat gets expensive,<br>
 and saves your place so a fresh chat picks up exactly where you stopped.
 </p>
 
@@ -188,6 +188,18 @@ TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on rea
 
 <br>
 
+## FAQ
+
+**How do I reduce Claude Code token usage?** Most waste is long tool output (test logs, builds, big file reads) that is re-sent on every later step. TOKEN ZOMBIE trims it as it happens, keeps every error line, and lets you recall the full text with `tz recall`.
+
+**Is TOKEN ZOMBIE made by Anthropic?** No. It is an independent open-source project; it installs through the normal Claude Code plugin marketplace.
+
+**Does it work with Codex, Cursor or Gemini?** Claude Code is the tested target. Other agents get a rules file only and are experimental: see [Compatibility](docs/COMPAT.md).
+
+**What does it save?** Your own number: run `tz gain`. What we have measured so far is in [Measured, not promised](#measured-not-promised).
+
+<br>
+
 ## Privacy
 
 TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The weekly check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
@@ -197,6 +209,8 @@ TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no 
 Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md)
 
 ## Contributing
+
+If TOKEN ZOMBIE saved you tokens, a ⭐ star helps other Claude Code users find it.
 
 Issues and pull requests are welcome: read [CONTRIBUTING](.github/CONTRIBUTING.md) first. Security problems go to the private channel in [SECURITY](.github/SECURITY.md), not to public issues.
 

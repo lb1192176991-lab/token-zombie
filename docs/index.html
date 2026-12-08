@@ -2,20 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOKEN ZOMBIE | Claude Code Token Optimizer: Less Waste, Safe Handoffs</title>
-<meta name="description" content="Free, local Claude Code plugin for token optimization and context management. Trims noisy output, tracks usage, warns before a chat runs out and saves your place for the next session. No telemetry.">
+<title>TOKEN ZOMBIE: Free Claude Code Token Saver Plugin (Local, Open Source)</title>
+<meta name="description" content="Free, open-source Claude Code plugin that trims noisy tool output without hiding errors and warns before a chat gets expensive. Runs locally; no analytics.">
+<meta name="keywords" content="Claude Code plugin, Claude Code token saver, reduce Claude Code token usage, Claude Code context management, Claude Code hooks, Claude Code usage limit, token optimization">
+<meta name="author" content="Rishav Mishra">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="img/mascot.svg">
 <meta name="theme-color" content="#070b08">
 <link rel="canonical" href="https://rishavm713-create.github.io/token-zombie/">
+<meta property="og:site_name" content="TOKEN ZOMBIE">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="TOKEN ZOMBIE | Stop Claude Code Wasting Tokens">
 <meta property="og:description" content="Free, local plugin for Claude Code. Find wasted tokens, get warned before a chat runs out, and continue in a fresh chat without re-explaining.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rishavm713-create.github.io/token-zombie/">
 <meta property="og:image" content="https://rishavm713-create.github.io/token-zombie/img/social-preview.png">
+<meta property="og:image:alt" content="TOKEN ZOMBIE, a free Claude Code plugin that stops wasted tokens">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOKEN ZOMBIE | Stop Claude Code Wasting Tokens">
+<meta name="twitter:description" content="Free, local, open-source Claude Code plugin: trims noisy output without hiding errors, warns before a chat gets expensive, saves your place.">
 <meta name="twitter:image" content="https://rishavm713-create.github.io/token-zombie/img/social-preview.png">
+<meta name="twitter:image:alt" content="TOKEN ZOMBIE, a free Claude Code plugin that stops wasted tokens">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TOKEN ZOMBIE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","description":"Free, local Claude Code plugin that finds wasted tokens and saves your place between chats.","url":"https://rishavm713-create.github.io/token-zombie/","codeRepository":"https://github.com/rishavm713-create/token-zombie","license":"https://github.com/rishavm713-create/token-zombie/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://rishavm713-create.github.io/token-zombie/#app","name":"TOKEN ZOMBIE","alternateName":"TOKEN ZOMBIE Claude Code plugin","applicationCategory":"DeveloperApplication","applicationSubCategory":"Claude Code plugin","operatingSystem":"macOS, Linux, Windows","description":"Free, local, open-source Claude Code plugin that trims noisy tool output without hiding errors, warns before a chat gets expensive and saves your place between chats.","keywords":"Claude Code plugin, Claude Code token saver, context management, token optimization, Claude Code hooks","featureList":["Trims noisy tool output and keeps every error","Recalls the full text of anything trimmed with tz recall","Warns before a chat gets expensive","Saves handoff notes so a new chat continues where you stopped","Blocks risky commands","Runs locally with no analytics"],"url":"https://rishavm713-create.github.io/token-zombie/","installUrl":"https://github.com/rishavm713-create/token-zombie#install","softwareRequirements":"Claude Code, Python 3.8+","codeRepository":"https://github.com/rishavm713-create/token-zombie","license":"https://github.com/rishavm713-create/token-zombie/blob/main/LICENSE","isAccessibleForFree":true,"author":{"@type":"Person","name":"Rishav Mishra","url":"https://github.com/rishavm713-create"},"publisher":{"@type":"Organization","name":"SUTRA INTELLIGENCE"},"image":"https://rishavm713-create.github.io/token-zombie/img/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is TOKEN ZOMBIE?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source plugin for Claude Code that cuts wasted tokens. It trims noisy tool output (logs, builds, big file reads) while keeping every error, warns before a chat gets expensive, and saves a handoff note so a fresh chat continues where you stopped."}},{"@type":"Question","name":"Is it made by Anthropic?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent open-source project by Rishav Mishra (SUTRA INTELLIGENCE). It installs through the normal Claude Code plugin marketplace."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. TOKEN ZOMBIE is open source under the Apache 2.0 licence. Third-party parts keep their own licences."}},{"@type":"Question","name":"Does it send my data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It stays on your computer."}},{"@type":"Question","name":"Will it break my chats?","acceptedAnswer":{"@type":"Answer","text":"No. It mostly gives advice, and only blocks harmful actions. Anything trimmed can be brought back."}},{"@type":"Question","name":"How much will I save?","acceptedAnswer":{"@type":"Answer","text":"It depends on how you work. Type tz gain to see your own number."}}]}]}
 </script>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#0e1610;--panel2:#121d15;--line:#22342a;--fg:#eef7f0;--muted:#a3b7a8;--green:#7cfc00;--green2:#3dd68c;--red:#ff9b8a;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -286,7 +295,7 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <div class="card rv"><span class="num">MODS</span><h3>30 add-on mods</h3><p>Small switchable add-ons for Claude Code.</p></div>
 <div class="card rv" style="--i:1"><span class="num">SKILLS</span><h3>Safer builds</h3><p>New careful-zones and breaker-agent skills help Claude avoid risky areas and test its own work.</p></div>
 <div class="card rv" style="--i:2"><span class="num">LICENCES</span><h3>Every borrowed tool is credited</h3><p>Each open-source tool we use is licence-checked and listed in NOTICE.</p></div>
-<div class="card rv" style="--i:3"><span class="num">PRIVATE</span><h3>Stays on your computer</h3><p>No telemetry. Nothing is sent anywhere.</p></div>
+<div class="card rv" style="--i:3"><span class="num">PRIVATE</span><h3>Stays on your computer</h3><p>No analytics. Your chats stay on your computer.</p></div>
 </div></details>
 </div></section>
 
@@ -320,6 +329,8 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <section id="faq"><div class="wrap">
 <div class="head rv"><p class="eyebrow">Questions</p><h2>Straight answers.</h2></div>
 <div class="grid g2 faq">
+<div class="card rv"><h3>What is TOKEN ZOMBIE?</h3><p>A free, open-source plugin for Claude Code that cuts wasted tokens. It trims noisy tool output (logs, builds, big file reads) while keeping every error, warns before a chat gets expensive, and saves a handoff note so a fresh chat continues where you stopped.</p></div>
+<div class="card rv" style="--i:1"><h3>Is it made by Anthropic?</h3><p>No. It is an independent open-source project by Rishav Mishra (SUTRA INTELLIGENCE). It installs through the normal Claude Code plugin marketplace.</p></div>
 <div class="card rv"><h3>How much does it cost?</h3><p>Nothing. TOKEN ZOMBIE is open source under the Apache 2.0 licence. Third-party parts keep their own licences.</p></div>
 <div class="card rv" style="--i:1"><h3>Does it send my data anywhere?</h3><p>No. It stays on your computer.</p></div>
 <div class="card rv"><h3>Will it break my chats?</h3><p>No. It mostly gives advice, and only blocks harmful actions. Anything trimmed can be brought back.</p></div>

@@ -1,0 +1,15 @@
+# TOKEN ZOMBIE
+
+> Free, open-source (Apache 2.0) Claude Code plugin that saves tokens. It trims noisy tool output without hiding errors, recalls the full text with `tz recall`, warns before a chat gets expensive, saves handoff notes so a fresh chat continues where you stopped, and blocks risky commands. Runs locally, no analytics. Tested on macOS, Linux and Windows. Created by Rishav Mishra (SUTRA INTELLIGENCE). Not affiliated with Anthropic.
+
+Install inside Claude Code:
+`/plugin marketplace add rishavm713-create/token-zombie` then `/plugin install token-zombie@token-zombie`. Needs Python 3.8+.
+
+Measured so far: TOKEN ZOMBIE's own added text shrank 34% (14 days, 438 chats) and 62% (last 2 days) in an offline replay. End-to-end savings per chat are not measured yet, so no total percentage is claimed.
+
+## Docs
+- [README](https://github.com/rishavm713-create/token-zombie#readme): install, features, how it works
+- [Benchmark method](https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK-METHOD.md): how numbers are measured
+- [Test evidence](https://github.com/rishavm713-create/token-zombie/blob/main/docs/TEST_EVIDENCE.md): CI results on three operating systems
+- [Compatibility](https://github.com/rishavm713-create/token-zombie/blob/main/docs/COMPAT.md): Claude Code tested; other agents experimental
+- [Changelog](https://github.com/rishavm713-create/token-zombie/blob/main/CHANGELOG.md)
