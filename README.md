@@ -35,6 +35,8 @@ Every message re-sends the whole chat to Claude. A long test log, a big file rea
 
 TOKEN ZOMBIE sits quietly in the background of Claude Code and keeps that waste out, **without ever hiding an error**.
 
+**No risk to try:** if it doesn't help you, remove it with one command: `/plugin uninstall token-zombie`.
+
 <br>
 
 ## Install
