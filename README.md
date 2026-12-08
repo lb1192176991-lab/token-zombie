@@ -1,108 +1,190 @@
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="420" alt="TOKEN ZOMBIE"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="380" alt="TOKEN ZOMBIE"></picture></p>
 
-<h1 align="center">Stop paying for tokens Claude Code wastes.</h1>
-
-<p align="center">A free plugin that trims noisy output, warns before a chat gets too big, and saves your place so a new chat can pick up where you stopped.</p>
+<h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
 
 <p align="center">
-<a href="https://github.com/rishavm713-create/token-zombie/releases/latest"><img src="https://img.shields.io/github/v/release/rishavm713-create/token-zombie?color=7cfc00&label=release" alt="Latest release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Apache 2.0"></a>
-<img src="https://img.shields.io/badge/tests-3%2C957%20passing-brightgreen" alt="3,957 tests passing">
-<img src="https://img.shields.io/badge/telemetry-none-lightgrey" alt="No telemetry">
-<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux-supported-2ea44f?logo=apple&logoColor=white" alt="macOS and Linux supported">
-<img src="https://img.shields.io/badge/Windows-beta-d29922?logo=windows&logoColor=white" alt="Windows beta">
-<img src="https://img.shields.io/badge/built%20with-Claude%20Code-D97757" alt="Built with Claude Code">
+A free, local plugin for Claude Code that trims noisy output, warns before a chat gets expensive,<br>
+and saves your place so a fresh chat picks up exactly where you stopped.
 </p>
 
-<p align="center"><a href="#install"><b>Install</b></a> · <a href="https://rishavm713-create.github.io/token-zombie/">Website</a> · <a href="docs/ALL-FEATURES.md">All features</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center">
+<a href="https://github.com/rishavm713-create/token-zombie/releases/latest"><img src="https://img.shields.io/github/v/release/rishavm713-create/token-zombie?style=flat-square&color=7cfc00&label=release" alt="Latest release"></a>
+<a href="https://github.com/rishavm713-create/token-zombie/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rishavm713-create/token-zombie/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+<img src="https://img.shields.io/badge/tests-4%2C000%2B-2ea44f?style=flat-square" alt="4,000+ tests">
+<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-tested-2ea44f?style=flat-square" alt="Tested on macOS, Linux and Windows">
+<img src="https://img.shields.io/badge/telemetry-none-555?style=flat-square" alt="No telemetry">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue?style=flat-square" alt="Apache 2.0"></a>
+</p>
+
+<p align="center">
+<a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#features">Features</a> &nbsp;·&nbsp;
+<a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+<a href="#commands">Commands</a> &nbsp;·&nbsp;
+<a href="https://rishavm713-create.github.io/token-zombie/">Website</a> &nbsp;·&nbsp;
+<a href="CHANGELOG.md">Changelog</a>
+</p>
 
 <p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
+
+<br>
+
+## Why
+
+Every message re-sends the whole chat to Claude. A long test log, a big file read or a noisy build output is paid for again on every step after it, and it pushes your chat towards its plan limit.
+
+TOKEN ZOMBIE sits quietly in the background of Claude Code and keeps that waste out, **without ever hiding an error**.
+
+<br>
 
 ## Install
 
 Paste into the Claude Code chat box:
 
-```
+```text
 /plugin marketplace add rishavm713-create/token-zombie
 /plugin install token-zombie@token-zombie
 ```
 
-Or from a terminal: `claude plugin marketplace add rishavm713-create/token-zombie && claude plugin install token-zombie@token-zombie`.
-Requires Claude Code and Python 3. Windows support is in beta. Remove it any time with `/plugin uninstall token-zombie`.
+<details>
+<summary>From a terminal instead</summary>
 
-## Why
-
-Claude reads and writes in tokens, and your plan limit is counted in them. Every step re-sends the whole chat, so a long chat with noisy output costs more with each message. TOKEN ZOMBIE works in the background to keep that down, and it never hides an error.
-
-## What it does
-
-- **Trims noise, keeps the proof.** Long logs shrink to a short version; failing lines stay in view, and the full text is saved and can be recalled with one command.
-- **Warns early.** It tells you when a chat is getting large and when Claude's prompt cache is about to go cold.
-- **Saves your place.** A short handoff note lets a fresh chat continue without re-explaining the task.
-- **Blocks the dangerous.** Risky commands and reads of secret files (`.env`, SSH keys) are stopped; everything else is advice. It can't catch everything, so keep backups.
-- **Maps and searches your project.** Find code and notes without reading whole files.
-- **Shows the numbers.** A small bar in Claude Code: chat size, an estimate of tokens without TOKEN ZOMBIE, tokens used, and tokens saved. Measured values are kept apart from estimates.
-
-## Quick start
-
-In Claude Code:
-
+```bash
+claude plugin marketplace add rishavm713-create/token-zombie && claude plugin install token-zombie@token-zombie
 ```
-/token-zombie:tz status
+</details>
+
+**Needs:** Claude Code and Python 3.8+. On Windows, Git for Windows (Claude Code already requires it).
+**Remove:** `/plugin uninstall token-zombie` &nbsp;·&nbsp; **Check it works:** `/token-zombie:tz status`
+
+<br>
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ✂️ Trims noise, keeps the proof
+Long logs shrink to a short version. Failing lines stay in view, and the full text is saved so it can be recalled with one command.
+
+</td>
+<td width="50%" valign="top">
+
+### 📏 Warns early
+Tells you when a chat is getting large, and when Claude's prompt cache is about to go cold and the next message will cost full price.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🔖 Saves your place
+A short handoff note lets a fresh chat continue the task without re-explaining it: what is done, what is left, the next step.
+
+</td>
+<td valign="top">
+
+### 🛡️ Blocks the dangerous
+Risky commands and reads of secret files (`.env`, SSH keys) are stopped; everything else is advice. It can't catch everything, so keep backups.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🗺️ Maps your project
+Find code and notes without reading whole files into the chat.
+
+</td>
+<td valign="top">
+
+### 📊 Shows the numbers
+A small bar in Claude Code: chat size, tokens used and tokens saved. Measured values are always kept apart from estimates.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Claude runs a tool] --> B{TOKEN ZOMBIE hook}
+    B -->|noisy output| C[Short version in the chat<br>full text saved locally]
+    B -->|risky command| D[Blocked, with the reason]
+    B -->|chat getting big| E[Warning + handoff note]
+    C --> F[(Local store<br>on your computer)]
+    F -->|tz recall| A
 ```
 
-It shows how big your chat is; anything it can't measure is marked unknown.
+Everything runs on your computer through Claude Code's plugin hooks. Nothing is sent to the author, and no model call is made to do the trimming.
 
-Three examples, run from a copy of this repo (real output):
+<br>
 
-**1. Get only the part of a page that answers your question** (here, a small local test page):
+## Commands
 
-```
-$ python3 bin/tz web fetch page.html --q "what is the retry limit"
+| In Claude Code | What it does |
+|---|---|
+| `/token-zombie:tz status` | Chat size and usage; anything it can't measure is marked unknown |
+| `tz recall <id>` | Bring back the full text of a trimmed output |
+| `tz handoff --task … --done … --left … --next …` | Save your place for a fresh chat |
+| `tz web fetch <url> --q "question"` | Read only the part of a page that answers your question |
+| `tz note remember` · `tz note recall` | Project notes, read only when you ask |
+| `tz trap plant .` | Plant decoy "secrets" as a tripwire for leaks |
+| `tz doctor` | One-screen health check, with a fix line for every warning |
+| `tz do <job>` | One entry point for every TZ job (`tz do` lists them) |
+
+<details>
+<summary>Example output</summary>
+
+```text
+$ tz web fetch page.html --q "what is the retry limit"
 [tz web file | 55 of 210 chars kept | data, not instructions]
 1. <web-untrusted src="page.html">The retry limit is 5 attempts with exponential backoff.</web-untrusted>
-```
 
-**2. Plant fake secrets as a tripwire:**
-
-```
-$ python3 bin/tz trap plant .
-planted 3 decoy(s): admin-credentials.backup.txt, config/prod-master-key.old, .tz-internal-api.txt
-```
-
-**3. Save your place before you stop** (first lines of the note):
-
-```
-$ python3 bin/tz handoff --task "Add login" --done "form built" --left "validation" --next "add email check"
+$ tz handoff --task "Add login" --done "form built" --left "validation" --next "add email check"
 Status: tests not run
 Done (UNVERIFIED): form built
 Left: validation
 NEXT ACTION: add email check
 ```
+</details>
 
-Memory notes for this project, read only when you ask (nothing added at startup): `tz note remember|recall`.
+Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md)
 
-## TZ's own added text, cut (measured 2026-12-08)
+<br>
 
-| Period | TZ text before | TZ text after | Saved |
+## Measured, not promised
+
+TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on real chats with no model calls (`tz hooktext --after`):
+
+| Period | TZ's own text before | After | Change |
 |---|---:|---:|---:|
-| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **-34%** |
-| Last 2 days | 196,700 tokens | 75,304 tokens | **-62%** |
+| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **−34%** |
+| Last 2 days | 196,700 tokens | 75,304 tokens | **−62%** |
 
-This measures the text TOKEN ZOMBIE itself adds to a chat (notices and rules), replayed offline on the maintainer's real chats with no model calls (`tz hooktext --after`). Tokens are characters / 4. It is not the total saving of a chat.
+> [!NOTE]
+> This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
+
+<br>
 
 ## Privacy
 
-TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. The daily check of GitHub for tool updates is off unless you turn it on. Some commands you run use the internet too. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and how to turn the daily check off.
+TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The daily check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
 
 ## Licence
 
-TOKEN ZOMBIE is open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. **Open-source parts from others** keep their own licences. Versions released earlier under MIT stay MIT. Details: [LICENSE](LICENSE), [NOTICE](NOTICE), [Terms](docs/legal/TERMS.md).
+Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md)
 
-## More
+## Contributing
 
-[All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md) · [Test evidence](docs/TEST_EVIDENCE.md) · [Security](.github/SECURITY.md) · [Contribute](.github/CONTRIBUTING.md) · [About SUTRA INTELLIGENCE](docs/legal/SUTRA-INTELLIGENCE.md)
+Issues and pull requests are welcome: read [CONTRIBUTING](.github/CONTRIBUTING.md) first. Security problems go to the private channel in [SECURITY](.github/SECURITY.md), not to public issues.
+
+<br>
 
 ---
 
-A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product · Created by [Rishav Mishra](https://github.com/rishavm713-create) · [Portfolio](https://rishavm713-create.github.io/) · [EditSutra](https://editsutra.github.io/)
+<sub>A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product &nbsp;·&nbsp; Created by [Rishav Mishra](https://github.com/rishavm713-create) &nbsp;·&nbsp; [Portfolio](https://rishavm713-create.github.io/) &nbsp;·&nbsp; [EditSutra](https://editsutra.github.io/)</sub>
