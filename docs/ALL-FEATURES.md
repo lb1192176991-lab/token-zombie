@@ -14,7 +14,7 @@ TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The 
 | Coding | `tz diffcheck` | Dead or duplicate code, unused imports, secrets in added lines, oversized diffs; shortcuts logged to `handoffs/DEBT.md` (`tz debt`) |
 | Coding | `tz level`, `tz delegate`, `tz findway`, `tz buildflow` | Write-less levels, Opus plans / Sonnet builds / Haiku bulk, workaround search, build-first plan |
 | Speed | `tz sessions plan "A" "B"` | Independent tasks grouped by files, at most 4 in parallel |
-| Automation | `tz update` | Tool version check once a day, safe auto-update with rollback, otherwise asks in chat |
+| Automation | `tz update` | Weekly tool version check (off by default), safe auto-update with rollback, otherwise asks in chat |
 | Automation | automatic handoff at 60k/100k tokens | Handoff written first; fresh sessions follow your `tz choice autosession` answer |
 | Automation | `tz loopguard status`, `tz gate` | Loop guard counters; release gate record |
 

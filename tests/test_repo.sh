@@ -9,6 +9,12 @@ ok "CHANGELOG has 0.3.0" 'grep -q "v0.3.0" CHANGELOG.md'
 ok "COMPAT says EXPERIMENTAL" 'grep -q EXPERIMENTAL docs/COMPAT.md'
 ok "ci runs tests/run_all.sh" 'grep -q "bash tests/run_all.sh" .github/workflows/ci.yml'
 ok "ci covers ubuntu + macos, checkout@v7, contents: read" 'grep -q ubuntu-latest .github/workflows/ci.yml && grep -q macos-latest .github/workflows/ci.yml && grep -q "actions/checkout@v7" .github/workflows/ci.yml && grep -q "contents: read" .github/workflows/ci.yml'
+# Public facts stay in sync (2026-12-08: a stale "daily", a stale video length and a 3-line README intro slipped through)
+PUB="README.md docs/index.html docs/llms.txt docs/*.md docs/legal/*.md .github/*.md .claude-plugin/plugin.json"
+ok "no public text calls the update check daily (it is weekly, off by default)" '! grep -niE "daily (github )?(tool-)?update|update check (runs )?(once a day|daily)|tool version check once a day" $PUB >/dev/null 2>&1'
+ok "video length is the same on the website and in the README" 'a=$(grep -oE "See it in [0-9]+ seconds" docs/index.html | grep -oE "[0-9]+"); b=$(grep -oE "ZOMBIE in [0-9]+ seconds" README.md | grep -oE "[0-9]+"); [ -n "$a" ] && [ "$a" = "$b" ]'
+ok "README intro: every visible line fits on one line (<= 100 chars)" 'python3 tests/readme_intro_width.py README.md >/dev/null'
+ok "REFERENCE.md has no hard-coded test count (it drifts; TEST_EVIDENCE has it)" '! grep -E "Test suite.*[0-9]{4} pass" docs/REFERENCE.md >/dev/null'
 # tracked + untracked-not-ignored files
 FILES=$(git ls-files --cached --others --exclude-standard 2>/dev/null)
 ok "file list non-empty" '[ -n "$FILES" ]'
