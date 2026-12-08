@@ -82,17 +82,7 @@ NEXT ACTION: add email check
 
 Memory notes for this project, read only when you ask (nothing added at startup): `tz note remember|recall`.
 
-## What is measured
-
-| One test session | Tokens (estimate) | Measured characters |
-|---|---:|---:|
-| Noise kept out of the chat | about 13,700 | 54,852 |
-| Added by TOKEN ZOMBIE itself | about 470 | 1,880 |
-| **Net kept out** | **about 13,200** | 52,972 |
-
-False alarms / misses in that session: 0 / 0. Tokens are estimated as characters ÷ 4. This is one session, not a promised saving, and full end-to-end savings are not yet measured. See [how we measure](docs/BENCHMARK-METHOD.md).
-
-### TZ's own added text, cut (measured 2026-12-08)
+## TZ's own added text, cut (measured 2026-12-08)
 
 | Period | TZ text before | TZ text after | Saved |
 |---|---:|---:|---:|
