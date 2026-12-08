@@ -2,17 +2,20 @@
 """tz do mutate FILE --test "CMD": plant one small bug in FILE, run CMD, expect it to FAIL, then restore FILE.
 A test that still passes with a bug planted does not protect that line. Tries up to --max (default 5) edits.
 Works on a temp copy of the file's content; the original is always restored (also on Ctrl-C). Python/JS/shell-style operators only."""
-import os, re, subprocess, sys
+import subprocess, sys
 
 SWAPS = [('==', '!='), ('!=', '=='), ('<=', '>'), ('>=', '<'), (' < ', ' > '), (' > ', ' < '), (' and ', ' or '), (' or ', ' and '),
          (' + ', ' - '), (' - ', ' + '), ('True', 'False'), ('False', 'True'), ('true', 'false'), ('false', 'true'), ('&&', '||'), ('||', '&&')]
 
 
 def candidates(text):
-    out = []
+    out, doc = [], False
     for n, line in enumerate(text.split('\n')):
+        if line.count('"""') % 2:
+            doc = not doc
+            continue
         s = line.strip()
-        if not s or s.startswith(('#', '//', '*', '"""')):
+        if doc or not s or s.startswith(('#', '//', '*', '"""')):
             continue
         for a, b in SWAPS:
             if a in line:

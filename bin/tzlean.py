@@ -174,13 +174,13 @@ def stop(data, claim='', used=0):
                 pass
         if claim and feature('autotest'):
             import tzchoice
-            pol = tzchoice.get('autotest')
+            pol = tzchoice.get('autotest:' + cwd)  # per folder: a repo's own test script never runs because another repo was approved
             cmd = detect_test_cmd(cwd)
             if cmd and pol == 'always':
                 _run_test(cwd, cmd, sid)
                 lines.append('done claimed without a passing check: running `%s` in the background; result on your next prompt' % cmd)
             elif cmd and pol is None:
-                open(_st(sid, 'askauto'), 'w', encoding='utf-8').write(cmd)
+                open(_st(sid, 'askauto'), 'w', encoding='utf-8').write(json.dumps({'cwd': cwd, 'cmd': cmd}))
         if lines:
             os.makedirs(_home(), exist_ok=True)
             open(_st(sid, 'pending'), 'a', encoding='utf-8').write('\n'.join(lines) + '\n')
@@ -208,12 +208,13 @@ def prompt(data, used=0):
             out.append('TOKEN ZOMBIE auto-test `%s`: %s%s' % (r['cmd'], 'PASSED' if r['rc'] == 0 else 'FAILED (exit %s)' % r['rc'], '' if r['rc'] == 0 else ' ... ' + r['tail'][-200:].replace('\n', ' ')))
         p = _st(sid, 'askauto')
         if os.path.isfile(p):
-            cmd = open(p, encoding='utf-8').read(); os.remove(p)
+            r = json.load(open(p, encoding='utf-8')); os.remove(p)
             import tzchoice
-            q = tzchoice.ask('autotest', 'When I claim a task is done without a passing check, may TOKEN ZOMBIE run the project test command (`%s`) in the background?' % cmd,
+            q = tzchoice.ask('autotest:' + r['cwd'], 'When I claim a task is done in %s without a passing check, may TOKEN ZOMBIE run its test command (`%s`) in the background? This answer covers this folder only.' % (r['cwd'], r['cmd']),
                              ['always run it', 'ask each time', 'never'], 'never', 'Auto-test')
             if q:
-                out.append(q.replace('tz choice set autotest "<chosen>"', 'tz choice set autotest always|ask|never'))
+                key = 'autotest:' + r['cwd']
+                out.append(q.replace('tz choice set %s "<chosen>"' % key, 'tz choice set "%s" always|ask|never' % key))
         if feature('task_report') and used:
             open(_st(sid, 'taskstart'), 'w', encoding='utf-8').write(str(used))
             open(_st(sid, 'taskname'), 'w', encoding='utf-8').write(re.sub(r'\s+', ' ', data.get('prompt') or '')[:60])

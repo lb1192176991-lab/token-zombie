@@ -716,6 +716,11 @@ def _stdin_check(ins):
     return None
 
 
+def _expand(word, env):
+    """Replace $NAME / ${NAME} with the value an earlier assignment on this line gave it (unknown names stay as written)."""
+    return re.sub(r'\$\{?([A-Za-z_]\w*)\}?', lambda m: env.get(m.group(1), m.group(0)), word)
+
+
 def analyze_text(s, cwd, depth=0, piped=False, parent=None):
     """First verdict (rule_id, reason) for shell text, or None. Raises ParseError when it cannot be parsed."""
     if depth > MAX_DEPTH:
@@ -728,6 +733,7 @@ def analyze_text(s, cwd, depth=0, piped=False, parent=None):
         if v:
             return v
     dirs, groups = [], []  # pushd stack; directories saved at each open subshell
+    env = {}  # NAME=value assignments earlier on this line (carried across ; && || segments)
     for text, op in segs:
         closed = 0
         while hard and text.startswith('(') and not text.startswith('(('):
@@ -740,6 +746,17 @@ def analyze_text(s, cwd, depth=0, piped=False, parent=None):
             toks = shlex.split(text, posix=True)
         except ValueError as e:
             raise ParseError(str(e))
+        toks = [_expand(x, env) for x in toks]
+        for x in toks:
+            if '$(' in x:  # a credentials path named inside a command substitution
+                r = next((_secret(w) for w in re.split(r'[\s()`"\';|&]+', x[x.index('$('):]) if _secret(w)), None)
+                if r:
+                    return B(r, 'Command substitution names a credentials file.')
+        for x in toks:
+            if not re.match(r'^[A-Za-z_]\w*=', x):
+                break
+            k, _, val = x.partition('=')
+            env[k] = val
         ins = []
         toks, v = _strip_redirects(toks, ins)
         v = v or (_stdin_check(ins) if hard else None)

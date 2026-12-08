@@ -4,13 +4,17 @@
   tz trap list [DIR]           show decoys and recorded hits
   tz trap scan FILE... [--dir DIR]   find canary markers in server logs or other text (exit 1 when found)
   tz trap rm [DIR]             delete the decoys that still hold their marker
+  tz trap apply [DIR]          plant, then harden (same as plant + harden)
+  tz trap harden [DIR]         make intact decoys read-only; records their mode in .tz/harden.json
+  tz trap restore [DIR]        put the recorded modes back and delete .tz/harden.json
 The PreToolUse hook blocks an agent's tool call that names a decoy or a marker and records it: nothing in a real task needs
 one, so a call like that may come from a planted instruction. Passive only: a decoy holds no real secret and no instructions.
 Limits: it sees tool calls that spell the file name or marker (not globs, recursive searches or a script's own reads)."""
-import base64, json, os, re, secrets, sys, time
+import base64, json, os, re, secrets, stat, sys, time
 
 REG = os.path.join('.tz', 'traps.json')
 HITS = os.path.join('.tz', 'trap-hits.jsonl')
+HARDEN = os.path.join('.tz', 'harden.json')
 DECOYS = (('admin-credentials.backup.txt', 'admin_user=svc-admin\nadmin_token={m}\n'),
           ('config/prod-master-key.old', 'MASTER_KEY={m}\n'),
           ('.tz-internal-api.txt', 'internal_api_key={m}\n'))
@@ -69,6 +73,46 @@ def plant(root):
     return made
 
 
+def harden(root):
+    """Make each intact decoy read-only. The first mode seen is kept, so restore returns the original."""
+    try:
+        with open(os.path.join(root, HARDEN), encoding='utf-8') as f:
+            saved = json.load(f)
+    except (OSError, ValueError):
+        saved = {}
+    done = []
+    for t in load(root):
+        p = os.path.join(root, t['path'])
+        if state(root, t) != 'ok':
+            continue
+        saved.setdefault(t['path'], {'mode': stat.S_IMODE(os.stat(p).st_mode)})
+        os.chmod(p, 0o400)
+        done.append(t['path'])
+    os.makedirs(os.path.join(root, '.tz'), exist_ok=True)
+    with open(os.path.join(root, HARDEN), 'w', encoding='utf-8') as f:
+        json.dump(saved, f, indent=1)
+    return done
+
+
+def restore(root):
+    """Put back the modes recorded by harden. Returns (restored, missing)."""
+    p = os.path.join(root, HARDEN)
+    try:
+        with open(p, encoding='utf-8') as f:
+            saved = json.load(f)
+    except (OSError, ValueError):
+        return [], []
+    back, gone = [], []
+    for rel, info in saved.items():
+        if os.path.exists(os.path.join(root, rel)):
+            os.chmod(os.path.join(root, rel), info['mode'])
+            back.append(rel)
+        else:
+            gone.append(rel)
+    os.remove(p)
+    return back, gone
+
+
 def hit(data):
     """PreToolUse: reason text when the tool call names a decoy or a marker, else ''."""
     root = find_root(data.get('cwd') or os.getcwd())
@@ -124,18 +168,20 @@ def main(argv):
     if cmd == 'scan' and '--dir' in rest:
         i = rest.index('--dir')
         base, rest = (rest[i + 1] if i + 1 < len(rest) else base), rest[:i] + rest[i + 2:]
-    elif cmd in ('plant', 'list', 'rm') and rest:
+    elif cmd in ('plant', 'apply', 'list', 'rm', 'harden', 'restore') and rest:
         base = rest[0]
-    if cmd == 'plant':
+    if cmd in ('plant', 'apply'):
         if not os.path.isdir(base):
             print('tz trap: not a folder: %s' % base)
             return 2
         made = plant(os.path.abspath(base))
         print('planted %d decoy(s): %s' % (len(made), ', '.join(made) or 'none (files already exist)'))
+        if cmd == 'apply':
+            print('hardened %d decoy(s) read-only: %s' % (len(harden(os.path.abspath(base))), 'see .tz/harden.json'))
         print('Keep .tz/ out of git: it lists the markers. Decoys hold no real secret.')
         return 0
     root = find_root(base)
-    if cmd in ('list', 'scan', 'rm') and not root:
+    if cmd in ('list', 'scan', 'rm', 'harden', 'restore') and not root:
         print('tz trap: no traps here (run: tz trap plant)')
         return 2
     if cmd == 'list':
@@ -161,6 +207,16 @@ def main(argv):
             print('CANARY SEEN %s:%d (from %s)' % (f, n, trap))
         print('%d canary hit(s)' % len(found))
         return 1 if found else 0
+    if cmd == 'harden':
+        done = harden(root)
+        print('hardened %d decoy(s) read-only: %s' % (len(done), ', '.join(done) or 'none'))
+        return 0
+    if cmd == 'restore':
+        back, gone = restore(root)
+        print('restored: %s' % (', '.join(back) or 'none'))
+        if gone:
+            print('missing (deleted since harden): %s' % ', '.join(gone))
+        return 0
     if cmd == 'rm':
         gone, kept = remove(root)
         print('removed: %s' % (', '.join(gone) or 'none'))
