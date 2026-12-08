@@ -93,14 +93,25 @@ def evaluate(it):
     return st, w, (all(built) if built else False)
 
 
-def item_hash(it):
+def _tracked():
+    """Repo files git tracks ("/"-separated), or None without git: a proof covers the repo, not local untracked notes."""
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True, timeout=30)
+        return set(r.stdout.decode("utf-8", "replace").split("\0")) - {""} if r.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def item_hash(it, tracked=None):
     fs = set()
     for c in it["check"]:
         if c["t"] in ("file", "grep", "pysyntax", "count"):
             fs.update(f for f in files_for(c["p"]) if not f.startswith("handoffs/") and f != "catalog/ledger.lock.json")  # handoffs change every session
+    if tracked is not None:
+        fs = {f for f in fs if f.replace(os.sep, "/") in tracked}
     h = hashlib.sha256()
     for f in sorted(fs):
-        h.update(f.replace(os.sep, "/").encode() + b"\0" + read(f).replace("\r\n", "\n").encode(errors="replace"))  # same hash on a CRLF (Windows) checkout
+        h.update(f.replace(os.sep, "/").encode() + b"\0" + read(f).encode(errors="replace"))  # "/" so Windows paths hash the same; read() already maps CRLF to LF
     return h.hexdigest()[:16] if fs else ""
 
 
@@ -109,14 +120,15 @@ def main(argv=None):
     items = json.load(open(LEDGER, encoding='utf-8'))["items"]
     rows = [(i, *evaluate(i)) for i in items]
     if "--sync" in a:  # owner has read the changes and re-checked: record what each proof now covers
-        json.dump({i["id"]: item_hash(i) for i in items}, open(LOCK, "w", encoding='utf-8'), indent=0, sort_keys=True)
+        tr = _tracked(); json.dump({i["id"]: item_hash(i, tr) for i in items}, open(LOCK, "w", encoding='utf-8'), indent=0, sort_keys=True)
         print("synced", LOCK)
         return 0
     try:
         lock = json.load(open(LOCK, encoding='utf-8'))
     except (OSError, ValueError):
         lock = {}
-    stale = [r[0]["id"] for r in rows if r[1] in ("BUILT", "MERGED") and r[0]["id"] in lock and lock[r[0]["id"]] != item_hash(r[0])]
+    tr = _tracked()
+    stale = [r[0]["id"] for r in rows if r[1] in ("BUILT", "MERGED") and r[0]["id"] in lock and lock[r[0]["id"]] != item_hash(r[0], tr)]
     counts = {}
     for _, st, _, _ in rows:
         counts[st] = counts.get(st, 0) + 1
