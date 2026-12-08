@@ -117,6 +117,9 @@ def run_session(name, cwd, cfg, prompt, evidence, model='sonnet', cap=SESSION_CA
     res = dict(status=status, total=total, parts=parts, non_cache=parts['input_tokens'] + parts['output_tokens'] + parts['cache_creation_input_tokens'],
                aggregate=agg, path=path, returncode=pr.returncode)
     json.dump(res, open(os.path.join(evidence, f'{name}.result.json'), 'w', encoding='utf-8'), indent=1)
+    import tzmeasure
+    tzmeasure.append(task_id=name, model=model, in_tok=parts['input_tokens'], out_tok=parts['output_tokens'],
+                     model_calls=len(seen), success=status == 'ok')  # measured from the stream; cost is not computed here
     if os.path.exists(partial):
         os.remove(partial)
     return res
