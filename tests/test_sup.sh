@@ -65,6 +65,8 @@ ok "route says cannot switch" '[[ $(tz route x) == *"cannot change"* ]]'
 # adapters
 o=$(tz adapters); ok "8 agents listed, honest" '[ $(echo "$o" | grep -cE "^(claude|codex|cursor|windsurf|gemini|cline|roo|antigravity) ") = 8 ] && [[ $o == *"only claude is REAL"* ]]'
 tz adapters --rules cursor --out "$T/r.md" >/dev/null; ok "rules file generated from SKILL.md" '[ -s "$T/r.md" ] && ! grep -q "^name:" "$T/r.md"'
+tz adapters --rules cursor --out "$T/c.mdc" >/dev/null; ok "cursor rules carry alwaysApply front matter" '[[ $(head -c 3 "$T/c.mdc") == "---" ]] && grep -q "alwaysApply: true" "$T/c.mdc"'
+tz adapters --rules codex --out "$T/x1" >/dev/null; tz adapters --rules gemini --out "$T/g1" >/dev/null; ok "codex/gemini rules have no front matter" '[[ $(head -c 3 "$T/x1") != "---" && $(head -c 3 "$T/g1") != "---" ]]'
 ok "unknown agent rejected" '! tz adapters --rules nope >/dev/null 2>&1'
 # registry
 mkdir -p "$T/repo"; printf 'MIT License\nPermission is hereby granted, free of charge' >"$T/repo/LICENSE"; echo '{"dependencies":{"a":"^1.0.0","b":"2.0.0"}}' >"$T/repo/package.json"
