@@ -1,5 +1,7 @@
 # TZ Core master build roadmap (2026-11-24)
 
+> Internal build log, kept for history; some lines are out of date (for example the licence is now Apache 2.0). The public, dated roadmap is [ROADMAP.md](ROADMAP.md).
+
 ## MUST HAVE (blocks 2.0.0) / CAN WAIT (post-EditSutra)
 MUST HAVE, all built and covered by tests/run_all.sh:
 - Installs and runs: plugin marketplace install (local path proven in temp dir), `tz` CLI, hooks.
