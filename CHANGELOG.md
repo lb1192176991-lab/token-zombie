@@ -1,4 +1,13 @@
 # Changelog
+## v2.5.0 (2026-12-08)
+- Public benchmark: `python3 bench/run.py` runs the same local logs with and without the TZ hooks and reports size, error lines kept, exact recall, hook time (P50/P95), CPU and memory. Raw results in `bench/results/`, method in docs/BENCHMARK.md. No model, no network. End-to-end model token savings are not measured.
+- Log trimmer 1.75x faster: a keyword check skips the error regexes on lines that cannot match (same output on 410 real logs; a test keeps the keys in sync).
+- Docs: dated public roadmap with a help-wanted column, tutorial, honest compatibility page (Codex: the guard matches its `Bash` tool name in a fixture test; a live Codex session is untested), Code of Conduct contact fix.
+- Fixed stale text: the tool-update check is weekly and off by default (SECURITY.md, ALL-FEATURES.md said daily).
+- New repo checks: update-check wording, video length on site vs README, README intro line width.
+- test_safe_hook no longer depends on `$TMPDIR`.
+- Website and README: search title and description, FAQ, llms.txt, 46-second launch video with the status bar scene, clicking the zombie shows the real scratch pose.
+
 ## v2.4.0
 - `tz do finish --test CMD`: writes the done message from evidence (tests, git, ledger) and refuses on gaps.
 - Ledger stale-proof hashes: `tz ledger --sync` records them; changed code shows as STALE.
