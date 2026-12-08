@@ -12,8 +12,8 @@ and saves your place so a fresh chat picks up exactly where you stopped.
 <a href="https://github.com/rishavm713-create/token-zombie/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rishavm713-create/token-zombie/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
 <img src="https://img.shields.io/badge/tests-4%2C000%2B-2ea44f?style=flat-square" alt="4,000+ tests">
 <img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-tested-2ea44f?style=flat-square" alt="Tested on macOS, Linux and Windows">
-<img src="https://img.shields.io/badge/telemetry-none-555?style=flat-square" alt="No telemetry">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue?style=flat-square" alt="Apache 2.0"></a>
+<a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/made%20with-Claude%20Code-D97757?style=flat-square" alt="Made with Claude Code"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ and saves your place so a fresh chat picks up exactly where you stopped.
 <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><img src="docs/media/tz-launch.gif" width="820" alt="TOKEN ZOMBIE demo: a 1,201-line test log is trimmed, the failing line stays, and the full text can be recalled"></p>
+<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 28 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, measured result, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
 
 <br>
 
@@ -56,7 +56,7 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 ```
 </details>
 
-**Needs:** Claude Code and Python 3.8+. On Windows, Git for Windows (Claude Code already requires it).
+**Needs:** Claude Code and Python 3.8+. No Python? Claude offers to install it with one command (`sh bin/tzpy --install`). On Windows, Git for Windows, which Claude Code already requires.
 **Remove:** `/plugin uninstall token-zombie` &nbsp;·&nbsp; **Check it works:** `/token-zombie:tz status`
 
 <br>

@@ -64,6 +64,9 @@ ok "uninstall removes it and restores previous statusline" '! grep -q tz-status 
 # validator
 ok "Mod mode sounds match bin/tzsfx.py (regen: python3 bin/tzsfx.py); panel plays none" 'python3 "$Z/bin/tzsfx.py" "$T/sfx" && diff -r -x zombie.wav "$T/sfx" "$Z/assets/sounds" >/dev/null && ! grep -q "sounds/mode-" "$Z/hooks/panel.tsx"'
 ok "tzpy: Windows branch finds a working Python and caches it" 'T=$(mktemp -d); [ "$(OS=Windows_NT TEMP=$T sh "$Z/bin/tzpy" -c "print(6*7)" </dev/null)" = 42 ] && [ -s "$T/tz-python" ]'
+NP=$(mktemp -d); for c in uname dirname xcode-select; do p=$(command -v $c) && ln -s "$p" "$NP/$c"; done  # PATH with no python
+ok "tzpy: no Python at session start tells Claude to offer the one-command install (exit 0)" 'o=$(PATH=$NP /bin/sh "$Z/bin/tzpy" "$Z/bin/tz-start.py" </dev/null); [ $? = 0 ] && [[ $o == *"Python 3.8+ is missing"* && $o == *"--install"* ]]'
+ok "tzpy: no Python in other hooks: one stderr line, exit 0, nothing on stdout" '[ -z "$(PATH=$NP /bin/sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py" </dev/null 2>/dev/null)" ] && PATH=$NP /bin/sh "$Z/bin/tzpy" "$Z/bin/tz-guard.py" </dev/null'
 if command -v claude >/dev/null; then
   HOME="$H" claude plugin validate "$Z" >"$T/v.out" 2>&1; rc=$?; ok "claude plugin validate exits 0" '[ $rc = 0 ]'
 else echo "SKIP: claude not installed"; fi

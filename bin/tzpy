@@ -1,20 +1,44 @@
 #!/bin/sh
-# Run a TZ Python script with a working Python 3: python3 on macOS/Linux; on Windows (Git Bash, which Claude Code
+# Run a TZ Python script with a working Python 3.8+: python3 on macOS/Linux; on Windows (Git Bash, which Claude Code
 # uses for hooks) the first of `py -3`, python, python3 that really runs (python3 there may be a Store stub). Cached.
-if [ "$OS" != "Windows_NT" ]; then exec python3 "$@"; fi
-if [ "$1" = "--install" ]; then  # explicit consent only: `sh bin/tzpy --install` installs Python 3.12 with winget, then clears the cache
-  rm -f "${TEMP:-${TMP:-/tmp}}/tz-python"
-  winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements \
-    || { echo "TOKEN ZOMBIE: winget failed; install Python 3.8+ from https://www.python.org/downloads/ (tick 'Add to PATH')" >&2; exit 1; }
-  echo "Python installed. Close and reopen Claude Code so PATH refreshes, then run TZ again."; exit 0
+# No Python: the session-start hook tells Claude, which asks the owner and, on a yes, runs `sh bin/tzpy --install`.
+ok() { $1 -c "import sys; sys.exit(sys.version_info < (3, 8))" </dev/null >/dev/null 2>&1; }
+
+if [ "$1" = "--install" ]; then  # explicit consent only: the owner said yes
+  case "$OS:$(uname -s 2>/dev/null)" in
+  Windows_NT:*)
+    rm -f "${TEMP:-${TMP:-/tmp}}/tz-python"
+    winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements \
+      || { echo "TOKEN ZOMBIE: winget failed; install Python 3.8+ from https://www.python.org/downloads/ (tick 'Add to PATH')" >&2; exit 1; }
+    echo "Python installed. Close and reopen Claude Code so PATH refreshes." ;;
+  *:Darwin)
+    if command -v brew >/dev/null 2>&1; then brew install python@3.12 && echo "Python installed."
+    else xcode-select --install 2>/dev/null; echo "macOS opened the Command Line Tools installer (it includes Python 3). Click Install, wait, then reopen Claude Code."; fi ;;
+  *)
+    echo "Linux needs your admin password, so run one of these yourself, then reopen Claude Code:"
+    echo "  Debian/Ubuntu: sudo apt install -y python3     Fedora: sudo dnf install -y python3     Arch: sudo pacman -S python" ;;
+  esac
+  exit 0
 fi
-export PYTHONUTF8=1  # hooks read/write UTF-8, not the Windows code page
-c="${TEMP:-${TMP:-/tmp}}/tz-python"
-if [ -s "$c" ]; then read -r p < "$c"; exec $p "$@"; fi
-for p in "py -3" python python3; do
-  if $p -c "import sys; sys.exit(sys.version_info < (3, 8))" </dev/null >/dev/null 2>&1; then
-    printf '%s\n' "$p" > "$c" 2>/dev/null; exec $p "$@"
+
+if [ "$OS" != "Windows_NT" ]; then
+  # macOS without the Command Line Tools has a python3 stub that pops an install dialog: treat it as missing
+  if [ "$(uname -s)" != Darwin ] || xcode-select -p >/dev/null 2>&1 || [ "$(command -v python3)" != /usr/bin/python3 ]; then
+    ok python3 && exec python3 "$@"
   fi
-done
-echo "TOKEN ZOMBIE: Python 3.8+ not found. Fix in one step: run  sh \"$(dirname \"$0\")/tzpy\" --install  (uses winget), or install from python.org, then reopen Claude Code." >&2
+else
+  export PYTHONUTF8=1  # hooks read/write UTF-8, not the Windows code page
+  c="${TEMP:-${TMP:-/tmp}}/tz-python"
+  if [ -s "$c" ]; then read -r p < "$c"; exec $p "$@"; fi
+  for p in "py -3" python python3; do
+    if ok "$p"; then printf '%s\n' "$p" > "$c" 2>/dev/null; exec $p "$@"; fi
+  done
+fi
+
+# No usable Python. At session start, tell Claude (stdout becomes context) so it can offer the one-command install.
+self="$(cd "$(dirname "$0")" && pwd)/tzpy"
+case "$1" in
+  *tz-start.py) echo "TOKEN ZOMBIE is installed but cannot run: Python 3.8+ is missing on this computer. Ask the user once: \"TOKEN ZOMBIE needs Python. Install it now with one command?\" If they say yes, run: sh \"$self\" --install  (then they reopen Claude Code)." ;;
+  *) echo "TOKEN ZOMBIE: Python 3.8+ not found. Fix: sh \"$self\" --install, then reopen Claude Code." >&2 ;;
+esac
 exit 0
