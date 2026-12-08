@@ -2,7 +2,7 @@
 """tzupdate: tool version check + safe auto-update (own code, stdlib only; no model call).
 Registry catalog/tools.json: per external tool/repo TZ uses or copied from: name, repo, kind (vendored | copied | external | clean-room),
 path, pinned version/commit, licence hash, install method, hooks it adds, pinned scan (what hooks/telemetry/network/install scripts it had).
-Check: SessionStart starts a detached job at most once a day; offline = silently skipped.
+Check: SessionStart starts a detached job at most once a week; offline = silently skipped.
 Auto-apply ONLY when: kind vendored, same major version, LICENSE hash unchanged, no new hooks/telemetry/network/install-script findings vs the
 pinned scan, tests pass after the update; a rollback copy is made first and restored on any failure. Everything else becomes ONE owner question
 (tz choice: update / skip this version / hold) with the reason. Copied code (NOTICE) is never merged: a diff file is written instead.
@@ -17,6 +17,8 @@ TEL = re.compile(r'posthog|sentry|mixpanel|segment\.io|amplitude|telemetry|analy
 NET = re.compile(r'urllib\.request|requests\.(get|post)|http\.client|fetch\(|axios|XMLHttpRequest|\bcurl |\bwget |https?://[a-z0-9.-]+\.[a-z]{2,}/\S*(collect|track|ingest)', re.I)
 INST = ('postinstall', 'preinstall', 'install.sh', 'setup.py')
 
+
+WEEK = 7 * 86400  # tool-version check interval (owner 2026-12-08: weekly, was daily)
 
 def home():
     return os.environ.get('TZ_HOME') or os.path.join(os.path.expanduser('~'), '.claude', 'token-zombie')
@@ -245,7 +247,7 @@ def _put(s):
 
 
 def due(now=None):
-    return (now or time.time()) - _state().get('checked', 0) > 86400
+    return (now or time.time()) - _state().get('checked', 0) > WEEK
 
 
 def check(root=None, now=None, force=False, test_cmd=None):
@@ -352,7 +354,7 @@ def status():
 
 def start_job(cwd_unused=None):
     """SessionStart: spawn the daily check detached; cost on the start path is one stat/read of a tiny file."""
-    if os.environ.get('TZ_UPDATE_BG') != '0' and due() and time.time() - _state().get('started', 0) > 86400:
+    if os.environ.get('TZ_UPDATE_BG') != '0' and due() and time.time() - _state().get('started', 0) > WEEK:
         _put(dict(_state(), started=time.time()))  # stamp first: a job that dies midway must not restart every session
         subprocess.Popen([sys.executable, os.path.abspath(__file__), 'check', '--bg'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 

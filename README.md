@@ -190,7 +190,7 @@ TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on rea
 
 ## Privacy
 
-TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The daily check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
+TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The weekly check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
 
 ## Licence
 

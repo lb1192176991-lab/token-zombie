@@ -241,7 +241,7 @@ try:
             tzgraph.start_job(cwd)
         except Exception:
             pass
-    if d.get('source') == 'startup' and _tzl.feature('tool_update') and os.environ.get('TZ_FRESH_BG') != '0':  # daily tool-version check, detached
+    if d.get('source') == 'startup' and _tzl.feature('tool_update') and os.environ.get('TZ_FRESH_BG') != '0':  # weekly tool-version check, detached
         try:
             import tzupdate
             tzupdate.start_job()

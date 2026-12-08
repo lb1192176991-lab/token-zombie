@@ -39,4 +39,6 @@ O=$(run true); ok "copied tool without baseline: recorded, not asked" '[[ "$O" =
 # 6 offline: no fake dir, no network -> silent, no crash; once-a-day gate
 ok "offline check returns empty" '[ "$(cd $Z/bin && TZ_HOME=$T/h2 python3 -c "import tzupdate as u,os;os.environ.pop(\"TZ_UPDATE_FAKE\",None);u.up_real=lambda e:None;print(u.check(force=True))")" = "[]" ]'
 ok "not due right after a check" '[ "$(py "u._put({\"checked\":__import__(\"time\").time()});print(u.due())")" = False ]'
+ok "weekly: not due 3 days after a check" '[ "$(py "import time;u._put({\"checked\":time.time()-3*86400});print(u.due())")" = False ]'
+ok "weekly: due 8 days after a check" '[ "$(py "import time;u._put({\"checked\":time.time()-8*86400});print(u.due())")" = True ]'
 echo "update: pass $P fail $F"; [ $F = 0 ]

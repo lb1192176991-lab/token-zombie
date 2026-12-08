@@ -23,7 +23,7 @@ TZ does not delete this data on a schedule. Delete the folders above to remove i
 
 ## When TZ uses the network
 
-- **Daily tool check (off by default).** Only if you turn it on: Once a day, at the start of a session, TZ asks GitHub for newer versions of the tools listed in `catalog/tools.json`, and may download a copy of a newer version to compare it. GitHub sees your IP address and which repositories are requested. TZ does not put your chats or code in these requests. To turn it on, put `{"features": {"tool_update": 1}}` in `~/.claude/token-zombie/config.json` (merge it with your existing settings), or set `TZ_FEAT_TOOL_UPDATE=1`. Downloaded copies are deleted after the check.
+- **Weekly tool check (off by default).** Only if you turn it on: once a week, at the start of a session, TZ asks GitHub for newer versions of the tools listed in `catalog/tools.json`, and may download a copy of a newer version to compare it. GitHub sees your IP address and which repositories are requested. TZ does not put your chats or code in these requests. To turn it on, put `{"features": {"tool_update": 1}}` in `~/.claude/token-zombie/config.json` (merge it with your existing settings), or set `TZ_FEAT_TOOL_UPDATE=1`. Downloaded copies are deleted after the check.
 - **GitHub commands.** Some commands and checks use your own `git` or `gh` login, for example to search repositories, read a licence or read a CI result.
 - **`tz web fetch`** requests the address you give it.
 - **Workers and agent runs.** If you run a worker or an agent command, your prompt and the context it needs go to the tool or address you chose (for example `claude`, `codex`, `gemini` or your own HTTP endpoint). That provider's terms and privacy policy apply.
