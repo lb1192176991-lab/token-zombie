@@ -20,7 +20,7 @@ def _sp(cwd):
 
 def _load(cwd):
     try:
-        return json.load(open(_sp(cwd)))
+        return json.load(open(_sp(cwd), encoding='utf-8'))
     except (OSError, ValueError):
         return {}
 
@@ -108,7 +108,7 @@ def detect_test(cwd):
     j = lambda *x: os.path.join(cwd, *x)
     if os.path.isfile(j('tests', 'run_all.sh')):
         return 'bash tests/run_all.sh'
-    if os.path.isfile(j('package.json')) and '"test"' in open(j('package.json')).read():
+    if os.path.isfile(j('package.json')) and '"test"' in open(j('package.json'), encoding='utf-8').read():
         return 'npm test'
     if os.path.isdir(j('tests')) or os.path.isfile(j('pytest.ini')):
         return 'python3 -m pytest -q'
@@ -159,7 +159,7 @@ def ctx_mark(cwd, pct):
         return None
     mp = os.path.join(H.hdir(cwd), '.ctx-marks.json')
     try:
-        done = set(json.load(open(mp)))
+        done = set(json.load(open(mp, encoding='utf-8')))
     except (OSError, ValueError):
         done = set()
     if pct < MARKS[0]:
@@ -175,7 +175,7 @@ def ctx_mark(cwd, pct):
     elif not H.checkpoint(cwd) and _load(cwd):
         save(cwd, reason=f'ctx {top}%')
     os.makedirs(H.hdir(cwd), exist_ok=True)
-    json.dump(sorted(done | set(hit)), open(mp, 'w'))
+    json.dump(sorted(done | set(hit)), open(mp, 'w', encoding='utf-8'))
     return top
 
 

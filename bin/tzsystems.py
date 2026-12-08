@@ -27,7 +27,7 @@ def build(sid=None, now=None):
     ec = _j('econ.json', {}).get('now')
     caps = collections.Counter()
     try:
-        for l in open(os.path.join(STATE, 'caps.jsonl')).read().splitlines()[-500:]:
+        for l in open(os.path.join(STATE, 'caps.jsonl'), encoding='utf-8').read().splitlines()[-500:]:
             caps[json.loads(l).get('act', '?')] += 1
     except (OSError, ValueError):
         pass
@@ -74,7 +74,7 @@ def build(sid=None, now=None):
     out = {'ts': int(now), 'session': sid, 'systems': sy}
     try:
         os.makedirs(STATE, exist_ok=True)
-        open(os.path.join(STATE, 'systems.json.tmp'), 'w').write(json.dumps(out))
+        open(os.path.join(STATE, 'systems.json.tmp'), 'w', encoding='utf-8').write(json.dumps(out))
         os.replace(os.path.join(STATE, 'systems.json.tmp'), os.path.join(STATE, 'systems.json'))
     except OSError:
         pass

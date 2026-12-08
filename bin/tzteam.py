@@ -28,7 +28,7 @@ def _write(path, data):
     """Atomic JSON write."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = '%s.%d.tmp' % (path, os.getpid())
-    with open(tmp, 'w') as h:
+    with open(tmp, 'w', encoding='utf-8') as h:
         json.dump(data, h)
     os.replace(tmp, path)
 
@@ -54,7 +54,7 @@ def load(rid):
         rid = max(have, key=lambda x: os.path.getmtime(os.path.join(d, x, 'state.json')))
     p = os.path.join(run_dir(rid), 'state.json')
     try:
-        with open(p) as h:
+        with open(p, encoding='utf-8') as h:
             s = json.load(h)
         if s['rid'] != rid or s['phase'] not in ALLOWED or not isinstance(s['tasks'], list):
             raise KeyError('state')
@@ -134,7 +134,7 @@ def publish(rid, task, seq, payload):
 def _read_ck(path):
     """Parsed checkpoint, or None when malformed or its payload hash does not match."""
     try:
-        with open(path) as h:
+        with open(path, encoding='utf-8') as h:
             c = json.load(h)
         ok = c['schema'] == 1 and isinstance(c['seq'], int) and c['seq'] > 0 and c['sha'] == _sha(_canon(c['payload']))
         return c if ok and os.path.basename(path) == '%d.json' % c['seq'] and {'task', 'version', 'token'} <= set(c) else None
@@ -235,7 +235,7 @@ def recover(s, live=liveness, now=time.time):
 def hold(rid):
     """Exclusive per-run OS lock (freed by the kernel when the holder dies). None when another process drives the run."""
     os.makedirs(run_dir(rid), exist_ok=True)
-    h = open(os.path.join(run_dir(rid), 'lock'), 'a+')
+    h = open(os.path.join(run_dir(rid), 'lock'), 'a+', encoding='utf-8')
     try:
         if os.name == 'nt':
             import msvcrt
@@ -376,7 +376,7 @@ PROMPTS = {
 def _cancelled(s, flag):
     """Record a requested cancel in the state."""
     try:
-        with open(flag) as h:
+        with open(flag, encoding='utf-8') as h:
             s['preserve'] = bool(json.load(h).get('preserve', True))
     except (OSError, ValueError, AttributeError):
         s['preserve'] = True

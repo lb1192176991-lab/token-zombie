@@ -17,7 +17,7 @@ MAX_SNAP = 200 * 1024 * 1024
 
 def _read(p):
     try:
-        with open(p, errors='replace') as f:
+        with open(p, errors='replace', encoding='utf-8') as f:
             return f.read()
     except OSError:
         return None
@@ -89,7 +89,7 @@ def log_rank(path):
             a['cost'] += chars // 4 * n
         del live[:]
 
-    with open(path, errors='replace') as f:
+    with open(path, errors='replace', encoding='utf-8') as f:
         for ln in f:
             try:
                 d = json.loads(ln)
@@ -289,7 +289,7 @@ def start(cwd, sid, cmd, allow_red=False, timeout=600):
     os.makedirs(d, mode=0o700)
     try:
         files = {f: _capture(root, f, d, 'b%d' % i) for i, f in enumerate(dirty)}
-        with open(os.path.join(d, 'meta.json'), 'w') as f:
+        with open(os.path.join(d, 'meta.json'), 'w', encoding='utf-8') as f:
             json.dump(dict(root=root, head=head, cmd=cmd, timeout=timeout, base=base, files=files), f)
     except BaseException:
         shutil.rmtree(d, ignore_errors=True)
@@ -323,7 +323,7 @@ def restore(cwd, sid):
             continue  # a directory or nested repo now sits there: leave it (its new files are listed on their own)
         saved[rel] = cur
         todo.append((rel, e, store))
-    with open(os.path.join(drop, 'meta.json'), 'w') as f:
+    with open(os.path.join(drop, 'meta.json'), 'w', encoding='utf-8') as f:
         json.dump(saved, f)
     # removals first (deepest first), so a path that turned from file into directory can come back
     for rel, e, store in sorted(todo, key=lambda t: (t[1]['kind'] != 'absent', -t[0].count('/') if t[1]['kind'] == 'absent' else 0)):

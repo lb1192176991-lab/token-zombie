@@ -75,7 +75,7 @@ try:  # host-measured cost for the panel; never breaks the statusline
         hd = os.path.expanduser('~/.claude/token-zombie'); os.makedirs(hd, exist_ok=True)
         hf = os.path.join(hd, 'host.json'); tmp = hf + '.tmp%d' % os.getpid()
         json.dump({'session': data.get('session_id'), 'cost_usd': c['total_cost_usd'], 'duration_ms': c.get('total_duration_ms'),
-                   'api_duration_ms': c.get('total_api_duration_ms'), 'ts': int(time.time())}, open(tmp, 'w'))
+                   'api_duration_ms': c.get('total_api_duration_ms'), 'ts': int(time.time())}, open(tmp, 'w', encoding='utf-8'))
         os.replace(tmp, hf)
 except Exception:
     pass
@@ -93,7 +93,7 @@ if report:
     from tzlib import cfg
     home = os.path.expanduser('~/.claude')
     try:
-        st = json.load(open(f'{home}/settings.json'))
+        st = json.load(open(f'{home}/settings.json', encoding='utf-8'))
     except Exception:
         st = {}
     print('ACTUAL (from chat log usage, measured)')
@@ -130,7 +130,7 @@ if report:
 
 prev = ''
 try:
-    cmd = json.load(open(CONF)).get('prev_statusline')
+    cmd = json.load(open(CONF, encoding='utf-8')).get('prev_statusline')
     if cmd:
         prev = subprocess.run(cmd, shell=True, input=raw, capture_output=True, text=True, timeout=3).stdout.strip()
 except Exception:
@@ -142,7 +142,7 @@ rl = data.get('rate_limits') or {}
 try:  # keep the last plan-limit reading for the prompt hook (tzsession.limit_line); statusline is the only place Claude Code passes it
     if rl:
         import json as _j; _d = os.path.expanduser('~/.claude/token-zombie'); os.makedirs(_d, exist_ok=True)
-        open(os.path.join(_d, 'ratelimits.json'), 'w').write(_j.dumps(dict(rl, _ts=time.time())))
+        open(os.path.join(_d, 'ratelimits.json'), 'w', encoding='utf-8').write(_j.dumps(dict(rl, _ts=time.time())))
 except Exception:
     pass
 from tzlib import cfg

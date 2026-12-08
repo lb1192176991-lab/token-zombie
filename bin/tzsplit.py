@@ -110,7 +110,7 @@ def speed(args):
         p = os.path.expanduser('~/.claude/token-zombie/config.json')
         conf, old = {}, None
         if os.path.exists(p):
-            old = open(p).read()
+            old = open(p, encoding='utf-8').read()
             try:
                 conf = json.loads(old)
             except ValueError:
@@ -120,9 +120,9 @@ def speed(args):
             return 1
         os.makedirs(os.path.dirname(p), exist_ok=True)
         if old is not None:
-            open(f'{p}.bak-speed-{time.strftime("%Y%m%d-%H%M%S")}', 'w').write(old)
+            open(f'{p}.bak-speed-{time.strftime("%Y%m%d-%H%M%S")}', 'w', encoding='utf-8').write(old)
         conf.setdefault('features', {})['ship_fast'] = op == 'on'
-        json.dump(conf, open(p + '.tmp', 'w'), indent=2)
+        json.dump(conf, open(p + '.tmp', 'w', encoding='utf-8'), indent=2)
         os.replace(p + '.tmp', p)
         _conf['features'] = conf['features']
     print(speed_line())
@@ -148,7 +148,7 @@ def lock(op, name, ttl=1800):
     held = None
     if os.path.isdir(p):
         try:
-            held = json.load(open(meta))
+            held = json.load(open(meta, encoding='utf-8'))
         except (OSError, ValueError):
             held = {'ts': os.path.getmtime(p)}
         if time.time() - held.get('ts', 0) > ttl:
@@ -168,7 +168,7 @@ def lock(op, name, ttl=1800):
             os.mkdir(p)
         except FileExistsError:
             return 1, f'{name}: busy (held {int(time.time() - held["ts"])}s); wait or release if the holder is gone'
-        json.dump({'ts': time.time(), 'pid': os.getppid()}, open(meta, 'w'))
+        json.dump({'ts': time.time(), 'pid': os.getppid()}, open(meta, 'w', encoding='utf-8'))
         return 0, f'{name}: acquired (stale after {ttl}s); release: tz lock release {name}'
     return 2, 'usage: tz lock acquire|release|status NAME [--ttl S]'
 
@@ -239,7 +239,7 @@ def hsize(root):
     hd = os.path.join(root, 'handoffs')
     bad, days = [], set()
     for f in sorted(glob.glob(os.path.join(hd, '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.md'))):
-        n = sum(1 for _ in open(f, errors='replace'))
+        n = sum(1 for _ in open(f, errors='replace', encoding='utf-8'))
         days.add(os.path.basename(f)[:10])
         if n > 30:
             bad.append((os.path.relpath(f, root), n))
@@ -248,7 +248,7 @@ def hsize(root):
         p = os.path.join(root, name)
         if os.path.exists(p):
             top = 0
-            for ln in open(p, errors='replace'):
+            for ln in open(p, errors='replace', encoding='utf-8'):
                 if ln.strip() == '---':
                     break
                 top += 1

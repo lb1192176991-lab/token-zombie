@@ -41,7 +41,7 @@ def static_risk(path):
 def scan(root):
     f = []
     hp = os.path.join(root, 'hooks', 'hooks.json')
-    try: hooks = json.load(open(hp))
+    try: hooks = json.load(open(hp, encoding='utf-8'))
     except (OSError, ValueError): return [{'kind': 'error', 'msg': 'cannot read hooks/hooks.json'}]
     for ev, cmd in commands(hooks):
         if outside_root(cmd): f.append({'kind': 'outside-root', 'event': ev, 'cmd': cmd, 'msg': "'../' path in hook command (rejected by Claude Code 2.1.335+)"})

@@ -18,7 +18,7 @@ def path():
 def _load():
     """Merge the user override into PRICES / CACHE in place; bad or missing JSON is ignored."""
     try:
-        with open(path()) as f:
+        with open(path(), encoding='utf-8') as f:
             d = json.load(f)
         if not isinstance(d, dict):
             return

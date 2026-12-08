@@ -69,7 +69,7 @@ def current(cwd):
         ('blocked', lambda t: t['status'] == 'blocked' or t['status'] == 'pending' and t['id'] not in rd),
         ('pending', lambda t: t['status'] == 'pending' and t['id'] in rd))}
     try:
-        h = json.load(open(tzhandoff.newest_task(cwd) or ''))
+        h = json.load(open(tzhandoff.newest_task(cwd) or '', encoding='utf-8'))
     except (OSError, ValueError):
         h = {}
     snap = tzhandoff.snapshot(cwd)
@@ -185,7 +185,7 @@ def on_prompt(data, growth=None):
     if not fired:
         return ''
     os.makedirs(STATE, exist_ok=True)
-    open(mark, 'w').write(str(int(time.time())))
+    open(mark, 'w', encoding='utf-8').write(str(int(time.time())))
     return 'TOKEN ZOMBIE: ' + txt.split('\n', 1)[1] + '\nTell the owner the manual step at the next safe point.'
 
 
@@ -443,7 +443,7 @@ def _churn_rw(s, fn):
         st.setdefault(k, {})
     out = fn(st)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p + '.tmp', 'w').write(json.dumps(st))
+    open(p + '.tmp', 'w', encoding='utf-8').write(json.dumps(st))
     os.replace(p + '.tmp', p)
     return out
 
@@ -478,7 +478,7 @@ def _pub_code(sid, c):
     from tzopt import STATE
     try:
         p = os.path.join(STATE, 'coding.json')
-        open(p + '.tmp', 'w').write(json.dumps({'ts': int(time.time()), 'sid': sid, **{k: c.get(k) for k in ('edits', 'runs', 'last', 'unt')}}))
+        open(p + '.tmp', 'w', encoding='utf-8').write(json.dumps({'ts': int(time.time()), 'sid': sid, **{k: c.get(k) for k in ('edits', 'runs', 'last', 'unt')}}))
         os.replace(p + '.tmp', p)
     except OSError:
         pass
@@ -590,7 +590,7 @@ def _base(data):
     """Startup size of this chat [measured, cached by tz-guard]; a fresh chat pays it again. None if unknown."""
     from tzopt import STATE
     try:
-        return int(open(os.path.join(STATE, f"base-{data.get('session_id', 'x')}")).read())
+        return int(open(os.path.join(STATE, f"base-{data.get('session_id', 'x')}"), encoding='utf-8').read())
     except (OSError, ValueError):
         return None
 
@@ -764,7 +764,7 @@ def econ_track(path, m, e, now):
                              **{x: round(e[10][x][1], 4) for x in ('continue', 'compact', 'fresh')}, 'basis': 'EST API-equivalent'}}
     try:
         os.makedirs(STATE, exist_ok=True)
-        open(p + '.tmp', 'w').write(json.dumps(st))
+        open(p + '.tmp', 'w', encoding='utf-8').write(json.dumps(st))
         os.replace(p + '.tmp', p)
     except OSError:
         pass
@@ -837,7 +837,7 @@ def _claims_rw(fn):
     c = c if isinstance(c, dict) else {}
     out = fn(c)
     os.makedirs(STATE, exist_ok=True)
-    open(p + '.tmp', 'w').write(json.dumps(c))
+    open(p + '.tmp', 'w', encoding='utf-8').write(json.dumps(c))
     os.replace(p + '.tmp', p)
     return out
 

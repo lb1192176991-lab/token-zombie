@@ -290,5 +290,5 @@ if __name__ == '__main__':  # python3 bin/tzzombie.py assets/  -> writes zombie-
     out = sys.argv[1] if len(sys.argv) > 1 else 'assets'
     os.makedirs(out, exist_ok=True)
     for v in VSTATES:
-        open(os.path.join(out, f'zombie-{v}.svg'), 'w').write(svg_file(v))
-    open(os.path.join(out, 'zombie-claw.svg'), 'w').write(claw_file())
+        open(os.path.join(out, f'zombie-{v}.svg'), 'w', encoding='utf-8').write(svg_file(v))
+    open(os.path.join(out, 'zombie-claw.svg'), 'w', encoding='utf-8').write(claw_file())

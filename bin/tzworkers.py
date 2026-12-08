@@ -36,7 +36,7 @@ def _mark(name):
     """Best-effort marker file in STATE/pg; bookkeeping must never break a worker call."""
     try:
         os.makedirs(os.path.join(STATE, 'pg'), exist_ok=True)
-        open(os.path.join(STATE, 'pg', name), 'w').close()
+        open(os.path.join(STATE, 'pg', name), 'w', encoding='utf-8').close()
     except OSError:
         pass
 
@@ -99,14 +99,14 @@ def path():
 
 def load():
     try:
-        return json.load(open(path()))
+        return json.load(open(path(), encoding='utf-8'))
     except Exception:
         return {}
 
 
 def save(w):
     os.makedirs(STATE, exist_ok=True)
-    json.dump(w, open(path(), 'w'), indent=1)
+    json.dump(w, open(path(), 'w', encoding='utf-8'), indent=1)
 
 
 def detect():
@@ -157,7 +157,7 @@ def apply_files(text, cwd):
     for rel, body in blocks:
         dst = os.path.join(root, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        open(dst, 'w').write(body)
+        open(dst, 'w', encoding='utf-8').write(body)
     return None
 
 

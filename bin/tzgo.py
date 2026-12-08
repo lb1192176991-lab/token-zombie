@@ -12,7 +12,7 @@ def check(cfg=None):
     if not os.path.exists(p):
         return 'missing', p
     try:
-        s = json.load(open(p))
+        s = json.load(open(p, encoding='utf-8'))
     except (OSError, ValueError):
         return 'broken', p
     if not isinstance(s, dict):

@@ -6,4 +6,4 @@ Every number carries a label: MEASURED (real file or host event), EST (estimate/
 - 5h/7d plan limits and reset times: shown only when Claude Code passes `rate_limits`; otherwise "not provided".
 - Agent time: MEASURED turn durations; subagent cost tracking is not built.
 - MCP/plugin tool-schema cost: UNKNOWN. Skill descriptions: chars/4 per chat (EST).
-- Per-day tokens by model: `python3 "${CLAUDE_PLUGIN_ROOT}/bin/tz-status.py" --history [days]`.
+- Per-day tokens by model: `sh "${CLAUDE_PLUGIN_ROOT}/bin/tzpy" "${CLAUDE_PLUGIN_ROOT}/bin/tz-status.py" --history [days]`.

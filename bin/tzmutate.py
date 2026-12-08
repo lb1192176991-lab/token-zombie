@@ -26,7 +26,7 @@ def main(argv):
         return 2
     f, cmd = argv[0], argv[argv.index('--test') + 1]
     mx = int(argv[argv.index('--max') + 1]) if '--max' in argv else 5
-    orig = open(f).read()
+    orig = open(f, encoding='utf-8').read()
     if subprocess.run(cmd, shell=True, capture_output=True).returncode:
         print('NOT RUN: the test already fails without any change')
         return 2
@@ -38,13 +38,13 @@ def main(argv):
         for n, a, b in picks:
             lines = orig.split('\n')
             lines[n] = lines[n].replace(a, b, 1)
-            open(f, 'w').write('\n'.join(lines))
+            open(f, 'w', encoding='utf-8').write('\n'.join(lines))
             r = subprocess.run(cmd, shell=True, capture_output=True)
             hit = r.returncode != 0
             caught += hit
             print(f"line {n + 1}: '{a.strip()}' -> '{b.strip()}': {'caught' if hit else 'MISSED (test still passes)'}")
     finally:
-        open(f, 'w').write(orig)
+        open(f, 'w', encoding='utf-8').write(orig)
     print(f"{caught}/{len(picks)} planted bugs caught; file restored")
     return 0 if picks and caught == len(picks) else 1
 

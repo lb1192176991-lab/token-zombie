@@ -30,17 +30,17 @@ def main(args):
     conf = {}
     if os.path.exists(p):
         try:
-            conf = json.load(open(p))
+            conf = json.load(open(p, encoding='utf-8'))
         except Exception:
             conf = None
         if not isinstance(conf, dict):
             print(f'tz mode: {p} is not a JSON object; refusing to touch it', file=sys.stderr)
             return 1
-        open(f'{p}.bak-mode-{time.strftime("%Y%m%d-%H%M%S")}', 'w').write(open(p).read())
+        open(f'{p}.bak-mode-{time.strftime("%Y%m%d-%H%M%S")}', 'w', encoding='utf-8').write(open(p, encoding='utf-8').read())
     os.makedirs(os.path.dirname(p), exist_ok=True)
     conf['mode'] = m
     tmp = p + '.tmp'
-    json.dump(conf, open(tmp, 'w'), indent=2)
+    json.dump(conf, open(tmp, 'w', encoding='utf-8'), indent=2)
     os.replace(tmp, p)
     print(f'mode set to {m}')
     over = [k for k in KEYS if conf.get(k)]

@@ -55,7 +55,7 @@ def token():
         fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         os.write(fd, secrets.token_hex(16).encode())
         os.close(fd)
-    return open(p).read().strip()
+    return open(p, encoding='utf-8').read().strip()
 
 def host_ok(h, port):
     """DNS-rebinding guard: only accept Host 127.0.0.1:<port> or localhost:<port>."""

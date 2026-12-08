@@ -24,14 +24,14 @@ WANT = {'premiere-pro': r'premiere|\.prproj', 'editsutra': r'edit (my|the|this|a
 
 def _j(p, d):
     try:
-        return json.load(open(p))
+        return json.load(open(p, encoding='utf-8'))
     except Exception:
         return d
 
 
 def _w(p, v):
     tmp = p + '.tz-tmp'
-    json.dump(v, open(tmp, 'w'), indent=2)
+    json.dump(v, open(tmp, 'w', encoding='utf-8'), indent=2)
     os.replace(tmp, p)
 
 
@@ -45,7 +45,7 @@ def _backup(p):
 
 def _event(cap, act, ok, sid='', note=''):
     os.makedirs(S, exist_ok=True)
-    open(LOG, 'a').write(json.dumps({'t': int(time.time()), 'cap': cap, 'act': act, 'ok': ok, 'sid': sid, 'note': note}) + '\n')
+    open(LOG, 'a', encoding='utf-8').write(json.dumps({'t': int(time.time()), 'cap': cap, 'act': act, 'ok': ok, 'sid': sid, 'note': note}) + '\n')
 
 
 def kind(name):
@@ -122,7 +122,7 @@ def set_(name, on, sid=''):
 
 def events(since=0):
     out = []
-    for line in open(LOG) if os.path.exists(LOG) else []:
+    for line in open(LOG, encoding='utf-8') if os.path.exists(LOG) else []:
         try:
             e = json.loads(line)
         except Exception:

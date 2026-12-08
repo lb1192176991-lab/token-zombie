@@ -47,7 +47,7 @@ def _file(name):
 def load():
     """Per-run restart history {run: {seen, restarts, failed}}; unreadable -> empty (nothing is restarted unseen)."""
     try:
-        d = json.load(open(_file('backoff.json')))
+        d = json.load(open(_file('backoff.json'), encoding='utf-8'))
         return {k: v for k, v in d.items() if isinstance(v, dict) and isinstance(v.get('restarts'), list)}
     except Exception:
         return {}
@@ -55,7 +55,7 @@ def load():
 
 def _save(st):
     f = _file('backoff.json')
-    json.dump(st, open(f + '.tmp', 'w'), indent=1)
+    json.dump(st, open(f + '.tmp', 'w', encoding='utf-8'), indent=1)
     os.replace(f + '.tmp', f)
 
 
@@ -85,7 +85,7 @@ def runs():
             continue
         try:
             f = os.path.join(d, x)
-            cp = json.load(open(f))
+            cp = json.load(open(f, encoding='utf-8'))
             if isinstance(cp['meta'], dict) and isinstance(cp['rows'], list):
                 yield x[:-5], cp, os.path.getmtime(f)
         except Exception:
@@ -123,7 +123,7 @@ def running(cp):
 def spawn(rid, cwd):
     """Detached `tz agent --resume RID`; output goes to <run>.restart.log."""
     kw = {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt' else {'start_new_session': True}
-    with open(os.path.join(_file('agent'), rid + '.restart.log'), 'a') as log:
+    with open(os.path.join(_file('agent'), rid + '.restart.log'), 'a', encoding='utf-8') as log:
         _kids.append(subprocess.Popen([sys.executable, os.path.abspath(tzagent.__file__), '--resume', rid], cwd=cwd,
                                       stdin=subprocess.DEVNULL, stdout=log, stderr=log, **kw))
 

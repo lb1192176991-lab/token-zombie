@@ -41,7 +41,7 @@ def main(a):
         print(d.detect_file_type(p), "compress" if d.should_compress(p) else "keep-verbatim")
         return 0
     if a[0] == "rules":
-        print((ROOT / "caveman" / "SKILL.md").read_text())
+        print((ROOT / "caveman" / "SKILL.md").read_text(encoding="utf-8"))
         return 0
     print(__doc__)
     return 2

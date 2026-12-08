@@ -56,19 +56,19 @@ def _locked(state, fn):
     from tzlive import xlock
     os.makedirs(state, exist_ok=True)
     p = os.path.join(state, 'worktrees.json')
-    with open(p + '.lock', 'w') as lk:
+    with open(p + '.lock', 'w', encoding='utf-8') as lk:
         xlock(lk)
         m = {}
         if os.path.exists(p):
             try:
-                m = json.load(open(p))
+                m = json.load(open(p, encoding='utf-8'))
             except ValueError:
                 return False, f'{p} is not valid JSON; fix or move it first (nothing changed)'
         before = json.dumps(m, sort_keys=True)
         r = fn(m)
         if json.dumps(m, sort_keys=True) != before:
             tmp = p + '.tmp'
-            with open(tmp, 'w') as f:
+            with open(tmp, 'w', encoding='utf-8') as f:
                 json.dump(m, f, indent=1)
             os.replace(tmp, p)
         return r

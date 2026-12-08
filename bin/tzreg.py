@@ -16,7 +16,7 @@ def path():
 
 def load():
     try:
-        return json.load(open(path()))
+        return json.load(open(path(), encoding='utf-8'))
     except Exception:
         return {}
 
@@ -24,7 +24,7 @@ def load():
 def license_of(d):
     for f in sorted(os.listdir(d)):
         if f.upper().startswith(('LICENSE', 'COPYING')):
-            t = open(os.path.join(d, f), errors='ignore').read(4000)
+            t = open(os.path.join(d, f), errors='ignore', encoding='utf-8').read(4000)
             return next((n for n, rx in LIC if re.search(rx, t)), 'UNKNOWN-license-text')
     return 'NONE'
 
@@ -34,7 +34,7 @@ def deps(d):
     p = os.path.join(d, 'package.json')
     if os.path.isfile(p):
         try:
-            j = json.load(open(p))
+            j = json.load(open(p, encoding='utf-8'))
             for sec in ('dependencies', 'devDependencies'):
                 for k, v in (j.get(sec) or {}).items():
                     if re.match(r'^[\^~*>]|latest|^$', v) or v.startswith('git'):
@@ -43,7 +43,7 @@ def deps(d):
             out.append('package.json unreadable')
     p = os.path.join(d, 'requirements.txt')
     if os.path.isfile(p):
-        out += [f'unpinned {l.strip()}' for l in open(p, errors='ignore') if l.strip() and not l.startswith('#') and '==' not in l]
+        out += [f'unpinned {l.strip()}' for l in open(p, errors='ignore', encoding='utf-8') if l.strip() and not l.startswith('#') and '==' not in l]
     return out
 
 
@@ -64,7 +64,7 @@ def add(src, name=None):
     pats = sorted({n for n in ('SKILL.md', 'hooks', 'package.json', 'pyproject.toml', 'Dockerfile', 'AGENTS.md') if os.path.exists(os.path.join(src, n))})
     reg[key] = dict(repo=key, dir=src, commit=commit(src), license=license_of(src), grade=grade, findings=v.stdout.strip().splitlines()[:20],
                     deps=deps(src), patterns=pats, added=time.strftime('%Y-%m-%d'), duplicate_of_prior=dup)
-    json.dump(reg, open(path(), 'w'), indent=1)
+    json.dump(reg, open(path(), 'w', encoding='utf-8'), indent=1)
     return reg[key]
 
 

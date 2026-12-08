@@ -3,6 +3,9 @@
 # tz: one CLI over the token-zombie modules. Shared config/state: ~/.claude/token-zombie/ (config.json, env TZ_<KEY>).
 # Old scripts (tz-guard.py, tz-status.py, tz-start.py, tz-compact.py, tz-vet.sh) are unchanged and still work alone.
 import os, subprocess, sys
+os.environ.setdefault('PYTHONUTF8', '1')  # child scripts: UTF-8, not the Windows code page
+for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252: non-ASCII output would crash
+    if hasattr(_s, 'reconfigure') and (_s.encoding or '').lower().replace('-', '') != 'utf8': _s.reconfigure(encoding='utf-8', errors='replace')
 D = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, D)
 

@@ -31,11 +31,11 @@ if not yes and input('Apply? [y/N] ').strip().lower() not in ('y', 'yes'):
 
 s = {}
 if os.path.exists(p):
-    s = json.load(open(p))  # a broken file raises: we never overwrite what we cannot read
+    s = json.load(open(p, encoding='utf-8'))  # a broken file raises: we never overwrite what we cannot read
     shutil.copy2(p, f"{p}.bak-tz-compact-{time.strftime('%Y%m%d-%H%M%S')}")
 s.setdefault('env', {}).update(want)
 tmp = p + '.tz-tmp'
-json.dump(s, open(tmp, 'w'), indent=2)
-json.load(open(tmp))  # read-back check before swapping in
+json.dump(s, open(tmp, 'w', encoding='utf-8'), indent=2)
+json.load(open(tmp, encoding='utf-8'))  # read-back check before swapping in
 os.replace(tmp, p)
 print('done. Open a new chat for it to take effect.')

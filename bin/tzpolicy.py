@@ -64,7 +64,7 @@ def load():
     del WARN[:]
     if mt is not None:
         try:
-            u = json.load(open(p))
+            u = json.load(open(p, encoding='utf-8'))
             if not isinstance(u, dict):
                 raise ValueError('top level must be an object')
             _merge(pol, u)
@@ -157,7 +157,7 @@ def evaluate(event, state=None, pol=None):
     if r and tool == 'Bash' and ti.get('command') and not re.search(r'\||--stat|--oneline|\brtk\b|-n\s*\d|--max-count', ti['command']):
         try:
             import tzcost
-            hot = json.load(open(os.path.join(tzcost.STATE, 'costly.json'))).get(tzcost.kind('Bash', ti))
+            hot = json.load(open(os.path.join(tzcost.STATE, 'costly.json'), encoding='utf-8')).get(tzcost.kind('Bash', ti))
         except Exception:
             hot = None
         if hot:
@@ -221,14 +221,14 @@ def hook_advice(data):
         st = {}
         if tool != 'Bash':
             try:
-                st = json.load(open(sp))
+                st = json.load(open(sp, encoding='utf-8'))
             except (OSError, ValueError):
                 st = {}
         al = evaluate(data, st)
         if tool != 'Bash':
             update(data, st)
             os.makedirs(os.path.dirname(sp), exist_ok=True)
-            json.dump(st, open(sp, 'w'))
+            json.dump(st, open(sp, 'w', encoding='utf-8'))
         if not al:
             return ''
         return '\n'.join('TOKEN ZOMBIE policy (advice, not a block) [%s]: %s' % (a['id'], a['message']) for a in al)
@@ -246,7 +246,7 @@ def main(argv):
         return 0
     if cmd == 'check' and len(a) > 1:
         try:
-            ev = json.load(open(a[1]))
+            ev = json.load(open(a[1], encoding='utf-8'))
         except Exception as e:
             print('bad event file: %s' % e, file=sys.stderr)
             return 2
@@ -265,7 +265,7 @@ def main(argv):
             print('exists: ' + p)
             return 0
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        json.dump(DEFAULT, open(p, 'w'), indent=2)
+        json.dump(DEFAULT, open(p, 'w', encoding='utf-8'), indent=2)
         print('wrote ' + p)
         return 0
     print('usage: tz policy show|check EVENT.json|init', file=sys.stderr)

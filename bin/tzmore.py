@@ -44,7 +44,7 @@ def overlap(files):
     """files: agent transcript paths -> {file_path: [agent names]} for files edited by 2+ agents."""
     seen = {}
     for p in files:
-        for ln in open(p, errors='replace'):
+        for ln in open(p, errors='replace', encoding='utf-8'):
             try:
                 c = (json.loads(ln).get('message') or {}).get('content')
             except Exception:
@@ -62,7 +62,7 @@ def skills_outcome(files):
     agg = {}
     for p in files:
         sk = set()
-        for ln in open(p, errors='replace'):
+        for ln in open(p, errors='replace', encoding='utf-8'):
             if '"Skill"' in ln:
                 sk |= set(re.findall(r'"skill"\s*:\s*"([^"]+)"', ln))
         if sk:
@@ -118,19 +118,19 @@ def doctor():
     r = []
     r.append(('OK' if os.path.isfile(os.path.join(st, 'tz.db')) else 'WARN', 'tz.db ledger ' + ('present' if os.path.isfile(os.path.join(st, 'tz.db')) else 'missing (no savings recorded yet)')))
     try:
-        led = json.load(open(os.path.join(st, 'ledger.json')))
+        led = json.load(open(os.path.join(st, 'ledger.json'), encoding='utf-8'))
         l, v, s = reconcile(led, os.path.join(st, 'tz.db'))
         r.append(('OK' if s in ('AGREE', 'EMPTY') else 'WARN', f'savings records: {s} (ledger {l:,} vs vault {v if v is None else format(v, ",")} tok)'))
     except Exception:
         r.append(('WARN', 'ledger.json unreadable or missing'))
     sj = os.path.expanduser('~/.claude/settings.json')
     try:
-        hk = json.load(open(sj)).get('hooks', {})
+        hk = json.load(open(sj, encoding='utf-8')).get('hooks', {})
         n = sum(1 for k in hk for g in hk[k] for h in g.get('hooks', []) if 'tz' in h.get('command', '') or 'token-zombie' in h.get('command', ''))
         r.append(('OK' if n else 'WARN', f'{n} TZ hook(s) registered in settings.json' + ('' if n else ' (plugin-delivered hooks are not checked here; else run install.sh)')))
     except Exception:
         r.append(('WARN', 'settings.json unreadable'))
-    r.append(('OK' if os.path.isfile('CLAUDE.md') and 'TZ-MODEL-RULES' in open('CLAUDE.md', errors='ignore').read() else 'INFO', 'model rules block in CLAUDE.md: ' + ('yes' if os.path.isfile('CLAUDE.md') and 'TZ-MODEL-RULES' in open('CLAUDE.md', errors='ignore').read() else 'no (tz route --write --yes)')))
+    r.append(('OK' if os.path.isfile('CLAUDE.md') and 'TZ-MODEL-RULES' in open('CLAUDE.md', errors='ignore', encoding='utf-8').read() else 'INFO', 'model rules block in CLAUDE.md: ' + ('yes' if os.path.isfile('CLAUDE.md') and 'TZ-MODEL-RULES' in open('CLAUDE.md', errors='ignore', encoding='utf-8').read() else 'no (tz route --write --yes)')))
     return r
 
 
@@ -176,16 +176,16 @@ def _own(state, fn):
     from tzlive import xlock
     os.makedirs(state, exist_ok=True)
     p = os.path.join(state, 'worktrees.json')
-    with open(p + '.lock', 'w') as lk:
+    with open(p + '.lock', 'w', encoding='utf-8') as lk:
         xlock(lk)
         try:
-            m = json.load(open(p))
+            m = json.load(open(p, encoding='utf-8'))
         except Exception:
             m = {}
         for k in [k for k, v in m.items() if v.get('path') and not os.path.isdir(v['path'])]:
             del m[k]  # worktree gone outside TZ: the task is no longer live, its files are free
         r = fn(m)
-        tmp = p + '.tmp'; json.dump(m, open(tmp, 'w'), indent=1); os.replace(tmp, p)
+        tmp = p + '.tmp'; json.dump(m, open(tmp, 'w', encoding='utf-8'), indent=1); os.replace(tmp, p)
         return r
 
 
@@ -259,7 +259,7 @@ def main(argv):
     db = os.path.join(state, 'tz.db')
     if c == 'reconcile':
         try:
-            led = json.load(open(os.path.join(state, 'ledger.json')))
+            led = json.load(open(os.path.join(state, 'ledger.json'), encoding='utf-8'))
         except Exception:
             led = []
         l, v, st = reconcile(led, db)
@@ -277,7 +277,7 @@ def main(argv):
             pl = otlp(rec)
             if '--preview' in a:
                 print(json.dumps(pl, indent=1)); print('preview only: counters, no prompts, no paths; nothing written or sent'); return 0
-            open(a[a.index('--otlp') + 1], 'w').write(json.dumps(pl)); print('wrote OTLP/JSON locally; sending it anywhere is your step (curl to your collector)'); return 0
+            open(a[a.index('--otlp') + 1], 'w', encoding='utf-8').write(json.dumps(pl)); print('wrote OTLP/JSON locally; sending it anywhere is your step (curl to your collector)'); return 0
         r = export(src, out); print(f'appended 1 record ({r["turns"]} turns, MEASURED) to {os.path.abspath(out)}; local file, nothing sent anywhere')
         return 0
     if c == 'find':

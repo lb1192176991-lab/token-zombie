@@ -23,7 +23,7 @@ def run(reads=5, size=20000, noise_lines=500, chat_tokens=100000):
     env = dict(os.environ, HOME=H)
     os.environ['HOME'] = H
     tzopt.STATE = os.path.join(H, '.claude/token-zombie')
-    f = os.path.join(P, 'big.py'); open(f, 'w').write(('x = 1  # filler line\n' * (size // 21 + 1))[:size])
+    f = os.path.join(P, 'big.py'); open(f, 'w', encoding='utf-8').write(('x = 1  # filler line\n' * (size // 21 + 1))[:size])
     subprocess.run(['git', '-C', P, 'init', '-q'], capture_output=True)
     R = {}
     # A. repeated reads of an unchanged file. baseline: all reads return the file. tz: advice text added; saving only if the model obeys.
@@ -59,7 +59,7 @@ def trial(path):
     """Real numbers from one chat log (MEASURED): tokens by kind, tool calls, repeated reads/commands."""
     import tzusage
     t = tzusage.totals(path)
-    calls = sum(l.count('"type":"tool_use"') + l.count('"type": "tool_use"') for l in open(path, errors='ignore')) if os.path.isfile(path) else 0
+    calls = sum(l.count('"type":"tool_use"') + l.count('"type": "tool_use"') for l in open(path, errors='ignore', encoding='utf-8')) if os.path.isfile(path) else 0
     a = tzopt.analyze(path)
     return dict(inp=t['inp'], out=t['out'], cr=t['cr'], cw=t['cw'], turns=t['turns'], calls=calls,
                 dup_reads=len(a['dup_reads']), dup_cmds=len(a['dup_cmds']), work=t['inp'] + t['out'] + t['cw'], all=t['inp'] + t['out'] + t['cw'] + t['cr'])
@@ -107,7 +107,7 @@ def main(argv):
     if argv and argv[0] == 'quality':
         if len(argv) < 2 or not os.path.isfile(argv[1]):
             print('usage: tz bench quality TRIALS.json  (list of {arm: control|treatment, task, tokens, passed})', file=sys.stderr); return 2
-        r = quality(json.load(open(argv[1])))
+        r = quality(json.load(open(argv[1], encoding='utf-8')))
         for arm in ('control', 'treatment'):
             v = r[arm]
             print(f"{arm:9} n {v['n']} passed {v['passed']} pass-rate {v['pass_rate']} median tokens {v['median_tokens']} tokens/passed-task {v['tokens_per_pass']} [MEASURED]")

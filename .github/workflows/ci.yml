@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: native Windows checks (PowerShell, no Git Bash, no PYTHONUTF8, before the test shim)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tests/win_native.ps1
       - name: python3 alias (Windows ships python only; TZ itself uses bin/tzpy)
         if: runner.os == 'Windows'
         run: d="$(dirname "$(command -v python)")"; [ -e "$d/python3.exe" ] || cp "$d/python.exe" "$d/python3.exe"; python3 --version
@@ -39,3 +43,16 @@ jobs:
       - run: bash tests/run_all.sh
         env:
           TZ_SUITE_VERBOSE: '1'  # print the tail of each failing test file's output
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck (errors only; dev tool, not shipped)
+        run: |
+          files=$(grep -rlE '^#!(/usr/bin/env |/bin/)(ba)?sh' bin hooks install.sh 2>/dev/null | grep -v third_party || true)
+          shellcheck --version | head -2
+          shellcheck -S error $files
+      - name: actionlint (workflow files)
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color

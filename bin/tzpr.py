@@ -33,7 +33,7 @@ def checklist(run_tests=False):
     for f in ('package.json', 'pyproject.toml', 'VERSION', 'version.txt', 'Cargo.toml'):
         fp = os.path.join(root, f)
         if os.path.isfile(fp):
-            t = open(fp, errors='ignore').read()
+            t = open(fp, errors='ignore', encoding='utf-8').read()
             m = re.search(r'"version"\s*:\s*"([^"]+)"', t) if f == 'package.json' else re.search(r'^\s*version\s*=\s*["\']([^"\']+)', t, re.M) if f.endswith('.toml') else re.match(r'\s*(\d[\w.+-]*)', t)
             if m:
                 ver = '%s %s' % (f, m.group(1)); break
@@ -45,7 +45,7 @@ def checklist(run_tests=False):
             continue
         if re.search(r'(^|/)\.env($|\.)|\.pem$|id_rsa$', f):
             bad.append(f); continue
-        if SECRET.search(open(fp, errors='ignore').read()):
+        if SECRET.search(open(fp, errors='ignore', encoding='utf-8').read()):
             bad.append(f)
     out.append(('no secrets', not bad, 'none found' if not bad else 'possible secret in ' + ', '.join(bad[:5])))
     return out

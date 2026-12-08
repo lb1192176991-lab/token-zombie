@@ -25,7 +25,7 @@ def load(cwd):
     out = {}
     for f in sorted(glob.glob(os.path.join(tdir(cwd), 'T-*.json'))):
         try:
-            t = json.load(open(f))
+            t = json.load(open(f, encoding='utf-8'))
             out[t['id']] = t
         except (OSError, ValueError, KeyError):
             pass  # corrupt file: skip, never crash a hook
@@ -39,7 +39,7 @@ def save(cwd, t, stamp=True):
     tmp = f'{p}.{os.getpid()}.tmp'  # per process: two writers must not share a temp file
     if stamp:
         t['updated'] = int(time.time())
-    json.dump(t, open(tmp, 'w'), indent=1)
+    json.dump(t, open(tmp, 'w', encoding='utf-8'), indent=1)
     os.replace(tmp, p)
 
 
@@ -159,7 +159,7 @@ def claim(cwd, tid):
             return True, ''
         except FileExistsError:
             try:
-                h = open(_lock(cwd)).read().strip()
+                h = open(_lock(cwd), encoding='utf-8').read().strip()
             except OSError:
                 continue
             if h == tid:
@@ -175,7 +175,7 @@ def claim(cwd, tid):
 
 def release(cwd, tid):
     try:
-        if open(_lock(cwd)).read().strip() == tid:
+        if open(_lock(cwd), encoding='utf-8').read().strip() == tid:
             os.unlink(_lock(cwd))
     except OSError:
         pass
@@ -347,7 +347,7 @@ def measure(cwd, transcript, home=None):
         m['verify' if TESTCMD.search(c) else 'work'] += new
     sid = os.path.basename(transcript)[:-6]
     try:
-        s = json.load(open(os.path.join(home or os.path.expanduser('~'), '.claude', 'token-zombie', f'live-{sid}.json')))
+        s = json.load(open(os.path.join(home or os.path.expanduser('~'), '.claude', 'token-zombie', f'live-{sid}.json'), encoding='utf-8'))
         m['tz_overhead'] = ET(sum(h.get('chars', 0) for h in s.get('hooks', {}).values()))
     except (OSError, ValueError):
         m['tz_overhead'] = 0

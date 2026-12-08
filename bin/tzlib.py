@@ -14,7 +14,7 @@ DEFAULTS = {'limit': 100000,    # growth past first reply: suggest fresh session
             'cache_ttl': 300,   # seconds: provider prompt-cache life; idle longer => staying re-writes the whole history
             'ctx_window': 200000}  # tokens: ESTIMATE of the model context window (logs do not state it)  # tokens: --startup warns when the median new-chat size is above this
 try:
-    _conf = json.load(open(os.path.expanduser('~/.claude/token-zombie/config.json')))
+    _conf = json.load(open(os.path.expanduser('~/.claude/token-zombie/config.json'), encoding='utf-8'))
 except Exception:
     _conf = {}
 
@@ -154,7 +154,7 @@ def skills_off(root=os.path.expanduser('~/.claude/skills-off')):
     """(count, tokens) of skill descriptions kept out of startup. Cached 10 min."""
     cache = os.path.expanduser('~/.claude/token-zombie/off-cache2.json')
     try:
-        c = json.load(open(cache))
+        c = json.load(open(cache, encoding='utf-8'))
         if os.path.getmtime(cache) > __import__('time').time() - 600:
             return c['n'], c['tok']
     except Exception:
@@ -175,7 +175,7 @@ def skills_off(root=os.path.expanduser('~/.claude/skills-off')):
     tok = chars // 4
     try:
         os.makedirs(os.path.dirname(cache), exist_ok=True)
-        json.dump({'n': n, 'tok': tok}, open(cache, 'w'))
+        json.dump({'n': n, 'tok': tok}, open(cache, 'w', encoding='utf-8'))
     except Exception:
         pass
     return n, tok
@@ -224,7 +224,7 @@ def agents_snapshot(state_dir):
     best, bt = {}, -1
     for f in glob.glob(os.path.join(state_dir, 'agents-*.json')) + [os.path.join(state_dir, 'agents.json')]:
         try:
-            v = json.load(open(f))
+            v = json.load(open(f, encoding='utf-8'))
             t = v.get('ts') if isinstance(v, dict) else None
             if isinstance(t, (int, float)) and t > bt:
                 best, bt = v, t

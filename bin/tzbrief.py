@@ -13,7 +13,7 @@ LOG = os.path.expanduser('~/.claude/token-zombie/packs-on.json')
 
 def _state(cwd):
     try:
-        return json.load(open(H.newest_task(cwd) or ''))
+        return json.load(open(H.newest_task(cwd) or '', encoding='utf-8'))
     except (OSError, ValueError, TypeError):
         return {}
 
@@ -34,7 +34,7 @@ def _test_line(st):
 
 def _packs():
     try:
-        return json.load(open(LOG))
+        return json.load(open(LOG, encoding='utf-8'))
     except (OSError, ValueError):
         return []
 
@@ -46,7 +46,7 @@ def pack(action, name):
     out = subprocess.run(['zsh', SKILLPACK, action, name], capture_output=True, text=True, timeout=60).stdout.strip()
     cur = [p for p in _packs() if p != name] + ([name] if action == 'on' else [])
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
-    json.dump(cur, open(LOG, 'w'))
+    json.dump(cur, open(LOG, 'w', encoding='utf-8'))
     return out
 
 

@@ -172,7 +172,7 @@ def up_fake(e):
     if not os.path.isdir(d):
         return None
     try:
-        v = open(os.path.join(d, '.tzver')).read().strip()
+        v = open(os.path.join(d, '.tzver'), encoding='utf-8').read().strip()
     except Exception:
         v = ''
     return {'version': v, 'commit': '', 'dir': d}
@@ -233,14 +233,14 @@ def upstream(e):
 
 def _state():
     try:
-        return json.load(open(os.path.join(home(), 'update-state.json')))
+        return json.load(open(os.path.join(home(), 'update-state.json'), encoding='utf-8'))
     except Exception:
         return {}
 
 
 def _put(s):
     os.makedirs(home(), exist_ok=True)
-    json.dump(s, open(os.path.join(home(), 'update-state.json'), 'w'), indent=1)
+    json.dump(s, open(os.path.join(home(), 'update-state.json'), 'w', encoding='utf-8'), indent=1)
 
 
 def due(now=None):
@@ -319,8 +319,8 @@ def _write_diff(e, up):
         for c in e.get('copied') or []:
             ours, theirs = os.path.join(ROOT, c['ours']), os.path.join(up.get('dir') or '', c['upstream'])
             if os.path.isfile(ours) and os.path.isfile(theirs):
-                lines += list(difflib.unified_diff(open(ours, errors='replace').read().splitlines(True), open(theirs, errors='replace').read().splitlines(True), c['ours'], c['upstream']))
-        open(p, 'w').write(''.join(lines) or 'no overlapping files to diff\n')
+                lines += list(difflib.unified_diff(open(ours, errors='replace', encoding='utf-8').read().splitlines(True), open(theirs, errors='replace', encoding='utf-8').read().splitlines(True), c['ours'], c['upstream']))
+        open(p, 'w', encoding='utf-8').write(''.join(lines) or 'no overlapping files to diff\n')
         return p
     except Exception:
         return ''
@@ -392,7 +392,7 @@ def main(argv):
         print('unknown tool'); return 2
     elif c == 'log':
         try:
-            print(''.join(open(os.path.join(home(), 'updates.log')).readlines()[-15:]) or 'empty')
+            print(''.join(open(os.path.join(home(), 'updates.log'), encoding='utf-8').readlines()[-15:]) or 'empty')
         except Exception:
             print('empty')
     elif c == 'list':

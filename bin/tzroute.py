@@ -33,7 +33,7 @@ def route(prompt, override=None):
     try:
         d = os.path.expanduser('~/.claude/token-zombie')
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'routing.jsonl'), 'a').write(json.dumps(r) + '\n')
+        open(os.path.join(d, 'routing.jsonl'), 'a', encoding='utf-8').write(json.dumps(r) + '\n')
     except OSError:
         pass
     return r
@@ -65,7 +65,7 @@ def limit_state(now=None, path=None):
     """Plan usage from the last statusline reading: (pct, 'ok|warn|stop', resets text). ('', ...) when none or older than 30 min."""
     import tzusage
     try:
-        rl = json.load(open(path or os.path.expanduser('~/.claude/token-zombie/ratelimits.json')))
+        rl = json.load(open(path or os.path.expanduser('~/.claude/token-zombie/ratelimits.json'), encoding='utf-8'))
         if (now or time.time()) - rl.get('_ts', 0) > 1800:
             return 0, 'unknown', ''
         lims = tzusage.limits(rl)

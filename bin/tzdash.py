@@ -12,7 +12,7 @@ def S():
 
 def _j(name, d):
     try:
-        v = json.load(open(os.path.join(S(), name)))
+        v = json.load(open(os.path.join(S(), name), encoding='utf-8'))
         return v if isinstance(v, type(d)) else d  # wrong-shaped file => empty, never a crash
     except Exception:
         return d
@@ -26,7 +26,7 @@ def bench_results(ev=None):
         for f in sorted(os.listdir(ev)):
             if f.endswith('.json'):
                 try:
-                    j = json.load(open(os.path.join(ev, f)))
+                    j = json.load(open(os.path.join(ev, f), encoding='utf-8'))
                 except Exception:
                     continue
                 out.append((f, j.get('total'), j.get('status', '')))
@@ -185,7 +185,7 @@ def main(argv):
     if not out:
         print('usage: tz dash --out FILE | --serve [--port N]', file=sys.stderr)
         return 2
-    open(out, 'w').write(render())
+    open(out, 'w', encoding='utf-8').write(render())
     print(f'wrote {out}')
     return 0
 

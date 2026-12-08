@@ -33,7 +33,7 @@ def state_dir():
 
 def _load(name):
     try:
-        with open(os.path.join(state_dir(), name)) as f: d = json.load(f)
+        with open(os.path.join(state_dir(), name), encoding='utf-8') as f: d = json.load(f)
         return d if isinstance(d, dict) else {}
     except Exception: return {}
 
@@ -41,7 +41,7 @@ def _load(name):
 def _save(name, d):
     try:
         p = os.path.join(state_dir(), name); t = p + '.tmp'
-        with open(t, 'w') as f: json.dump(d, f)
+        with open(t, 'w', encoding='utf-8') as f: json.dump(d, f)
         os.replace(t, p)
     except OSError: pass
 
@@ -62,7 +62,7 @@ def log(name, event, msg=''):
         p = os.path.join(state_dir(), 'auto.log')
         if os.path.exists(p) and os.path.getsize(p) > CAP_LOG:  # cap: keep the newest half
             b = open(p, 'rb').read(); open(p, 'wb').write(b[len(b) // 2:].split(b'\n', 1)[-1])
-        with open(p, 'a') as f:
+        with open(p, 'a', encoding='utf-8') as f:
             f.write('%s\t%s\t%s\t%s\n' % (time.strftime('%Y-%m-%dT%H:%M:%S'), name, event, str(msg).replace('\n', ' ')[:300]))
     except OSError: pass
 

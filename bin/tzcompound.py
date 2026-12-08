@@ -419,7 +419,7 @@ def observe(data):
                    'visible from code/tests/docs and could recur: prefer a test or lint rule, else '
                    '`tz learn capture --title T --symptom S --cause C --fix F --apply`.')
     os.makedirs(os.path.dirname(state), exist_ok=True)
-    with open(state, 'w') as f:
+    with open(state, 'w', encoding='utf-8') as f:
         json.dump(st, f)
     return msg
 

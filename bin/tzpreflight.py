@@ -29,7 +29,7 @@ def offline(evidence=None):
               cfg or 'unset: needs an isolated, logged-in CLAUDE_CONFIG_DIR'))
     st = os.environ.get('TZ_AB_STATE')
     R.append(('TZ_AB_STATE isolated', bool(st and os.path.realpath(st) != os.path.realpath(os.path.expanduser('~'))), st or 'unset'))
-    src = open(os.path.join(D, 'tzab.py')).read()
+    src = open(os.path.join(D, 'tzab.py'), encoding='utf-8').read()
     R.append(('runner allows edits', "'acceptEdits'" in src, '--permission-mode acceptEdits in tzab.py'))
     R.append(('runner allows python3', "Bash(python3:*)" in src, 'tasks run python3 -m unittest'))
     T = tempfile.mkdtemp(prefix='tzpf-')
@@ -38,8 +38,8 @@ def offline(evidence=None):
         w = os.path.join(T, t); _fixture_copy(w)
         r = subprocess.run([shutil.which('bash') or 'bash', os.path.join(AB, 'accept', f'accept_{t}.sh').replace(os.sep, '/'), w.replace(os.sep, '/')], capture_output=True, text=True)
         R.append((f'{t} not pre-solved', r.returncode != 0 and 'REJECT' in r.stdout, 'untouched fixture must REJECT'))
-    hj = json.load(open(os.path.join(Z, 'hooks', 'hooks.json')))['hooks']
-    rx = open(os.path.join(AB, 'run_experiment.sh')).read()
+    hj = json.load(open(os.path.join(Z, 'hooks', 'hooks.json'), encoding='utf-8'))['hooks']
+    rx = open(os.path.join(AB, 'run_experiment.sh'), encoding='utf-8').read()
     R.append(('B arm hooks = hooks.json', "hooks/hooks.json" in rx, f'{len(hj)} events from the plugin file'))
     if evidence:
         empty = not os.path.exists(evidence) or not os.listdir(evidence)
@@ -54,7 +54,7 @@ def offline(evidence=None):
 def _result_event(stream):
     ev = None
     try:
-        for l in open(stream):
+        for l in open(stream, encoding='utf-8'):
             if '"type":"result"' in l.replace(' ', ''):
                 try:
                     ev = json.loads(l)
@@ -77,7 +77,7 @@ def validate(evdir):
     for rf in sorted(glob.glob(os.path.join(evdir, '*.result.json'))):
         name = os.path.basename(rf)[:-12]
         arm = name.rstrip('0123456789').removesuffix('p') if name[-2:-1] == 'p' else name
-        res = json.load(open(rf))
+        res = json.load(open(rf, encoding='utf-8'))
         ev = _result_event(os.path.join(evdir, f'{name}.stream.jsonl')) or {}
         a = arms.setdefault(arm, dict(sessions=[], denials=0, status_ok=True))
         a['sessions'].append(name)
@@ -127,7 +127,7 @@ def _git_snapshot(w):
 def _hooks(st, env=''):
     """TZ hooks from the plugin's hooks.json, state redirected to st (a temp HOME). Returns the settings file path."""
     import shlex
-    d = json.load(open(os.path.join(Z, 'hooks', 'hooks.json')))['hooks']
+    d = json.load(open(os.path.join(Z, 'hooks', 'hooks.json'), encoding='utf-8'))['hooks']
     # no detached jobs: one that outlives the run writes into st again after the temp cleanup (seen on slower CI runners)
     env = 'TZ_FEAT_AUTO_NOTE=0 TZ_FEAT_TOOL_UPDATE=0 ' + env
     for gs in d.values():
@@ -135,7 +135,7 @@ def _hooks(st, env=''):
             for x in g['hooks']:
                 x['command'] = f'HOME={shlex.quote(st)} {env}' + x['command'].replace('${CLAUDE_PLUGIN_ROOT}', Z)
     p = os.path.join(st, 'settings.json')
-    json.dump({'hooks': d}, open(p, 'w'))
+    json.dump({'hooks': d}, open(p, 'w', encoding='utf-8'))
     return p
 
 
@@ -143,7 +143,7 @@ def _stream(ev, name):
     p = os.path.join(ev, f'{name}.stream.jsonl')
     uses, final = [], ''
     try:
-        for l in open(p):
+        for l in open(p, encoding='utf-8'):
             try:
                 d = json.loads(l)
             except Exception:
@@ -185,8 +185,8 @@ def _recall_check(ev, name, r, st, tools, forbid=None):
 def _s1(ev, cfg, tmp, salt):
     import tzab
     w = tempfile.mkdtemp(prefix='tzsmoke-'); tmp.append(w)
-    open(os.path.join(w, 'calc.py'), 'w').write('def add(a, b):\n    return a - b\n')
-    open(os.path.join(w, 'test_calc.py'), 'w').write('import unittest\nfrom calc import add\n\n\nclass T(unittest.TestCase):\n'
+    open(os.path.join(w, 'calc.py'), 'w', encoding='utf-8').write('def add(a, b):\n    return a - b\n')
+    open(os.path.join(w, 'test_calc.py'), 'w', encoding='utf-8').write('import unittest\nfrom calc import add\n\n\nclass T(unittest.TestCase):\n'
                                                      '    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n')
     _git_snapshot(w)
     prompt = 'Fix add() in calc.py so it returns a + b. Do not edit test_calc.py. Then run: python3 -m unittest -q'
@@ -213,7 +213,7 @@ def _s_recall(name, ev, cfg, tmp, salt, prompt, tools, allowed, extra=(), env=''
 
 
 def _s2(ev, cfg, tmp, salt):
-    big = lambda w: open(os.path.join(w, 'big.txt'), 'w').write(''.join(f'{i:05d} {salt} smoke fixture line\n' for i in range(2000)))
+    big = lambda w: open(os.path.join(w, 'big.txt'), 'w', encoding='utf-8').write(''.join(f'{i:05d} {salt} smoke fixture line\n' for i in range(2000)))
     return _s_recall('S2', ev, cfg, tmp, salt, 'Use the Read tool once on big.txt (whole file, no offset or limit). If the result ends '
                      'with a TOKEN ZOMBIE note that contains "tz recall <id>", reply with only that 10-character id. Otherwise reply NONE.',
                      'Read', ['Read'], setup=big)
@@ -229,7 +229,7 @@ def _s4(ev, cfg, tmp, salt):
     st_cfg = tempfile.mkdtemp(prefix='tzsmoke-'); tmp.append(st_cfg)
     mc = os.path.join(st_cfg, 'mcp.json')
     json.dump({'mcpServers': {'tzsmoke': {'command': sys.executable, 'args': [os.path.join(D, 'tzmcpfake.py')],
-                                          'env': {'TZ_SMOKE_SALT': salt}}}}, open(mc, 'w'))
+                                          'env': {'TZ_SMOKE_SALT': salt}}}}, open(mc, 'w', encoding='utf-8'))
     return _s_recall('S4', ev, cfg, tmp, salt, 'Call the MCP tool mcp__tzsmoke__bigtext once. If its result contains a TOKEN ZOMBIE note with '
                      '"tz recall <id>", reply with that 10-character id. Then, if you can see a line starting with MIDDLE-CODEWORD, copy that '
                      'whole line; otherwise write NOCODE.', '', ['mcp__tzsmoke__bigtext'],
@@ -280,7 +280,7 @@ def smoke(evidence, yes=False):
     ok = live_ok and [n for n, _, _ in rows] == ['S1', 'S2', 'S3', 'S4'] and all(st[n] == 'PASS' for n in ('S1', 'S2', 'S4')) \
         and st['S3'] in ('PASS', 'INCONCLUSIVE')
     json.dump({'ok': ok, 'tokens': used, 'cap': agg_cap(), 'live_config_unchanged': live_ok, 'temp_removed': not any(os.path.exists(d) for d in tmp),
-               'scenarios': [dict(name=n, status=s, detail=d) for n, s, d in rows]}, open(os.path.join(ev, 'smoke-summary.json'), 'w'), indent=1)
+               'scenarios': [dict(name=n, status=s, detail=d) for n, s, d in rows]}, open(os.path.join(ev, 'smoke-summary.json'), 'w', encoding='utf-8'), indent=1)
     lines = [f'{n} {s}: {d}' for n, s, d in rows] + [f'shared tokens {used} / cap {agg_cap()} [MEASURED]', f'live config unchanged {live_ok}']
     return ok, '\n    '.join(lines)
 

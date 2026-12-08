@@ -17,7 +17,7 @@ def main(argv):
             print(f'{n}: no rules file target; nothing generated')
             return 0
         if '--out' in argv:
-            open(argv[argv.index('--out') + 1], 'w').write(txt + '\n')
+            open(argv[argv.index('--out') + 1], 'w', encoding='utf-8').write(txt + '\n')
             print(f"wrote rules for {n} ({m.RULES_FILE})")
         else:
             print(txt)

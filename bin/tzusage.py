@@ -125,7 +125,7 @@ def totals_inc(path, state_file):
     """Incremental scan: only bytes after the saved offset, and only up to the last complete line (an unfinished line is left for next time).
     Returns the same dict as totals(); offset + running totals live in state_file. Falls back to a full scan if the log shrank."""
     try:
-        st = json.load(open(state_file))
+        st = json.load(open(state_file, encoding='utf-8'))
     except Exception:
         st = {}
     try:
@@ -154,7 +154,7 @@ def totals_inc(path, state_file):
         base['pts'] = (base['pts'] + d['pts'])[-200:]
         try:
             os.makedirs(os.path.dirname(state_file), exist_ok=True)
-            json.dump(dict(off=st['off'] + end, t=base, ids=dict(list(ids.items())[-20:])), open(state_file, 'w'))  # a reply's lines are adjacent
+            json.dump(dict(off=st['off'] + end, t=base, ids=dict(list(ids.items())[-20:])), open(state_file, 'w', encoding='utf-8'))  # a reply's lines are adjacent
         except OSError:
             pass
     return base
@@ -298,7 +298,7 @@ def record(root=None, now=None, hours=24, out=None):
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         tmp = out + '.tmp'
-        open(tmp, 'w').write(json.dumps(r))
+        open(tmp, 'w', encoding='utf-8').write(json.dumps(r))
         os.replace(tmp, out)
     except OSError:
         pass

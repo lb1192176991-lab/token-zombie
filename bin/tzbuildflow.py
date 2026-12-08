@@ -18,7 +18,7 @@ def _path(cwd='.'):
 
 def load(cwd='.'):
     try:
-        return json.load(open(_path(cwd)))
+        return json.load(open(_path(cwd), encoding='utf-8'))
     except Exception:
         return None
 
@@ -51,7 +51,7 @@ def plan(test, specs, cwd='.'):
                 raise ValueError('%s and %s both write %s without after=: no two writers on one file' % (q['name'], p['name'], sorted(both)[0]))
     groups(parts)
     os.makedirs(os.path.dirname(_path(cwd)), exist_ok=True)
-    json.dump({'test': test, 'parts': parts}, open(_path(cwd), 'w'), indent=1)
+    json.dump({'test': test, 'parts': parts}, open(_path(cwd), 'w', encoding='utf-8'), indent=1)
     return parts
 
 
@@ -80,7 +80,7 @@ def main(argv):
         for p in d['parts']:
             if p['name'] == argv[1]:
                 p['built'] = True
-        json.dump(d, open(_path(), 'w'), indent=1); print('marked', argv[1])
+        json.dump(d, open(_path(), 'w', encoding='utf-8'), indent=1); print('marked', argv[1])
     elif c == 'test':
         open_ = [p['name'] for p in d['parts'] if not p['built']]
         print('not built yet: ' + ', '.join(open_) if open_ else d['test'])

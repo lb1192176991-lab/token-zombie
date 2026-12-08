@@ -179,7 +179,7 @@ def xcheck(argv):
     print('tz       session %s: ' % (sid or '?') + ', '.join('%s %d' % kv for kv in mine.items()) + ' (MEASURED from the chat log)')
     raw = None
     if '--json' in argv:
-        raw = json.load(open(argv[argv.index('--json') + 1]))
+        raw = json.load(open(argv[argv.index('--json') + 1], encoding='utf-8'))
     elif shutil.which('ccusage'):
         raw = json.loads(subprocess.run(['ccusage', 'session', '--json'], capture_output=True, text=True, timeout=120).stdout or 'null')
     if raw is None:

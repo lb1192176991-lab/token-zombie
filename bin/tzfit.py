@@ -96,7 +96,7 @@ def plan_inject(data):
         sha = hashlib.sha256(raw.encode()).hexdigest()[:16]
         sp = _state(data.get('session_id'))
         try:
-            last = json.load(open(sp)).get('sha')
+            last = json.load(open(sp, encoding='utf-8')).get('sha')
         except (OSError, ValueError):
             last = None
         if last == sha:
@@ -105,7 +105,7 @@ def plan_inject(data):
         body = L if len(L) <= HEAD_LINES + TAIL_LINES else L[:HEAD_LINES] + [f'... ({len(L) - HEAD_LINES - TAIL_LINES} lines cut) ...'] + L[-TAIL_LINES:]
         txt = fit(f'TOKEN ZOMBIE plan ({rel}, head {HEAD_LINES} + progress tail {TAIL_LINES} lines):\n' + '\n'.join(body), PLAN_CAP)
         os.makedirs(_home(), exist_ok=True)
-        json.dump({'sha': sha}, open(sp + '.tmp', 'w'))
+        json.dump({'sha': sha}, open(sp + '.tmp', 'w', encoding='utf-8'))
         os.replace(sp + '.tmp', sp)
         return txt
     except Exception:

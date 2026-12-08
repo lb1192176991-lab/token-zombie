@@ -33,7 +33,7 @@ def _cpath(f):
 
 def _cread(p):
     try:
-        d = json.load(open(p))
+        d = json.load(open(p, encoding='utf-8'))
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
@@ -58,7 +58,7 @@ def _mirror(now):
             d = _cread(os.path.join(_cdir(), n))
             if d.get('file') and (d.get('exp') or 0) > now:
                 o[d['file']] = d.get('task')
-        json.dump(o, open(owners_path() + '.tmp', 'w'))
+        json.dump(o, open(owners_path() + '.tmp', 'w', encoding='utf-8'))
         os.replace(owners_path() + '.tmp', owners_path())
     except Exception:
         pass
@@ -175,11 +175,11 @@ def checkpoint(run, rows, meta=None, spent=0, state='running'):
     f = os.path.join(d, run + '.json')
     old = {}
     try:
-        old = json.load(open(f))
+        old = json.load(open(f, encoding='utf-8'))
     except Exception:
         pass
     meta = meta or (old.get('meta') if isinstance(old, dict) else None) or {}
-    json.dump({'meta': meta, 'rows': rows, 'spent': spent, 'state': state}, open(f + '.tmp', 'w'))
+    json.dump({'meta': meta, 'rows': rows, 'spent': spent, 'state': state}, open(f + '.tmp', 'w', encoding='utf-8'))
     os.replace(f + '.tmp', f)
 
 
@@ -191,7 +191,7 @@ def load_run(rid):
             return None, None
         rid = os.path.basename(fs[-1])[:-5]
     try:
-        cp = json.load(open(os.path.join(d, rid + '.json')))
+        cp = json.load(open(os.path.join(d, rid + '.json'), encoding='utf-8'))
     except Exception:
         return rid, None
     return rid, cp if isinstance(cp, dict) and 'meta' in cp else None

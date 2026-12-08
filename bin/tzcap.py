@@ -11,7 +11,7 @@ STOP = set('the a an and or of to for in on with is it this that use when user y
 
 def _json(p):
     try:
-        return json.load(open(p))
+        return json.load(open(p, encoding='utf-8'))
     except Exception:
         return {}
 
@@ -80,7 +80,7 @@ def skill_usage(home=None, days=30):
             p = os.path.join(d, f)
             if not f.endswith('.jsonl') or os.path.getmtime(p) < cut:
                 continue
-            for ln in open(p, errors='replace'):
+            for ln in open(p, errors='replace', encoding='utf-8'):
                 if '"name":"Skill"' not in ln.replace(' ', ''):
                     continue
                 for m in re.finditer(r'"skill"\s*:\s*"([^"]+)"', ln):
@@ -137,7 +137,7 @@ def code_risks(root):
                 continue
             p = os.path.join(d, f)
             try:
-                lines = open(p, errors='ignore').read().splitlines()
+                lines = open(p, errors='ignore', encoding='utf-8').read().splitlines()
             except OSError:
                 continue
             for n, l in enumerate(lines, 1):
@@ -292,11 +292,11 @@ def profile_mgr(sub, name, prompt, inv, home, yes):
     now = sorted(s['name'] for s in inv['skills'])
     if sub == 'save':
         want = [l[4:] for l in profile(prompt, inv, home)[:-1] if l.startswith('on  ')]
-        json.dump(dict(packs=want, enabled=now, saved=int(__import__('time').time())), open(p, 'w'), indent=1)
+        json.dump(dict(packs=want, enabled=now, saved=int(__import__('time').time())), open(p, 'w', encoding='utf-8'), indent=1)
         return [f'saved profile {name}: packs {want or "none"}, {len(now)} skills enabled now (backup of current state)']
     if not os.path.isfile(p):
         return [f'no profile {name}']
-    j = json.load(open(p))
+    j = json.load(open(p, encoding='utf-8'))
     if sub == 'apply':
         sp = os.path.join(home, '.claude', 'skillpack')
         out = [f"overhead est: {sum(s['tok'] for s in inv['skills'])} tok now (skill descriptions)"] + [f"{'APPLY' if yes else 'DRY-RUN'} skillpack on {w}" for w in j['packs']]
@@ -308,7 +308,7 @@ def profile_mgr(sub, name, prompt, inv, home, yes):
                 out.append(f'on {w}: exit {r.returncode}')
                 if r.returncode == 0:
                     j['applied'].append(w)
-            json.dump(j, open(p, 'w'), indent=1)
+            json.dump(j, open(p, 'w', encoding='utf-8'), indent=1)
         elif yes:
             out.append('skillpack tool not found: nothing applied')
         else:
@@ -320,7 +320,7 @@ def profile_mgr(sub, name, prompt, inv, home, yes):
         for w in j.get('applied', []):
             out.append(f'off {w}: exit {subprocess.run(_sh(sp) + ["off", w], capture_output=True, timeout=30).returncode}')
         j['applied'] = []
-        json.dump(j, open(p, 'w'), indent=1)
+        json.dump(j, open(p, 'w', encoding='utf-8'), indent=1)
     return out
 
 

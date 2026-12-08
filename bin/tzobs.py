@@ -184,7 +184,7 @@ def locate(cwd):
         g = os.path.join(d, '.git')
         if os.path.exists(g):
             if os.path.isfile(g):
-                m = re.match(r'gitdir:\s*(.+?)/\.git/worktrees/', open(g, errors='ignore').read())
+                m = re.match(r'gitdir:\s*(.+?)/\.git/worktrees/', open(g, errors='ignore', encoding='utf-8').read())
                 if m:
                     return m.group(1), d
             return d, d

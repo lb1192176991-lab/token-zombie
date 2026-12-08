@@ -30,7 +30,7 @@ def transcript(path, mb):
     pad = json.dumps({'type': 'user', 'message': {'content': 'x' * 4000}}) + '\n'
     rep = lambda n: json.dumps({'type': 'assistant', 'message': {'id': f'm{n}', 'usage': {'input_tokens': 5, 'output_tokens': 50,
                                'cache_read_input_tokens': 40000 + n * 1000, 'cache_creation_input_tokens': 500}}}) + '\n'
-    with open(path, 'w') as f:
+    with open(path, 'w', encoding='utf-8') as f:
         f.write(pad * max(1, int(mb * 1024 * 1024 / len(pad))))
         for n in range(20):
             f.write(rep(n) + pad)
@@ -64,7 +64,7 @@ def live(home=None):
     agg = {}
     for f in glob.glob(os.path.join(d, 'live-*.json')):
         try:
-            hs = json.load(open(f)).get('hooks') or {}
+            hs = json.load(open(f, encoding='utf-8')).get('hooks') or {}
         except Exception:
             continue
         for ev, h in hs.items():
@@ -87,7 +87,7 @@ def proof():
         print('hook proof: no live-chat record yet (the mod writes it on the first prompt in a chat with this plugin loaded)'); return 0
     for f in fs:
         try:
-            d = json.load(open(f))
+            d = json.load(open(f, encoding='utf-8'))
             print(os.path.basename(f)[10:-5][:12], ', '.join('%s x%d' % kv for kv in sorted(d.get('seen', {}).items())))
         except Exception:
             continue

@@ -17,7 +17,7 @@ _last_rid = ['', 0]  # id of the most recent spill, for the vault index
 
 def _conf():
     try:
-        return json.load(open(os.path.join(STATE, 'config.json')))
+        return json.load(open(os.path.join(STATE, 'config.json'), encoding='utf-8'))
     except Exception:
         return {}
 
@@ -167,14 +167,14 @@ def _reread(session, fp, content):
     p = os.path.join(STATE, f'seen-{session}.json')
     h = hashlib.sha1(content.encode('utf-8', 'replace')).hexdigest()
     try:
-        seen = json.load(open(p))
+        seen = json.load(open(p, encoding='utf-8'))
     except Exception:
         seen = {}
     if seen.get(fp) == h:
         return f'[TOKEN ZOMBIE: {fp} is unchanged since you read it earlier in this chat ({len(content)} chars); that result is still above. Re-read with offset/limit for a part, or Grep.]'
     if len(content) <= READ_MAX:  # only a full, untrimmed result counts as "already in context"
         seen[fp] = h
-        json.dump(seen, open(p + '.tmp', 'w')); os.replace(p + '.tmp', p)
+        json.dump(seen, open(p + '.tmp', 'w', encoding='utf-8')); os.replace(p + '.tmp', p)
     return ''
 
 
@@ -182,19 +182,19 @@ def _mark_trimmed(session, fp):
     """The read guard must not call a trimmed Read 'already in context'."""
     p = os.path.join(STATE, f'reads-{session}.json')
     try:
-        c = json.load(open(p))
+        c = json.load(open(p, encoding='utf-8'))
     except Exception:
         return
     for k, v in c.items():
         if k.startswith(fp + '|'):
             v['trim'] = 1
-    json.dump(c, open(p + '.tmp', 'w')); os.replace(p + '.tmp', p)
+    json.dump(c, open(p + '.tmp', 'w', encoding='utf-8')); os.replace(p + '.tmp', p)
 
 
 def _shadow_log(kind, tool, n, mode):
     try:
         os.makedirs(STATE, exist_ok=True)
-        with open(os.path.join(STATE, 'shadow.jsonl'), 'a') as f:
+        with open(os.path.join(STATE, 'shadow.jsonl'), 'a', encoding='utf-8') as f:
             f.write(json.dumps(dict(t=int(time.time()), kind=kind, tool=tool, chars=int(n), mode=mode)) + '\n')
     except Exception:
         pass
@@ -204,7 +204,7 @@ def shadow_report(days=7):
     """`tz shadow`: what the trim rule did/would do, and how often the original was needed again (recall) = quality-risk proxy."""
     cut = time.time() - days * 86400; a = {}
     try:
-        for ln in open(os.path.join(STATE, 'shadow.jsonl')):
+        for ln in open(os.path.join(STATE, 'shadow.jsonl'), encoding='utf-8'):
             try:
                 e = json.loads(ln)
             except Exception:
@@ -231,7 +231,7 @@ def lifecycle():
     Promotion is advice only; the owner changes out_trim in config.json."""
     mode = _conf().get('out_trim', 'off'); cuts = rc = 0
     try:
-        for ln in open(os.path.join(STATE, 'shadow.jsonl')):
+        for ln in open(os.path.join(STATE, 'shadow.jsonl'), encoding='utf-8'):
             try:
                 e = json.loads(ln)
             except Exception:

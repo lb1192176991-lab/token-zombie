@@ -46,7 +46,7 @@ def _home(conf):
     atexit.register(shutil.rmtree, h, True)
     d = os.path.join(h, '.claude', 'token-zombie')
     os.makedirs(d)
-    json.dump(conf, open(os.path.join(d, 'config.json'), 'w'))
+    json.dump(conf, open(os.path.join(d, 'config.json'), 'w', encoding='utf-8'))
     return h
 
 
@@ -79,7 +79,7 @@ def sc_dup_read(home, conf, ms):
     """Second full Read of an unchanged 6 KB file. Label: a duplicate (deny is correct only with read_guard=deny)."""
     src = ''.join(f'def f{i}(x):\n    return x + {i}  # padding padding padding padding padding\n\n' for i in range(70))
     p = os.path.join(home, 'mod.py')
-    open(p, 'w').write(src)
+    open(p, 'w', encoding='utf-8').write(src)
     sid = 'm-dup'
     rd = {'hook_event_name': 'PreToolUse', 'session_id': sid, 'tool_name': 'Read', 'tool_input': {'file_path': p}}
     post = dict(rd, hook_event_name='PostToolUse', tool_response={'type': 'text', 'file': {'filePath': p, 'content': src}})
@@ -104,7 +104,7 @@ def _transcript(home, h1):
     cc = {'ephemeral_1h_input_tokens': 4000, 'ephemeral_5m_input_tokens': 0} if h1 else {'ephemeral_1h_input_tokens': 0, 'ephemeral_5m_input_tokens': 4000}
     u = {'input_tokens': 10, 'output_tokens': 50, 'cache_read_input_tokens': 60000, 'cache_creation_input_tokens': 4000, 'cache_creation': cc}
     u0 = dict(u, cache_read_input_tokens=1000)  # first reply small, last 64k: ~60k of history past the chat start
-    with open(p, 'w') as f:
+    with open(p, 'w', encoding='utf-8') as f:
         for i, uu in enumerate((u0, u)):
             f.write(json.dumps({'type': 'assistant', 'timestamp': '2026-11-25T00:0%d:00Z' % i, 'message': {'id': 'x%d' % i, 'usage': uu}}) + '\n')
     return p
@@ -116,7 +116,7 @@ def sc_idle(home, conf, ms, h1):
     sid = 'm-idle-%d' % h1
     tp = _transcript(home, h1)
     st = os.path.join(home, '.claude', 'token-zombie', f'churn-{sid}.json')
-    json.dump({'files': {}, 'said': {}, 'prompts': {}, 't': time.time() - 900, 'used': 64000, 'words': ['x']}, open(st, 'w'))
+    json.dump({'files': {}, 'said': {}, 'prompts': {}, 't': time.time() - 900, 'used': 64000, 'words': ['x']}, open(st, 'w', encoding='utf-8'))
     j, t = _run({'hook_event_name': 'UserPromptSubmit', 'session_id': sid, 'transcript_path': tp, 'prompt': 'continue the same work please'}, home)
     ms.append(t)
     said = 'expired' in _txt(j).lower()
@@ -184,7 +184,7 @@ def sc_mcp_dup(home, conf, ms):
                 {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'u1', 'content': 'x' * 3000}]}}]
         if writes:
             rows.append({'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'id': 'u2', 'name': 'Edit', 'input': {}}]}})
-        open(p, 'w').write('\n'.join(json.dumps(r) for r in rows) + '\n')
+        open(p, 'w', encoding='utf-8').write('\n'.join(json.dumps(r) for r in rows) + '\n')
         return p
     pl = {'hook_event_name': 'PreToolUse', 'session_id': 'm-mcp', 'tool_name': tool, 'tool_input': inp}
     j, t = _run(dict(pl, transcript_path=tp(0)), home)
@@ -277,8 +277,8 @@ def main(argv):
     rep = run(max(1, a.trials), {'read_guard': a.read_guard}, a.v040)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-        open(a.out, 'w').write(markdown(rep))
-        json.dump(rep, open(a.out + '.json', 'w'), indent=1)
+        open(a.out, 'w', encoding='utf-8').write(markdown(rep))
+        json.dump(rep, open(a.out + '.json', 'w', encoding='utf-8'), indent=1)
     print(json.dumps(rep, indent=1) if a.json else markdown(rep))
     return 0
 

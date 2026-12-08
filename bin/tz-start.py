@@ -27,12 +27,12 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
 def lean():
     home = os.path.expanduser('~/.claude')
     try:
-        if json.load(open(os.path.join(home, 'token-zombie', 'config.json'))).get('lean_rules') is False:
+        if json.load(open(os.path.join(home, 'token-zombie', 'config.json'), encoding='utf-8')).get('lean_rules') is False:
             return ''
     except Exception:
         pass
     try:
-        on = [k for k, v in (json.load(open(os.path.join(home, 'settings.json'))).get('enabledPlugins') or {}).items() if v]
+        on = [k for k, v in (json.load(open(os.path.join(home, 'settings.json'), encoding='utf-8')).get('enabledPlugins') or {}).items() if v]
     except Exception:
         on = []
     return '' if any(k.split('@')[0] in ('caveman', 'ponytail') for k in on) else LEAN
@@ -114,7 +114,7 @@ def _tut():
                              'NEXT MSG = what your next message sends if the cache went cold. CACHE WINDOW = time left before the prompt cache expires, from the real cache life (5 min or 1 h) (cheap while open). '
                              'TOKENS SAVED = tokens Token Zombie saved you. Details: tz gain')
                 os.makedirs(os.path.dirname(m), exist_ok=True)
-                open(m, 'w').write('1')
+                open(m, 'w', encoding='utf-8').write('1')
         except Exception:
             _TUT['v'] = ''
     return _TUT['v']
@@ -135,7 +135,7 @@ def _vis():
             pass
         v = ''
         try:
-            v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.claude-plugin', 'plugin.json'))).get('version', '')
+            v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.claude-plugin', 'plugin.json'), encoding='utf-8')).get('version', '')
         except Exception:
             pass
         return 'Token Zombie ' + (('v' + v + ' ') if v else '') + 'is on: saves tokens automatically. See savings: tz gain' + (' | ' + _warn() if _warn() else '') + ('\n' + t if t else '')
@@ -160,7 +160,7 @@ try:
     if d.get('source') == 'compact':  # after compaction: only the continuation note tz-compact.py saved
         note = os.path.expanduser(f"~/.claude/token-zombie/compact-{d.get('session_id', 'x')}.md")
         if os.path.isfile(note):
-            txt = 'TOKEN ZOMBIE continuation (saved just before compaction; facts from git + chat log):\n' + open(note).read()[:1500]
+            txt = 'TOKEN ZOMBIE continuation (saved just before compaction; facts from git + chat log):\n' + open(note, encoding='utf-8').read()[:1500]
         else:
             txt = ''
         txt = '\n\n'.join(x for x in (lean(), txt, _facts(d), _plan(d)) if x)
@@ -173,7 +173,7 @@ try:
             import hashlib
             lp = os.path.expanduser('~/.claude/token-zombie/last-' + hashlib.sha1(cwd.encode()).hexdigest()[:10] + '.md')
             if os.path.isfile(lp) and time.time() - os.path.getmtime(lp) < 48 * 3600:
-                t = open(lp).read()[:1500]
+                t = open(lp, encoding='utf-8').read()[:1500]
                 if 'Next step: all listed steps done' not in t:
                     last = 'TOKEN ZOMBIE: previous chat here ended with work open (auto-saved note, ' + time.strftime('%d %b %H:%M', time.localtime(os.path.getmtime(lp))) + '). Continue from it; do not re-read the old chat.\n' + t
         except Exception:

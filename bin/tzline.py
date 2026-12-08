@@ -909,7 +909,7 @@ def _mem(c, i):
     """Used / total memory (Linux /proc, macOS vm_stat)."""
     try:
         if os.path.exists('/proc/meminfo'):
-            m = dict(re.findall(r'(\w+):\s+(\d+)', open('/proc/meminfo').read()))
+            m = dict(re.findall(r'(\w+):\s+(\d+)', open('/proc/meminfo', encoding='utf-8').read()))
             total, used = int(m['MemTotal']) * 1024, (int(m['MemTotal']) - int(m['MemAvailable'])) * 1024
         elif sys.platform == 'darwin':
             total = int(_run(['sysctl', '-n', 'hw.memsize'], None))

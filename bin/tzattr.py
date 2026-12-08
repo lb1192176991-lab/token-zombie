@@ -12,7 +12,7 @@ def _usage(path):
     """Sum assistant usage in one transcript, deduped by message id. MEASURED tokens; USD EST at list price (tzcont.PRICE)."""
     import tzcont
     r = dict(calls=0, input=0, output=0, cache_read=0, cache_write=0, usd=0.0); seen = set()
-    for ln in open(path, errors='replace'):
+    for ln in open(path, errors='replace', encoding='utf-8'):
         if '"usage"' not in ln:
             continue
         try:
@@ -48,7 +48,7 @@ def attribute(path):
     import glob
     calls, out = {}, collections.defaultdict(_row)
     agent_of = {}  # agentId -> subagent key
-    for ln in open(path, errors='replace'):
+    for ln in open(path, errors='replace', encoding='utf-8'):
         try:
             d = json.loads(ln); c = (d.get('message') or {}).get('content')
         except Exception:
@@ -119,7 +119,7 @@ def main(argv):
     a = [x for x in argv if not x.startswith('--')]
     if argv[:1] == ['conflicts'] or (argv and argv[0] == 'conflicts'):
         files = [x for x in a[1:] if os.path.isfile(x)]
-        r = conflicts({os.path.basename(f): open(f, errors='replace').read() for f in files})
+        r = conflicts({os.path.basename(f): open(f, errors='replace', encoding='utf-8').read() for f in files})
         for x, y, t in r:
             print(f'CONFLICT? {x} says always/must, {y} says never/avoid: "{t}" (heuristic, review by hand)')
         print(f'{len(r)} possible conflicts in {len(files)} files')

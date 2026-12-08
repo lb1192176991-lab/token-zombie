@@ -12,7 +12,7 @@ def main(a):
         print(__doc__)
         return 0
     if a[0] == "rules":
-        print((P / "skills" / "ponytail" / "SKILL.md").read_text())
+        print((P / "skills" / "ponytail" / "SKILL.md").read_text(encoding="utf-8"))
         return 0
     if a[0] == "map":
         node = shutil.which("node")

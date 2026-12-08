@@ -55,7 +55,7 @@ def _dir():
 
 def _json(path):
     try:
-        d = json.load(open(path))
+        d = json.load(open(path, encoding='utf-8'))
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
@@ -65,7 +65,7 @@ def _write(path, d):
     """Atomic JSON write."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = '%s.tmp%d' % (path, os.getpid())
-    with open(tmp, 'w') as f:
+    with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(d, f)
     os.replace(tmp, path)
 
@@ -263,7 +263,7 @@ def set_budget(key, amount):
         return 'usage: tz budget set <%s> <positive number|off>' % '|'.join(KEYS)
     path = os.path.join(_dir(), 'config.json')
     conf = _json(path)
-    if not conf and os.path.exists(path) and open(path).read().strip() not in ('', '{}'):
+    if not conf and os.path.exists(path) and open(path, encoding='utf-8').read().strip() not in ('', '{}'):
         return 'config.json is not valid JSON: fix it first (not overwritten)'
     b = conf.get('budget') if isinstance(conf.get('budget'), dict) else {}
     b.pop(key, None)

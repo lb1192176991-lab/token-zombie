@@ -7,7 +7,7 @@ NAME = {'D': 'DONE', 'P': 'PARTIAL', 'M': 'MISSING'}
 
 
 def load():
-    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tzfeatures.json')))
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tzfeatures.json'), encoding='utf-8'))
 
 
 def main(argv):

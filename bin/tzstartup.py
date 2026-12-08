@@ -236,7 +236,7 @@ def startup(n=12, save=False, compare=False):
     if save:
         os.makedirs(STATE, exist_ok=True)
         p = os.path.join(STATE, f"startup-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}.json")
-        json.dump(snap, open(p, 'w'))
+        json.dump(snap, open(p, 'w', encoding='utf-8'))
         print(f'saved snapshot {p}')
     if compare:
         olds = sorted(glob.glob(os.path.join(STATE, 'startup-*.json')))
@@ -244,7 +244,7 @@ def startup(n=12, save=False, compare=False):
         if not olds:
             print('compare: no earlier snapshot (run --startup --save first)')
         else:
-            o = json.load(open(olds[-1]))
+            o = json.load(open(olds[-1], encoding='utf-8'))
             print(f"BEFORE/AFTER vs {os.path.basename(olds[-1])}: median {o.get('median', 0) // 1000}k -> {med // 1000}k ({(med - o.get('median', 0)):+d}); measured per-part changes (EST tokens):")
             for k in sorted(set(o.get('parts', {})) | set(snap['parts'])):
                 d = snap['parts'].get(k, 0) - o.get('parts', {}).get(k, 0)

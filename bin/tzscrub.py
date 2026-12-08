@@ -39,7 +39,7 @@ def main(argv):
     files = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or argv[i - 1] != '--secret')]
     for f in files:
         try:
-            sys.stdout.write(scrub(open(f, errors='replace').read(), secrets, os.path.splitext(f)[1]))
+            sys.stdout.write(scrub(open(f, errors='replace', encoding='utf-8').read(), secrets, os.path.splitext(f)[1]))
         except OSError as e:
             print(f'tz scrub: {f}: {e}', file=sys.stderr); return 1
     return 0

@@ -17,7 +17,7 @@ def _state_path():
 
 def _load():
     try:
-        return json.load(open(_state_path()))
+        return json.load(open(_state_path(), encoding='utf-8'))
     except (OSError, ValueError):
         return {}
 
@@ -28,7 +28,7 @@ def _on(st, t):
 
 def main(argv=None):
     a = sys.argv[1:] if argv is None else list(argv)
-    tools = {t['name']: t for t in json.load(open(REG))['tools']}
+    tools = {t['name']: t for t in json.load(open(REG, encoding='utf-8'))['tools']}
     st = _load()
     cmd = a[0] if a else 'status'
     if cmd == 'status':
@@ -46,7 +46,7 @@ def main(argv=None):
             for o in TRIMMERS:
                 st.pop(o, None)  # one trimmer at a time
         st[n] = cmd == 'on'
-        json.dump(st, open(_state_path(), 'w'))
+        json.dump(st, open(_state_path(), 'w', encoding='utf-8'))
         print(f"{n}: {cmd}")
         return 0
     print(__doc__, file=sys.stderr)

@@ -119,13 +119,13 @@ def detect_test_cmd(cwd):
     try:
         pj = os.path.join(cwd, 'package.json')
         if os.path.isfile(pj):
-            t = (json.load(open(pj)).get('scripts') or {}).get('test', '')
+            t = (json.load(open(pj, encoding='utf-8')).get('scripts') or {}).get('test', '')
             if t and 'no test specified' not in t:
                 return 'npm test --silent'
-        if os.path.isfile(os.path.join(cwd, 'pytest.ini')) or 'pytest' in (open(os.path.join(cwd, 'pyproject.toml')).read() if os.path.isfile(os.path.join(cwd, 'pyproject.toml')) else ''):
+        if os.path.isfile(os.path.join(cwd, 'pytest.ini')) or 'pytest' in (open(os.path.join(cwd, 'pyproject.toml'), encoding='utf-8').read() if os.path.isfile(os.path.join(cwd, 'pyproject.toml')) else ''):
             return 'python3 -m pytest -q -x'
         mk = os.path.join(cwd, 'Makefile')
-        if os.path.isfile(mk) and re.search(r'^test:', open(mk).read(), re.M):
+        if os.path.isfile(mk) and re.search(r'^test:', open(mk, encoding='utf-8').read(), re.M):
             return 'make test'
         if os.path.isdir(os.path.join(cwd, 'tests')) and any(f.startswith('test_') and f.endswith('.py') for f in os.listdir(os.path.join(cwd, 'tests'))):
             return 'python3 -m pytest -q -x'
@@ -154,21 +154,21 @@ def stop(data, claim='', used=0):
             if sc:
                 p = os.path.join(cwd, 'handoffs', 'DEBT.md')
                 os.makedirs(os.path.dirname(p), exist_ok=True)
-                have = open(p).read() if os.path.isfile(p) else ''
+                have = open(p, encoding='utf-8').read() if os.path.isfile(p) else ''
                 new = [s for s in sc if s not in have]
                 if new:
-                    open(p, 'a').write(''.join('- %s [%s]\n' % (s, time.strftime('%Y-%m-%d')) for s in new))
+                    open(p, 'a', encoding='utf-8').write(''.join('- %s [%s]\n' % (s, time.strftime('%Y-%m-%d')) for s in new))
                     lines.append('%d shortcut comment(s) logged to handoffs/DEBT.md (tz debt)' % len(new))
             h = hashlib.sha1('|'.join(f).encode()).hexdigest()
-            if f and (open(_st(sid, 'lastfind')).read() if os.path.isfile(_st(sid, 'lastfind')) else '') != h:
+            if f and (open(_st(sid, 'lastfind'), encoding='utf-8').read() if os.path.isfile(_st(sid, 'lastfind')) else '') != h:
                 lines.append('diff check: ' + '; '.join(f)[:420])
-                os.makedirs(_home(), exist_ok=True); open(_st(sid, 'lastfind'), 'w').write(h)
+                os.makedirs(_home(), exist_ok=True); open(_st(sid, 'lastfind'), 'w', encoding='utf-8').write(h)
         if feature('task_report') and used:
             try:
-                s = int(open(_st(sid, 'taskstart')).read())
+                s = int(open(_st(sid, 'taskstart'), encoding='utf-8').read())
                 if used - s > 0:
-                    rec = {'at': time.strftime('%Y-%m-%d %H:%M'), 'sid': sid, 'tokens': used - s, 'task': (open(_st(sid, 'taskname')).read() if os.path.isfile(_st(sid, 'taskname')) else '')[:60]}
-                    open(os.path.join(_home(), 'tasks.jsonl'), 'a').write(json.dumps(rec) + '\n')
+                    rec = {'at': time.strftime('%Y-%m-%d %H:%M'), 'sid': sid, 'tokens': used - s, 'task': (open(_st(sid, 'taskname'), encoding='utf-8').read() if os.path.isfile(_st(sid, 'taskname')) else '')[:60]}
+                    open(os.path.join(_home(), 'tasks.jsonl'), 'a', encoding='utf-8').write(json.dumps(rec) + '\n')
                     lines.append('this task: ~%dk tokens of context growth (tz tasks)' % max(1, (used - s) // 1000))
             except Exception:
                 pass
@@ -180,10 +180,10 @@ def stop(data, claim='', used=0):
                 _run_test(cwd, cmd, sid)
                 lines.append('done claimed without a passing check: running `%s` in the background; result on your next prompt' % cmd)
             elif cmd and pol is None:
-                open(_st(sid, 'askauto'), 'w').write(cmd)
+                open(_st(sid, 'askauto'), 'w', encoding='utf-8').write(cmd)
         if lines:
             os.makedirs(_home(), exist_ok=True)
-            open(_st(sid, 'pending'), 'a').write('\n'.join(lines) + '\n')
+            open(_st(sid, 'pending'), 'a', encoding='utf-8').write('\n'.join(lines) + '\n')
     except Exception:
         pass
     return lines
@@ -200,25 +200,25 @@ def prompt(data, used=0):
         for n in ('pending',):
             p = _st(sid, n)
             if os.path.isfile(p):
-                out += ['TOKEN ZOMBIE ' + l for l in open(p).read().strip().split('\n') if l][:5]
+                out += ['TOKEN ZOMBIE ' + l for l in open(p, encoding='utf-8').read().strip().split('\n') if l][:5]
                 os.remove(p)
         p = _st(sid, 'autotest')
         if os.path.isfile(p):
-            r = json.load(open(p)); os.remove(p)
+            r = json.load(open(p, encoding='utf-8')); os.remove(p)
             out.append('TOKEN ZOMBIE auto-test `%s`: %s%s' % (r['cmd'], 'PASSED' if r['rc'] == 0 else 'FAILED (exit %s)' % r['rc'], '' if r['rc'] == 0 else ' ... ' + r['tail'][-200:].replace('\n', ' ')))
         p = _st(sid, 'askauto')
         if os.path.isfile(p):
-            cmd = open(p).read(); os.remove(p)
+            cmd = open(p, encoding='utf-8').read(); os.remove(p)
             import tzchoice
             q = tzchoice.ask('autotest', 'When I claim a task is done without a passing check, may TOKEN ZOMBIE run the project test command (`%s`) in the background?' % cmd,
                              ['always run it', 'ask each time', 'never'], 'never', 'Auto-test')
             if q:
                 out.append(q.replace('tz choice set autotest "<chosen>"', 'tz choice set autotest always|ask|never'))
         if feature('task_report') and used:
-            open(_st(sid, 'taskstart'), 'w').write(str(used))
-            open(_st(sid, 'taskname'), 'w').write(re.sub(r'\s+', ' ', data.get('prompt') or '')[:60])
+            open(_st(sid, 'taskstart'), 'w', encoding='utf-8').write(str(used))
+            open(_st(sid, 'taskname'), 'w', encoding='utf-8').write(re.sub(r'\s+', ' ', data.get('prompt') or '')[:60])
         if feature('subagent_hint') and BULK.search(data.get('prompt') or '') and not os.path.isfile(_st(sid, 'hinted')):
-            open(_st(sid, 'hinted'), 'w').close()
+            open(_st(sid, 'hinted'), 'w', encoding='utf-8').close()
             out.append('TOKEN ZOMBIE hint: bulk reading/searching in this prompt: hand it to a cheap subagent (Agent, model haiku to search, sonnet to analyse) and keep this chat for wiring and checks.')
     except Exception:
         pass
@@ -227,7 +227,7 @@ def prompt(data, used=0):
 
 def tasks():
     try:
-        rows = [json.loads(l) for l in open(os.path.join(_home(), 'tasks.jsonl'))][-15:]
+        rows = [json.loads(l) for l in open(os.path.join(_home(), 'tasks.jsonl'), encoding='utf-8')][-15:]
         return '\n'.join('%s  ~%dk  %s' % (r['at'], r['tokens'] // 1000, r['task']) for r in rows) or 'no tasks logged yet'
     except Exception:
         return 'no tasks logged yet'

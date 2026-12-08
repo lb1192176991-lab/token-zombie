@@ -156,10 +156,10 @@ def _exclude(project, *names):
     p = os.path.join(project, '.git', 'info', 'exclude')
     if not os.path.isdir(os.path.dirname(p)):
         return
-    have = open(p).read() if os.path.exists(p) else ''
+    have = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
     add = [n for n in names if n not in have.split('\n')]
     if add:
-        open(p, 'a').write(('' if have.endswith('\n') or not have else '\n') + '\n'.join(add) + '\n')
+        open(p, 'a', encoding='utf-8').write(('' if have.endswith('\n') or not have else '\n') + '\n'.join(add) + '\n')
 
 
 def apply(settings, tools, project=None, protect=()):
@@ -176,7 +176,7 @@ def apply(settings, tools, project=None, protect=()):
     if deny is None and perms and 'deny' in perms:
         raise RuntimeError(f'refusing to edit {settings}: permissions.deny is not a list')
     rec_path = os.path.join(os.path.dirname(settings), APPLIED)
-    rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {'added': []}
+    rec = json.load(open(rec_path, encoding='utf-8')) if os.path.exists(rec_path) else {'added': []}
     backup = None
     if existed:
         backup = settings + f'.tzbak-{int(time.time())}'
@@ -202,7 +202,7 @@ def restore(settings):
     rec_path = os.path.join(os.path.dirname(settings), APPLIED)
     if not os.path.exists(rec_path):
         return []
-    rec = json.load(open(rec_path))
+    rec = json.load(open(rec_path, encoding='utf-8'))
     added = rec.get('added') or []
     bk = rec.get('backup')
     if rec.get('sha_after') and _sha(settings) == rec['sha_after']:

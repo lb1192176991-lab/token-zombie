@@ -15,7 +15,7 @@ def newest():
 
 def extract(path):
     asks, files, cmds, fails = [], [], 0, []
-    for line in open(path, errors='replace'):
+    for line in open(path, errors='replace', encoding='utf-8'):
         try: m = json.loads(line)
         except ValueError: continue
         c = (m.get('message') or {}).get('content')
@@ -45,7 +45,7 @@ def main(a):
     f = os.path.join(out, sid[:12] + '.md')
     L = [f'# Capture {sid[:12]} (auto, deterministic, no model)', '', f'bash commands: {cmds}; failed tool calls: {len(fails)}', '', '## Asked']
     L += [f'- {x}' for x in asks[:CAP]] + ['', '## Files edited'] + [f'- {x}' for x in files[:CAP]] + ['', '## Failures'] + [f'- {x}' for x in fails[:10]]
-    open(f, 'w').write('\n'.join(L) + '\n')
+    open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print(f'wrote {f}: {len(asks)} asks, {len(files)} files, {len(fails)} failures. Search: tz mem index && tz mem search "words"')
     return 0
 

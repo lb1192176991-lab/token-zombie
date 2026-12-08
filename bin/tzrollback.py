@@ -24,13 +24,13 @@ def snapshot(cwd, rid):
     if not sha:
         return False
     os.makedirs(os.path.dirname(path(rid)), exist_ok=True)
-    json.dump({'sha': sha, 'untracked': sorted(untracked(cwd))}, open(path(rid), 'w'))
+    json.dump({'sha': sha, 'untracked': sorted(untracked(cwd))}, open(path(rid), 'w', encoding='utf-8'))
     return True
 
 def restore(cwd, rid):
     """Return the list of files reverted or removed; [] when no snapshot or nothing changed."""
     try:
-        s = json.load(open(path(rid)))
+        s = json.load(open(path(rid), encoding='utf-8'))
     except Exception:
         return []
     done = []

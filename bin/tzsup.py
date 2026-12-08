@@ -15,7 +15,7 @@ CKPT_GAP = 120  # seconds between auto checkpoints (each logs a DAILY line)
 
 
 def _w(path, obj):
-    json.dump(obj, open(path + '.tmp', 'w'), indent=1)
+    json.dump(obj, open(path + '.tmp', 'w', encoding='utf-8'), indent=1)
     os.replace(path + '.tmp', path)
 
 
@@ -23,7 +23,7 @@ def _r(path, dflt, ok=None):
     """Read JSON. Missing -> dflt. Unreadable, malformed or schema-invalid -> quarantine (see _quarantine), return dflt.
     Schema: ok(v) when given, else v must be a dict when dflt is None, else the same type as dflt."""
     try:
-        v = json.load(open(path))
+        v = json.load(open(path, encoding='utf-8'))
         good = bool(ok(v)) if ok else isinstance(v, dict if dflt is None else type(dflt))
     except FileNotFoundError:
         return dflt

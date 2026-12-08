@@ -23,7 +23,7 @@ def pack_idle_off(data):
         if not on:
             return ''
         f = os.path.expanduser(f"~/.claude/token-zombie/packidle-{data.get('session_id', 'x')}.json")
-        idle = json.load(open(f)) if os.path.exists(f) else {}
+        idle = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
         text = (data.get('prompt') or '').lower()
         off = []
         for p in on:
@@ -33,7 +33,7 @@ def pack_idle_off(data):
         for p in off:
             tzbrief.pack('off', p)
             idle.pop(p, None)
-        json.dump(idle, open(f, 'w'))
+        json.dump(idle, open(f, 'w', encoding='utf-8'))
         return ('TOKEN ZOMBIE: skill pack(s) turned off, task looks done: ' + ', '.join(off)) if off else ''
     except Exception:
         return ''
@@ -51,10 +51,10 @@ def skill_find_hint(data):
         if not (explicit or task) or any(re.search(rx, text) for rx in PACKS.values()):
             return ''
         state = os.path.expanduser(f"~/.claude/token-zombie/packs-{data.get('session_id', 'x')}")
-        seen = open(state).read().split() if os.path.exists(state) else []
+        seen = open(state, encoding='utf-8').read().split() if os.path.exists(state) else []
         if 'skillfind' in seen:
             return ''
-        open(state, 'a').write('skillfind ')
+        open(state, 'a', encoding='utf-8').write('skillfind ')
         return ('TOKEN ZOMBIE: no installed skill pack matches this task. If an installed skill does not already cover it, use the find-skills skill: '
                 '`npx skills find <query>`; install the best result with `npx skills add <owner/repo@skill> -g -y` only if it has >=1K installs '
                 'from a known owner, and say in one line what you installed. Otherwise skip and do the task.')
@@ -68,7 +68,7 @@ def pack_hint(data):
         return ''
     text = (data.get('prompt') or '').lower()
     state = os.path.expanduser(f"~/.claude/token-zombie/packs-{data.get('session_id', 'x')}")
-    seen = set(open(state).read().split()) if os.path.exists(state) else set()
+    seen = set(open(state, encoding='utf-8').read().split()) if os.path.exists(state) else set()
     off = os.path.expanduser('~/.claude/skills-off')
     # suggest only packs that are off (have parked skills), not yet suggested in this chat
     hit = [p for p, rx in PACKS.items() if p not in seen and re.search(rx, text)
@@ -76,7 +76,7 @@ def pack_hint(data):
     if not hit:
         return ''
     os.makedirs(os.path.dirname(state), exist_ok=True)
-    open(state, 'a').write(' '.join(hit) + ' ')
+    open(state, 'a', encoding='utf-8').write(' '.join(hit) + ' ')
     try:
         import tzlive
         tzlive.discovered(data.get('session_id', 'x'), hit)
@@ -177,12 +177,12 @@ def used_tokens(data):
     """Tokens past the chat start. First-reply size never changes: cached per session so only the log tail is parsed."""
     st = os.path.expanduser(f"~/.claude/token-zombie/base-{data.get('session_id', 'x')}")
     try:
-        base = int(open(st).read())
+        base = int(open(st, encoding='utf-8').read())
     except (OSError, ValueError):
         base = None
     b, last = chat_tokens(data.get('transcript_path'), base)
     if base is None and b:
-        os.makedirs(os.path.dirname(st), exist_ok=True); open(st, 'w').write(str(b))
+        os.makedirs(os.path.dirname(st), exist_ok=True); open(st, 'w', encoding='utf-8').write(str(b))
     return max(0, last - b)
 
 
@@ -335,7 +335,7 @@ try:
             if _tzl.feature('auto_note'):
                 st = os.path.expanduser(f"~/.claude/token-zombie/notestamp-{data.get('session_id', 'x')}")
                 if not os.path.exists(st) or time.time() - os.path.getmtime(st) > (45 if ev == 'Stop' else 120):
-                    os.makedirs(os.path.dirname(st), exist_ok=True); open(st, 'w').close()
+                    os.makedirs(os.path.dirname(st), exist_ok=True); open(st, 'w', encoding='utf-8').close()
                     import subprocess  # detached: never delays the hook; no model call
                     pr = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tz-compact.py')],
                                           stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
@@ -508,11 +508,11 @@ try:
         if not advice('read_nudge'):
             _pflush()
         state = os.path.expanduser(f"~/.claude/token-zombie/read-{data.get('session_id', 'x')}")
-        seen = open(state).read().splitlines() if os.path.exists(state) else []
+        seen = open(state, encoding='utf-8').read().splitlines() if os.path.exists(state) else []
         if f in seen:
             _pflush()  # second attempt = Claude decided the whole file is needed: allow
         os.makedirs(os.path.dirname(state), exist_ok=True)
-        open(state, 'a').write(f + '\n')
+        open(state, 'a', encoding='utf-8').write(f + '\n')
         emit(({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
             'permissionDecisionReason': f'TOKEN ZOMBIE (advice, not a ban): {f} is {os.path.getsize(f) // 1024} KB. '
             'If only part is needed: grep -n, then Read with offset+limit. If the task needs the whole file, '
@@ -605,12 +605,12 @@ try:
         state = os.path.expanduser(f"~/.claude/token-zombie/guard-{data.get('session_id', 'x')}")
         step = used // 25000
         try:
-            if int(open(state).read()) >= step:
+            if int(open(state, encoding='utf-8').read()) >= step:
                 sys.exit(0)
         except (OSError, ValueError):
             pass
         os.makedirs(os.path.dirname(state), exist_ok=True)
-        open(state, 'w').write(str(step))
+        open(state, 'w', encoding='utf-8').write(str(step))
         msg = (f'TOKEN ZOMBIE: chat is {k}k tokens past start; every step re-sends all of it. Do NOT drop the task. '
                'At the next safe point (not mid-edit, mid-test or mid-file-operation) write the daily handoff '
                '(Status/Done verified/Left/Next step/Changed files/Tests, <=30 lines) and the HANDOFF.md top block, '

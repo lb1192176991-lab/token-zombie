@@ -12,7 +12,7 @@ BIG = 50_000  # cold nudge only above this many tokens; a small chat costs nothi
 
 def read(f):
     last = ctx = None
-    for l in open(f, errors='ignore'):
+    for l in open(f, errors='ignore', encoding='utf-8'):
         try: d = json.loads(l)
         except ValueError: continue
         m = d.get('message')

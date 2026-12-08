@@ -29,7 +29,7 @@ def usage_total(u):
 
 def agg_recorded(ev):
     try:
-        return json.load(open(os.path.join(ev, 'aggregate.json')))['total']
+        return json.load(open(os.path.join(ev, 'aggregate.json'), encoding='utf-8'))['total']
     except Exception:
         return 0
 
@@ -37,13 +37,13 @@ def agg_recorded(ev):
 def agg_used(ev):
     """Recorded aggregate + tokens of runs that never finished (killed runner: partial file without result file). Never undercounts."""
     try:
-        n = json.load(open(os.path.join(ev, 'aggregate.json')))['total']
+        n = json.load(open(os.path.join(ev, 'aggregate.json'), encoding='utf-8'))['total']
     except Exception:
         n = 0
     try:
         for f in os.listdir(ev):
             if f.endswith('.partial.json') and not os.path.exists(os.path.join(ev, f.replace('.partial.json', '.result.json'))):
-                n += json.load(open(os.path.join(ev, f))).get('total', 0)
+                n += json.load(open(os.path.join(ev, f), encoding='utf-8')).get('total', 0)
     except Exception:
         pass
     return n
@@ -67,7 +67,7 @@ def run_session(name, cwd, cfg, prompt, evidence, model='sonnet', cap=SESSION_CA
     seen, total, status = {}, 0, 'ok'
     own_partial_old = os.path.join(evidence, f'{name}.partial.json')
     if os.path.exists(own_partial_old):  # re-run of an interrupted name: its old partial is already inside `used`; keep it as recorded spend
-        json.dump({'total': agg_recorded(evidence) + json.load(open(own_partial_old)).get('total', 0)}, open(os.path.join(evidence, 'aggregate.json'), 'w'))
+        json.dump({'total': agg_recorded(evidence) + json.load(open(own_partial_old, encoding='utf-8')).get('total', 0)}, open(os.path.join(evidence, 'aggregate.json'), 'w', encoding='utf-8'))
         os.remove(own_partial_old)
     # headless runs cannot answer permission prompts: allow edits in the fixture copy and only the commands the tasks need
     perms = ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(python3:*)', 'Bash(python:*)', 'Bash(pytest:*)', 'Bash(git diff:*)', 'Bash(git status:*)', 'Bash(ls:*)']
@@ -81,7 +81,7 @@ def run_session(name, cwd, cfg, prompt, evidence, model='sonnet', cap=SESSION_CA
     wall.start()
     partial = os.path.join(evidence, f'{name}.partial.json')
     try:
-        with open(path, 'w') as raw:
+        with open(path, 'w', encoding='utf-8') as raw:
             for line in pr.stdout:
                 raw.write(line)
                 raw.flush()
@@ -93,7 +93,7 @@ def run_session(name, cwd, cfg, prompt, evidence, model='sonnet', cap=SESSION_CA
                 if isinstance(u, dict) and m.get('id'):
                     seen[m['id']] = u  # last usage per reply id wins (streamed replies repeat)
                     total = sum(usage_total(x) for x in seen.values())
-                    json.dump({'total': total}, open(partial, 'w'))  # survives a killed runner
+                    json.dump({'total': total}, open(partial, 'w', encoding='utf-8'))  # survives a killed runner
                     if total >= limit:
                         status = why
                         pr.kill()
@@ -113,10 +113,10 @@ def run_session(name, cwd, cfg, prompt, evidence, model='sonnet', cap=SESSION_CA
     if status == 'ok' and pr.returncode not in (0, None):
         status = 'error'
     agg = agg_recorded(evidence) + total  # orphan partials stay counted via their own files, never folded in twice
-    json.dump({'total': agg, 'last': name, 'time': time.strftime('%F %T')}, open(os.path.join(evidence, 'aggregate.json'), 'w'))
+    json.dump({'total': agg, 'last': name, 'time': time.strftime('%F %T')}, open(os.path.join(evidence, 'aggregate.json'), 'w', encoding='utf-8'))
     res = dict(status=status, total=total, parts=parts, non_cache=parts['input_tokens'] + parts['output_tokens'] + parts['cache_creation_input_tokens'],
                aggregate=agg, path=path, returncode=pr.returncode)
-    json.dump(res, open(os.path.join(evidence, f'{name}.result.json'), 'w'), indent=1)
+    json.dump(res, open(os.path.join(evidence, f'{name}.result.json'), 'w', encoding='utf-8'), indent=1)
     if os.path.exists(partial):
         os.remove(partial)
     return res
@@ -152,7 +152,7 @@ def main(argv):
     ap.add_argument('--extra-settings'); ap.add_argument('--resume'); ap.add_argument('--model', default='sonnet'); ap.add_argument('--cap', type=int, default=SESSION_CAP); ap.add_argument('--agg-cap', type=int, default=AGG_CAP)
     a = ap.parse_args(argv)
     extra = (['--settings', a.extra_settings] if a.extra_settings else []) + (['--resume', a.resume] if a.resume else [])
-    r = run_session(a.name, a.cwd, a.config, open(a.prompt_file).read(), a.evidence, a.model, a.cap, a.agg_cap, extra)
+    r = run_session(a.name, a.cwd, a.config, open(a.prompt_file, encoding='utf-8').read(), a.evidence, a.model, a.cap, a.agg_cap, extra)
     print(json.dumps(r))
     return 0 if r['status'] == 'ok' else 3
 

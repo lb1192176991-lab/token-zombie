@@ -29,7 +29,7 @@ def scan(files):
     for p in files:
         use = {}
         try:
-            for ln in open(p, errors='replace'):
+            for ln in open(p, errors='replace', encoding='utf-8'):
                 if '"tool_use"' not in ln and '"tool_result"' not in ln:
                     continue
                 try:
@@ -65,7 +65,7 @@ def costly(n=15, write=True):
     if write:
         try:
             os.makedirs(STATE, exist_ok=True)
-            json.dump(hot, open(os.path.join(STATE, 'costly.json'), 'w'))
+            json.dump(hot, open(os.path.join(STATE, 'costly.json'), 'w', encoding='utf-8'))
             print(f'{len(hot)} kinds averaging >= 1500 tok saved to costly.json: the policy hook now warns before the same command runs (cap its output with | head, --stat, or rtk). Advice only.')
         except OSError:
             pass
@@ -75,7 +75,7 @@ def costly(n=15, write=True):
 def noise(cwd, apply=False):
     sp = os.path.join(cwd, '.claude', 'settings.json')
     try:
-        cur = json.load(open(sp))
+        cur = json.load(open(sp, encoding='utf-8'))
     except (OSError, ValueError):
         cur = {}
     have = set((cur.get('permissions') or {}).get('deny') or [])
@@ -90,10 +90,10 @@ def noise(cwd, apply=False):
         print(f'DRY RUN. Apply to {sp} (backup .bak, edits only permissions.deny): tz noise --apply')
         return 0
     if os.path.exists(sp):
-        open(sp + '.bak', 'w').write(open(sp).read())
+        open(sp + '.bak', 'w', encoding='utf-8').write(open(sp, encoding='utf-8').read())
     os.makedirs(os.path.dirname(sp), exist_ok=True)
     cur.setdefault('permissions', {}).setdefault('deny', []).extend(new)
-    json.dump(cur, open(sp, 'w'), indent=2)
+    json.dump(cur, open(sp, 'w', encoding='utf-8'), indent=2)
     print(f'added {len(new)} rules to {sp}; undo: restore {sp}.bak')
     return 0
 

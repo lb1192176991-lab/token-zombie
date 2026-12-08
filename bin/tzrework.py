@@ -21,7 +21,7 @@ def analyse(path):
     calls, res = {}, {}
     order = []
     try:
-        for ln in open(path, errors='replace'):
+        for ln in open(path, errors='replace', encoding='utf-8'):
             try:
                 d = json.loads(ln)
             except Exception:
@@ -73,7 +73,7 @@ def parse_failures(text):
 
 def detect_cmd(root):
     j = os.path.join(root, 'package.json')
-    if os.path.isfile(j) and '"test"' in open(j, errors='ignore').read():
+    if os.path.isfile(j) and '"test"' in open(j, errors='ignore', encoding='utf-8').read():
         return 'npm test'
     if os.path.isfile(os.path.join(root, 'run_all.sh')) or os.path.isfile(os.path.join(root, 'tests', 'run_all.sh')):
         return 'bash ' + ('tests/' if os.path.isfile(os.path.join(root, 'tests', 'run_all.sh')) else '') + 'run_all.sh'
@@ -90,7 +90,7 @@ def tests_main(argv):
     cmd = argv[argv.index('--cmd') + 1] if '--cmd' in argv else ''
     root = os.path.abspath(next((x for x in a if os.path.isdir(x)), os.getcwd()))
     if log:
-        text, rc, src = open(log, errors='replace').read(), None, 'log ' + log
+        text, rc, src = open(log, errors='replace', encoding='utf-8').read(), None, 'log ' + log
     else:
         cmd = cmd or detect_cmd(root)
         if not cmd:

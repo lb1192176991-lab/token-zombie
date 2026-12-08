@@ -47,7 +47,7 @@ def session(path):
     ev = []  # (reply index when it entered context, segment, kind, chars)
     seg, tz_on, last_gen, gen = 0, False, {}, 0
     trimmed_paths = set()
-    for ln in open(path, errors='replace'):
+    for ln in open(path, errors='replace', encoding='utf-8'):
         if '"isCompactSummary":true' in ln or '"type":"summary"' in ln[:40]:
             seg += 1
         try:

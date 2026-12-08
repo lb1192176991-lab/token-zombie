@@ -565,7 +565,7 @@ def cmd_record(opts, workload):
     ident = name + '.' + qualname
     folder = os.path.join(STORE, ident)
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(STORE, '.gitignore'), 'w') as f:
+    with open(os.path.join(STORE, '.gitignore'), 'w', encoding='utf-8') as f:
         f.write('*\n')  # recordings hold real app data: never commit them
     data = ''.join(json.dumps(c) + '\n' for c in real + extra).encode('ascii')
     with open(os.path.join(folder, 'calls.jsonl'), 'wb') as f:
@@ -573,7 +573,7 @@ def cmd_record(opts, workload):
     meta = {'module': name, 'qualname': qualname, 'base': os.path.relpath(base), 'python': sys.executable,
             'recorded': len(real), 'sha256': hashlib.sha256(data).hexdigest(),
             'original_ns': per_call_ns(original, real)}
-    with open(os.path.join(folder, 'meta.json'), 'w') as f:
+    with open(os.path.join(folder, 'meta.json'), 'w', encoding='utf-8') as f:
         json.dump(meta, f, indent=1)
     print('recorded %d of %d calls + %d derived [actual] -> %s' % (len(real), recorder.calls, len(extra), folder))
     if recorder.skipped:
@@ -626,7 +626,7 @@ def cmd_verify(opts, _workload):
     """Replay every recorded call against the new code. 0 same and faster, 1 differs, 3 same but not faster."""
     folder = os.path.join(STORE, opts.id)
     try:
-        with open(os.path.join(folder, 'meta.json')) as f:
+        with open(os.path.join(folder, 'meta.json'), encoding='utf-8') as f:
             meta = json.load(f)
         with open(os.path.join(folder, 'calls.jsonl'), 'rb') as f:
             data = f.read()

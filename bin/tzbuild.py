@@ -34,7 +34,7 @@ def files(root, exts=CODE, limit=2000):
 
 def text(p):
     try:
-        return open(p, errors='ignore').read()
+        return open(p, errors='ignore', encoding='utf-8').read()
     except OSError:
         return ''
 
@@ -72,7 +72,7 @@ def reuse(a):
         print('%-8s %-42s %-12s %s' % (v, r, lic, why))
     try:
         os.makedirs(STATE, exist_ok=True)
-        json.dump({r: dict(licence=l, verdict=v) for r, l, v, _ in rows}, open(os.path.join(STATE, 'reuse.json'), 'w'))
+        json.dump({r: dict(licence=l, verdict=v) for r, l, v, _ in rows}, open(os.path.join(STATE, 'reuse.json'), 'w', encoding='utf-8'))
     except OSError:
         pass
     print('boundary: no decompiling or copying of proprietary code; behaviour from public docs, outputs and APIs only (clean-room).')
@@ -196,7 +196,7 @@ def coord(a):
     """Note board between agents. post TEXT [--after ID] | list | claim ID | done ID | handoff ID WHO [NOTE] | wait ID [--timeout S]"""
     p = os.path.join(STATE, 'coord.json')
     try:
-        b = json.load(open(p))
+        b = json.load(open(p, encoding='utf-8'))
     except Exception:
         b = []
     me = os.environ.get('CLAUDE_SESSION_ID', 'me')[:12]
@@ -230,7 +230,7 @@ def coord(a):
         t0 = time.time()
         while True:
             try:
-                b = json.load(open(p))
+                b = json.load(open(p, encoding='utf-8'))
             except Exception:
                 b = []
             x = byid(a[1])
@@ -244,7 +244,7 @@ def coord(a):
     elif op != 'list':
         print('usage: tz coord post TEXT [--after ID] | list | claim ID | done ID | handoff ID WHO [NOTE] | wait ID [--timeout S]', file=sys.stderr); return 2
     os.makedirs(STATE, exist_ok=True)
-    json.dump(b, open(p + '.tmp', 'w')); os.replace(p + '.tmp', p)
+    json.dump(b, open(p + '.tmp', 'w', encoding='utf-8')); os.replace(p + '.tmp', p)
     for x in b[-20:]:
         print('#%-3d %-8s %-12s %s%s' % (x['id'], x['status'], x['who'], x['note'], ' (after #%s)' % x['after'] if x.get('after') else ''))
     return 0

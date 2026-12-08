@@ -12,14 +12,14 @@ ET = lambda chars: chars // 4  # est tokens
 
 def _load(p, d):
     try:
-        return json.load(open(p))
+        return json.load(open(p, encoding='utf-8'))
     except Exception:
         return d
 
 
 def _save(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump(o, open(p + '.tmp', 'w'))
+    json.dump(o, open(p + '.tmp', 'w', encoding='utf-8'))
     os.replace(p + '.tmp', p)
 
 
@@ -316,7 +316,7 @@ def keep_day(d, now=None):
     h[time.strftime('%Y-%m-%d', time.localtime(now or time.time()))] = {
         'used': sum(v[1] + v[2] for v in d['use'].values()), 'calls': sum(v[0] for v in d['use'].values()), **d['ledger']}
     try:
-        os.makedirs(STATE, exist_ok=True); json.dump(h, open(p, 'w'))
+        os.makedirs(STATE, exist_ok=True); json.dump(h, open(p, 'w', encoding='utf-8'))
     except Exception:
         pass
     return h
@@ -386,7 +386,7 @@ def fresh_file(fs=None):
         today = fresh_saved(now, (now - mid) / 3600)  # same window as the TOKENS SAVED tile (since local midnight)
         json.dump({'ts': int(now), 'tok': sum(x[3] for x in fs), 'n': len(fs), 'today': sum(x[3] for x in today), 'n_today': len(today),
                    'basis': 'EST counterfactual from measured ctx'},
-                  open(os.path.join(STATE, 'fresh.json'), 'w'))
+                  open(os.path.join(STATE, 'fresh.json'), 'w', encoding='utf-8'))
     except Exception:
         pass
     return fs

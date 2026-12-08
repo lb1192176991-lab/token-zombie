@@ -116,7 +116,7 @@ def tree(observations):
 def _rows(path):
     """JSON objects of a transcript; unreadable files and broken lines are skipped."""
     try:
-        with open(path, errors='replace') as f:
+        with open(path, errors='replace', encoding='utf-8') as f:
             for line in f:
                 try:
                     d = json.loads(line)

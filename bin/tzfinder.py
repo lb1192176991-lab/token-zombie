@@ -17,7 +17,7 @@ def catalog():
     out = []
     for p in (os.path.join(HERE, '..', 'catalog', 'skills-seed.json'), os.path.join(STATE, 'catalog.json')):
         try:
-            out += json.load(open(p))
+            out += json.load(open(p, encoding='utf-8'))
         except (OSError, ValueError):
             pass
     seen, res = set(), []
@@ -73,7 +73,7 @@ def stage(d, force=False):
         shutil.rmtree(dst)
     shutil.copytree(os.path.abspath(d), dst, ignore=shutil.ignore_patterns('.git'))
     pv = dict(pv, source=os.path.abspath(d), hash=_hash(os.path.abspath(d)))
-    json.dump(pv, open(os.path.join(dst, '.tz-manifest.json'), 'w'), indent=1)
+    json.dump(pv, open(os.path.join(dst, '.tz-manifest.json'), 'w', encoding='utf-8'), indent=1)
     return {'staged': dst, 'preview': pv}
 
 
@@ -132,7 +132,7 @@ def updates():
     res = []
     for n in sorted(os.listdir(base)) if os.path.isdir(base) else []:
         try:
-            m = json.load(open(os.path.join(base, n, '.tz-manifest.json')))
+            m = json.load(open(os.path.join(base, n, '.tz-manifest.json'), encoding='utf-8'))
         except (OSError, ValueError):
             continue
         src = m.get('source')

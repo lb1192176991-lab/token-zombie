@@ -20,7 +20,7 @@ def detect(root):
     ind, q, n = collections.Counter(), collections.Counter(), 0
     for f in files(root):
         try:
-            for l in open(f, errors='ignore').read().splitlines()[:300]:
+            for l in open(f, errors='ignore', encoding='utf-8').read().splitlines()[:300]:
                 m = re.match(r'^(\t+| +)\S', l)
                 if m:
                     ind['tabs' if m.group(1)[0] == '\t' else '%d-space' % min(len(m.group(1)), 4)] += 1 if len(m.group(1)) in (2, 4) or m.group(1)[0] == '\t' else 0
@@ -51,7 +51,7 @@ def check(root):
     info = {}
     for f in fl:
         try:
-            txt = open(f, errors='ignore').read()
+            txt = open(f, errors='ignore', encoding='utf-8').read()
         except OSError:
             continue
         rel = os.path.relpath(f, root).replace('\\', '/')

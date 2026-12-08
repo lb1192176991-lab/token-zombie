@@ -31,7 +31,7 @@ def _rec(root):
 
 def load(root):
     try:
-        return json.load(open(_rec(root)))
+        return json.load(open(_rec(root), encoding='utf-8'))
     except Exception:
         return {'items': {}}
 
@@ -39,7 +39,7 @@ def load(root):
 def save(root, d):
     os.makedirs(os.path.dirname(_rec(root)), exist_ok=True)
     d['at'] = time.strftime('%Y-%m-%d %H:%M')
-    json.dump(d, open(_rec(root), 'w'), indent=1)
+    json.dump(d, open(_rec(root), 'w', encoding='utf-8'), indent=1)
 
 
 def auto(root):
@@ -51,12 +51,12 @@ def auto(root):
         if f.startswith('third_party/') or f.endswith(('.png', '.jpg', '.gif', '.zip', '.mp3', '.wav')):
             continue
         try:
-            if SECRET.search(open(os.path.join(root, f), errors='ignore').read(200000)):
+            if SECRET.search(open(os.path.join(root, f), errors='ignore', encoding='utf-8').read(200000)):
                 hits.append(f)
         except OSError:
             pass
     out['S1'] = ('fail', 'secret pattern in: ' + ', '.join(hits[:5])) if hits else ('ok', 'no secret pattern in %d tracked files' % len(files))
-    gi = open(os.path.join(root, '.gitignore')).read() if os.path.exists(os.path.join(root, '.gitignore')) else ''
+    gi = open(os.path.join(root, '.gitignore'), encoding='utf-8').read() if os.path.exists(os.path.join(root, '.gitignore')) else ''
     out['S3'] = ('ok', '.gitignore lists .env') if re.search(r'^\.env', gi, re.M) else ('fail', '.gitignore does not list .env')
     for k, _, names in LEGAL:
         found = next((n for n in names if os.path.exists(os.path.join(root, n))), None)

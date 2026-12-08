@@ -22,7 +22,7 @@ def changed(cwd):
     added = [l[1:] for l in sh(['git', 'diff', '-U0', 'HEAD'], cwd).splitlines() if l.startswith('+') and not l.startswith('+++')]
     for f in untracked:
         try:
-            added += open(os.path.join(cwd, f), errors='ignore').read().splitlines()[:2000]
+            added += open(os.path.join(cwd, f), errors='ignore', encoding='utf-8').read().splitlines()[:2000]
         except Exception:
             pass
     return tracked, untracked, added
@@ -38,7 +38,7 @@ def have(tool):
 
 def read(cwd, f):
     try:
-        return open(os.path.join(cwd, f), errors='ignore').read()
+        return open(os.path.join(cwd, f), errors='ignore', encoding='utf-8').read()
     except OSError:
         return ''
 
@@ -84,7 +84,7 @@ def syntax(files, cwd):
             continue
         if f.endswith('.py'):
             try:
-                compile(open(p, errors='ignore').read(), f, 'exec')
+                compile(open(p, errors='ignore', encoding='utf-8').read(), f, 'exec')
             except SyntaxError as e:
                 bad.append('%s line %s: %s' % (f, e.lineno, e.msg))
         elif f.endswith(('.js', '.mjs', '.cjs')) and have('node'):
@@ -132,7 +132,7 @@ def gate(task, cwd='.', test=None, build=None, allow=None, run_id=None, timeout=
         iss += ['outside task scope: ' + f for f in untracked if not any(f == a or f.startswith(a.rstrip('/') + '/') for a in allow)]
     add('diff', not iss, '; '.join(iss[:5]))
     try:
-        owners = json.load(open(tzagent.owners_path()))
+        owners = json.load(open(tzagent.owners_path(), encoding='utf-8'))
     except Exception:
         owners = {}
     clash = [f for f in files if owners.get(f) not in (None, task)]
@@ -173,7 +173,7 @@ def gate(task, cwd='.', test=None, build=None, allow=None, run_id=None, timeout=
             add(name, False, '%s: %s' % (type(e).__name__, e))
     if run_id:
         try:
-            cp = json.load(open(os.path.join(tzagent.STATE, 'agent', run_id + '.json')))
+            cp = json.load(open(os.path.join(tzagent.STATE, 'agent', run_id + '.json'), encoding='utf-8'))
             rows = cp.get('rows', cp) if isinstance(cp, dict) else cp
             add('checkpoint', bool(rows), '%d phase row(s) recorded' % len(rows))
         except Exception as e:

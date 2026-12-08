@@ -79,7 +79,7 @@ def check(files, cwd):
             continue  # new file: nothing to break
         old = sigs(r.stdout)
         try:
-            new_src = open(os.path.join(cwd, f)).read()
+            new_src = open(os.path.join(cwd, f), encoding='utf-8').read()
         except OSError:
             new_src = ''  # deleted
         new = sigs(new_src) if new_src else {}

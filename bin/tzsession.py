@@ -45,7 +45,7 @@ def handoff(cwd, task='', now=None):
     try:
         import hashlib as h
         lp = os.path.expanduser('~/.claude/token-zombie/last-' + h.sha1(cwd.encode()).hexdigest()[:10] + '.md')
-        for l in open(lp).read().splitlines():
+        for l in open(lp, encoding='utf-8').read().splitlines():
             if l.startswith('Last test:'):
                 test = l[10:].strip()
     except Exception:
@@ -82,7 +82,7 @@ def _stamp(sid, tier):
     if os.path.exists(p):
         return False
     os.makedirs(base, exist_ok=True)
-    open(p, 'w').close()
+    open(p, 'w', encoding='utf-8').close()
     return True
 
 

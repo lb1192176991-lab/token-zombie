@@ -19,7 +19,7 @@ def sdir():
 
 def read(name, dflt):
     try:
-        v = json.load(open(os.path.join(sdir(), name)))
+        v = json.load(open(os.path.join(sdir(), name), encoding='utf-8'))
         return v if isinstance(v, type(dflt)) else dflt
     except Exception:
         return dflt
@@ -28,7 +28,7 @@ def read(name, dflt):
 def write(name, obj):
     p = os.path.join(sdir(), name)
     tmp = f'{p}.{os.getpid()}.tmp'
-    json.dump(obj, open(tmp, 'w'), indent=1)
+    json.dump(obj, open(tmp, 'w', encoding='utf-8'), indent=1)
     os.replace(tmp, p)
 
 

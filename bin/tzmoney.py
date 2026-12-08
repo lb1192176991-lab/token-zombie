@@ -17,7 +17,7 @@ def split(model, inp, cr, cw5=0, cw1=0, out=0):
 
 def scan(path):
     t = dict(inp=0, cr=0, cw5=0, cw1=0, out=0); model = None; ids = set()
-    for l in open(path, errors='ignore'):
+    for l in open(path, errors='ignore', encoding='utf-8'):
         try: d = json.loads(l)
         except ValueError: continue
         m = d.get('message')

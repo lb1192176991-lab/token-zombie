@@ -20,7 +20,7 @@ def _path(sid):
 
 def _load(sid):
     try:
-        st = json.load(open(_path(sid)))
+        st = json.load(open(_path(sid), encoding='utf-8'))
         if isinstance(st, dict) and isinstance(st.get('ev'), list):
             st.setdefault('said', {})
             return st

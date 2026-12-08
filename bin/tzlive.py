@@ -76,7 +76,7 @@ def blank():
 
 def _load(p):
     try:
-        v = json.load(open(p))
+        v = json.load(open(p, encoding='utf-8'))
         return v if isinstance(v, dict) and 'hooks' in v else blank()
     except Exception:
         return blank()
@@ -85,12 +85,12 @@ def _load(p):
 def edit(session, fn):
     """Locked read-modify-write; fn(state) returns a value. Never raises past the caller's try."""
     p = path(session)
-    with open(p + '.lock', 'w') as lk:
+    with open(p + '.lock', 'w', encoding='utf-8') as lk:
         xlock(lk)
         s = _load(p)
         r = fn(s)
         tmp = f'{p}.{os.getpid()}.tmp'
-        json.dump(s, open(tmp, 'w'))
+        json.dump(s, open(tmp, 'w', encoding='utf-8'))
         os.replace(tmp, p)
     return r
 
@@ -317,7 +317,7 @@ def verify_compact(sid, summary, out=None):
     note = os.path.join(out or sdir(), f"compact-{sid}.md")
     if not isinstance(summary, str) or not summary.strip() or not os.path.isfile(note):
         return dict(verdict='unknown', note=note if os.path.isfile(note) else '')
-    txt = open(note).read()
+    txt = open(note, encoding='utf-8').read()
     terms = []
     for ln in txt.splitlines()[1:]:  # key facts: file names, the owner's last ask words, test command
         for w in re.findall(r"[\w./-]{5,}", ln.split(':', 1)[-1]):
@@ -355,7 +355,7 @@ def skill_inventory(home=None):
     active, parked = count(os.path.join(cl, 'skills')), count(os.path.join(cl, 'skills-off'))
     cache = os.path.join(cl, 'plugins', 'cache')
     try:
-        en = [k for k, v in (json.load(open(os.path.join(cl, 'settings.json'))).get('enabledPlugins') or {}).items() if v]
+        en = [k for k, v in (json.load(open(os.path.join(cl, 'settings.json'), encoding='utf-8')).get('enabledPlugins') or {}).items() if v]
     except Exception:
         en = []
     plug_all = count(cache)

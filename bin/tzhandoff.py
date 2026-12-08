@@ -111,7 +111,7 @@ def memory_tail(cwd, n=MEM_TAIL):
 def chain_id(cwd, task=''):
     """Stable id linking successive handoffs of one task: reuse the previous state's chain, else new. Returns (chain, seq)."""
     try:
-        old = json.load(open(task_path(cwd, task)))
+        old = json.load(open(task_path(cwd, task), encoding='utf-8'))
         return old.get('chain') or hashlib.sha1((cwd + task + str(old.get('time'))).encode()).hexdigest()[:8], int(old.get('seq', 0)) + 1
     except Exception:
         return hashlib.sha1((cwd + task + str(time.time())).encode()).hexdigest()[:8], 1
@@ -120,7 +120,7 @@ def chain_id(cwd, task=''):
 def import_jsonl(path, n=8):
     """Facts from a crashed/ended chat log (MEASURED, no model call): last user asks, files edited, last tool errors. Bad/partial lines skipped."""
     asks, files, errs = [], [], []
-    for ln in open(path, errors='replace'):
+    for ln in open(path, errors='replace', encoding='utf-8'):
         try:
             m = json.loads(ln).get('message') or {}
         except Exception:
@@ -155,7 +155,7 @@ def handoff(cwd, task='', done=(), left=(), nxt='', test_cmd='', facts=()):
              'left': list(left), 'next': nxt, 'test': test, **snap}
     tp = task_path(cwd, task)
     os.makedirs(os.path.dirname(tp), exist_ok=True)
-    json.dump(state, open(tp + '.tmp', 'w'), indent=1)
+    json.dump(state, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
     os.replace(tp + '.tmp', tp)
     verified = test['ok'] is True
     lines = [f"# Handoff {state['time']} (tz): {task or 'task'} [chain {chain} #{seq}]",
@@ -177,10 +177,10 @@ def resume(cwd, run_tests=False):
     """Compare saved state with now. Returns (text, drift list). Read-only for the work tree."""
     try:
         sp = newest_task(cwd) or ''
-        s = json.load(open(sp))
+        s = json.load(open(sp, encoding='utf-8'))
         try:  # continuation-consumed signal: a new chat read this handoff (TZ's own state file, fail open)
             s['consumed'] = list(s.get('consumed') or [])[-4:] + [int(time.time())]
-            json.dump(s, open(sp, 'w'), indent=1)
+            json.dump(s, open(sp, 'w', encoding='utf-8'), indent=1)
         except OSError:
             pass
     except (OSError, ValueError):
@@ -253,7 +253,7 @@ def auto_note(cwd, used=0):
         if os.path.exists(p) and AUTO not in open(p, encoding='utf-8', errors='ignore').read(200):
             return None
         try:
-            st = json.load(open(newest_task(cwd) or ''))
+            st = json.load(open(newest_task(cwd) or '', encoding='utf-8'))
         except (OSError, ValueError, TypeError):
             st = {}
         snap = snapshot(cwd)
@@ -278,11 +278,11 @@ def checkpoint(cwd):
     Returns state path or None if there is no task state yet."""
     tp = newest_task(cwd)
     try:
-        s = json.load(open(tp or ''))
+        s = json.load(open(tp or '', encoding='utf-8'))
     except (OSError, ValueError):
         return None
     s.update(snapshot(cwd), time=time.strftime('%Y-%m-%d %H:%M'), checkpoint=True)
-    json.dump(s, open(tp + '.tmp', 'w'), indent=1)
+    json.dump(s, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
     os.replace(tp + '.tmp', tp)
     daily(cwd, f"checkpoint: {s.get('task') or 'task'} ({len(s['changed'])} uncommitted)")
     return tp
@@ -293,7 +293,7 @@ def wrap(cwd, summary='', decisions=(), test_cmd='', force=False):
     Decisions go to MASTER.md, one line to DAILY.md. Returns (status, message)."""
     tp = newest_task(cwd)
     try:
-        s = json.load(open(tp or ''))
+        s = json.load(open(tp or '', encoding='utf-8'))
     except (OSError, ValueError):
         return 'no-state', 'tz task-wrap: no task state. Run tz handoff first.'
     ok = None
@@ -308,7 +308,7 @@ def wrap(cwd, summary='', decisions=(), test_cmd='', force=False):
     if status == 'open':
         return 'open', 'tz task-wrap: not closed. Pass --test "<your test command>" and make it pass, or --force for done-unverified.' + (' (files changed since last handoff)' if drift else '')
     s.update(snap, status=status, time=time.strftime('%Y-%m-%d %H:%M'), next='start the next task in a fresh session')
-    json.dump(s, open(tp + '.tmp', 'w'), indent=1)
+    json.dump(s, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
     os.replace(tp + '.tmp', tp)
     for d in decisions:
         remember(cwd, d)
@@ -385,7 +385,7 @@ def main(argv):
         return 0
     if a.run_test:
         try:
-            rec = json.load(open(newest_task(cwd) or '')).get('test', {}).get('cmd', '')
+            rec = json.load(open(newest_task(cwd) or '', encoding='utf-8')).get('test', {}).get('cmd', '')
         except (OSError, ValueError):
             rec = ''
         if not confirm(rec, a.yes):

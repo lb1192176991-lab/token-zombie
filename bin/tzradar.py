@@ -41,13 +41,13 @@ def sdir():
 
 def jload(name, default):
     try:
-        with open(os.path.join(sdir(), name)) as f: return json.load(f)
+        with open(os.path.join(sdir(), name), encoding='utf-8') as f: return json.load(f)
     except Exception: return default
 
 
 def jsave(name, d):
     p = os.path.join(sdir(), name)
-    with open(p + '.tmp', 'w') as f: json.dump(d, f, indent=1)
+    with open(p + '.tmp', 'w', encoding='utf-8') as f: json.dump(d, f, indent=1)
     os.replace(p + '.tmp', p)
 
 

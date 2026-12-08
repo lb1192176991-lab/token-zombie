@@ -143,8 +143,8 @@ def _shared(cwd):
     common = dot
     if os.path.isfile(dot):  # linked worktree: .git -> gitdir -> commondir
         try:
-            gd = os.path.normpath(os.path.join(top, open(dot).read().split('gitdir:', 1)[1].strip()))
-            common = os.path.normpath(os.path.join(gd, open(os.path.join(gd, 'commondir')).read().strip()))
+            gd = os.path.normpath(os.path.join(top, open(dot, encoding='utf-8').read().split('gitdir:', 1)[1].strip()))
+            common = os.path.normpath(os.path.join(gd, open(os.path.join(gd, 'commondir'), encoding='utf-8').read().strip()))
         except (OSError, IndexError):
             return '', ''
     rel = os.path.relpath(os.path.abspath(cwd), top)
@@ -157,7 +157,7 @@ def board(cwd):
         if base:
             try:
                 os.makedirs(base, exist_ok=True)
-                open(os.path.join(base, '.lock'), 'a').close()
+                open(os.path.join(base, '.lock'), 'a', encoding='utf-8').close()
                 return base, pre
             except OSError:
                 pass
@@ -167,7 +167,7 @@ def board(cwd):
 @contextlib.contextmanager
 def locked(cwd):
     """One writer at a time across processes; the OS frees the lock if the holder dies. Not re-entrant."""
-    with open(os.path.join(board(cwd)[0], '.lock'), 'a+') as f:
+    with open(os.path.join(board(cwd)[0], '.lock'), 'a+', encoding='utf-8') as f:
         if fcntl:
             fcntl.flock(f, fcntl.LOCK_EX)  # released on close
             yield
@@ -189,7 +189,7 @@ def _cfile(cwd, tid):
 def record(cwd, t):
     """Live claim (or done marker) for this task, else None. Title must match: short ids get reused."""
     try:
-        r = json.load(open(_cfile(cwd, t['id'])))
+        r = json.load(open(_cfile(cwd, t['id']), encoding='utf-8'))
         if r.get('title') != t.get('title', '') or not r.get('by'):
             return None
         return r if r.get('done') or r.get('until', 0) > time.time() else None
@@ -200,7 +200,7 @@ def record(cwd, t):
 def _write(cwd, t, **rec):
     p = _cfile(cwd, t['id'])
     tmp = f'{p}.{os.getpid()}.tmp'
-    json.dump(dict(id=t['id'], title=t.get('title', ''), dir=os.path.abspath(cwd), **rec), open(tmp, 'w'))
+    json.dump(dict(id=t['id'], title=t.get('title', ''), dir=os.path.abspath(cwd), **rec), open(tmp, 'w', encoding='utf-8'))
     os.replace(tmp, p)
 
 

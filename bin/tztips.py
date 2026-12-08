@@ -159,7 +159,7 @@ def instr_fix(report, apply=False, backup_dir=None):
                     undo.append({'path': a['path'], 'backup': _sha_copy(a['path'], backup_dir)})
                     open(a['path'], 'w', encoding='utf-8').write(a['with'] + '\n')
             idx = os.path.join(backup_dir, 'instr-undo.json')
-            json.dump(undo, open(idx, 'w'))
+            json.dump(undo, open(idx, 'w', encoding='utf-8'))
             for a in plan:
                 a['applied'] = a['action'] == 'replace'
             plan.append({'action': 'undo-info', 'undo': undo, 'restore': 'tz instr --fix --restore'})
@@ -171,7 +171,7 @@ def instr_fix(report, apply=False, backup_dir=None):
 def instr_restore(backup_dir):
     n = 0
     try:
-        for u in json.load(open(os.path.join(backup_dir, 'instr-undo.json'))):
+        for u in json.load(open(os.path.join(backup_dir, 'instr-undo.json'), encoding='utf-8')):
             shutil.copy2(u['backup'], u['path']); n += 1
     except Exception:
         pass
@@ -457,8 +457,8 @@ def apply_defaults(path, changes, backup_dir):
             shutil.copy2(path, os.path.join(backup_dir, 'settings.json.bak'))
         for k, old, new in real:
             _setk(s, k, new)
-        json.dump(s, open(path, 'w'), indent=2)
-        json.dump({'path': path, 'applied': [[k, o, n] for k, o, n in real]}, open(os.path.join(backup_dir, 'defaults-state.json'), 'w'))
+        json.dump(s, open(path, 'w', encoding='utf-8'), indent=2)
+        json.dump({'path': path, 'applied': [[k, o, n] for k, o, n in real]}, open(os.path.join(backup_dir, 'defaults-state.json'), 'w', encoding='utf-8'))
         return [k for k, _, _ in real]
     except Exception:
         return []
@@ -467,13 +467,13 @@ def apply_defaults(path, changes, backup_dir):
 def restore_defaults(path, backup_dir):
     """Undo exactly the keys apply_defaults set (old value restored, or key removed)."""
     try:
-        st = json.load(open(os.path.join(backup_dir, 'defaults-state.json')))
+        st = json.load(open(os.path.join(backup_dir, 'defaults-state.json'), encoding='utf-8'))
         s = json.loads(_read(path) or '{}')
         for k, old, new in st['applied']:
             _setk(s, k, old)
         if isinstance(s.get('env'), dict) and not s['env']:
             s.pop('env')
-        json.dump(s, open(path, 'w'), indent=2)
+        json.dump(s, open(path, 'w', encoding='utf-8'), indent=2)
         return [k for k, _, _ in st['applied']]
     except Exception:
         return []
@@ -579,7 +579,7 @@ def _state_path(sid=None):
 
 def _all():
     try:
-        d = json.load(open(_state_path()))
+        d = json.load(open(_state_path(), encoding='utf-8'))
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
@@ -599,7 +599,7 @@ def save_state(sid, st):
             del d[k]
         os.makedirs(os.path.dirname(_state_path()), exist_ok=True)
         tmp = _state_path() + '.tmp%d' % os.getpid()
-        json.dump(d, open(tmp, 'w'))
+        json.dump(d, open(tmp, 'w', encoding='utf-8'))
         os.replace(tmp, _state_path())
     except Exception:
         pass
@@ -696,7 +696,7 @@ def start_tips(data, home=None):
             plan = [c for c in defaults_plan(json.loads(_read(os.path.join(home, '.claude', 'settings.json')) or '{}'), {}) if c[0] != 'MISSING']
             if plan:
                 os.makedirs(os.path.dirname(flag), exist_ok=True)
-                open(flag, 'w').write('1')
+                open(flag, 'w', encoding='utf-8').write('1')
                 out.append('TOKEN ZOMBIE defaults: cheaper defaults available (%s). Show the owner the diff with `tz defaults`; '
                            'run `tz defaults apply --yes` only after their yes (undo: `tz defaults restore`).' % ', '.join(c[0] for c in plan))
         except Exception:
