@@ -52,9 +52,40 @@ ok('10 advisor only once', tt.advisor() == '')
 import tzprice
 ok('11 unknown new model priced by family', tzprice.family('claude-opus-9-1') == 'opus' and tzprice.family('claude-haiku-7') == 'haiku')
 ok('11 harbor uses alias', 'claude-sonnet-5' not in open(os.path.join(Z, 'bin', 'tzharbor.py')).read())
+# 12 trig_remember: fresh handoff decisions/lessons -> notes, deduped, no model call
+pr = tempfile.mkdtemp(); os.makedirs(os.path.join(pr, 'docs'))
+hf = os.path.join(pr, 'docs', 'HANDOFF.md')
+open(hf, 'w').write('# HANDOFF\n- Decided: captions render with the burn-in path only.\n- Lesson: never cut inside a word.\n- ok\n')
+ok('12 remember saves decision + lesson lines', tt.remember({'cwd': pr}) == 2 and len(os.listdir(tzremember.memory_dir(pr))) == 2)
+ok('12 remember skips an unchanged handoff', tt.remember({'cwd': pr}) == 0)
+open(hf, 'a').write('- Lesson: never cut inside a word.\n')
+ok('12 remember dedupes a repeated line', tt.remember({'cwd': pr}) == 0 and len(os.listdir(tzremember.memory_dir(pr))) == 2)
+ok('12 remember skipped for subagents', tt.remember({'cwd': pr, 'agent_id': 'a'}) == 0)
+# 13 trig_minimal: easy prompt -> short hint, once per session; not for broad tasks
+mh = tt.minimal({'session_id': 'm1', 'prompt': 'rename foo to bar in x.py'})
+ok('13 minimal hint on easy prompt', 'tz minimal' in mh and len(mh) < 200)
+ok('13 minimal once per session', tt.minimal({'session_id': 'm1', 'prompt': 'fix the typo in a.md'}) == '')
+ok('13 no minimal hint for broad task', tt.minimal({'session_id': 'm2', 'prompt': 'refactor the architecture across all files'}) == '')
+# 14 trig_cachealign: warn on volatile CLAUDE.md once per change
+cp = tempfile.mkdtemp(); open(os.path.join(cp, 'CLAUDE.md'), 'w').write('Rules\nToday is 2026-12-08 10:15\n')
+ca = tt.cachealign({'cwd': cp})
+ok('14 cachealign warns on volatile line', 'cachealign' in ca and 'line 2' in ca)
+ok('14 cachealign silent when unchanged', tt.cachealign({'cwd': cp}) == '')
+# 15 trig_cleanrules: setup suggests tz cleanrules on for a code project only
+cr = tempfile.mkdtemp(); open(os.path.join(cr, 'pyproject.toml'), 'w').write('')
+ok('15 cleanrules suggested for code project', 'tz cleanrules on' in tt.setup({'cwd': cr}))
+dp = tempfile.mkdtemp(); open(os.path.join(dp, 'CLAUDE.md'), 'w').write('x')
+ok('15 no cleanrules for non-code project', 'cleanrules' not in tt.setup({'cwd': dp}))
+os.environ['TZ_FEAT_TRIG_CLEANRULES'] = '0'
+cr2 = tempfile.mkdtemp(); open(os.path.join(cr2, 'go.mod'), 'w').write('')
+ok('off: TZ_FEAT_TRIG_CLEANRULES=0', 'cleanrules' not in tt.setup({'cwd': cr2}))
+del os.environ['TZ_FEAT_TRIG_CLEANRULES']
+os.environ['TZ_FEAT_TRIG_MINIMAL'] = '0'
+ok('off: TZ_FEAT_TRIG_MINIMAL=0', tt.minimal({'session_id': 'm9', 'prompt': 'rename a to b'}) == '')
+del os.environ['TZ_FEAT_TRIG_MINIMAL']
 # off switches + fail open
 os.environ['TZ_TRIGGERS'] = '0'
-ok('off: TZ_TRIGGERS=0 silences all', tt.prompt({'cwd': proj, 'prompt': 'caption timing render'}) == '' and tt.brief_rules() == '')
+ok('off: TZ_TRIGGERS=0 silences all', tt.prompt({'cwd': proj, 'prompt': 'caption timing render'}) == '' and tt.brief_rules() == '' and tt.remember({'cwd': pr}) == 0)
 del os.environ['TZ_TRIGGERS']
 os.environ['TZ_FEAT_TRIG_VERIFY'] = '0'
 ok('off: TZ_FEAT_TRIG_VERIFY=0', tt.verify({'last_assistant_message': 'Done: /nope/zz/gone.py'}) == '')

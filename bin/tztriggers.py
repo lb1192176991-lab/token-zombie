@@ -3,11 +3,14 @@
 # Each returns '' when off, not needed, or on any error. Local only: no model call, no network, no writes outside ~/.claude/token-zombie.
 # Off switches: TZ_TRIGGERS=0 (all), or TZ_FEAT_<NAME>=0 / config features.<name>=0 for one:
 #   trig_memory (task-start recall), trig_setup (first-open setup tips), trig_advisor (once per machine),
-#   trig_fallback (near-limit Codex offer), trig_verify (Stop: claimed files exist), trig_brief_rules (subagent rules).
+#   trig_fallback (near-limit Codex offer), trig_verify (Stop: claimed files exist), trig_brief_rules (subagent rules),
+#   trig_remember (Stop: decision/lesson lines of a fresh handoff -> tzremember), trig_minimal (easy prompt -> minimal hint),
+#   trig_cachealign (changed CLAUDE.md with volatile text -> warn), trig_cleanrules (code project -> suggest tz cleanrules on).
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-NAMES = ('trig_memory', 'trig_setup', 'trig_advisor', 'trig_fallback', 'trig_verify', 'trig_brief_rules')
+NAMES = ('trig_memory', 'trig_setup', 'trig_advisor', 'trig_fallback', 'trig_verify', 'trig_brief_rules',
+         'trig_remember', 'trig_minimal', 'trig_cachealign', 'trig_cleanrules')
 STOP = set('this that with from have what when where which there their about would could should into your them then than they will just make need want also only some more like does done please file files code'.split())
 MEM_MAX = 300
 
@@ -88,8 +91,11 @@ def setup(data):
             return ''
         import tzcapabilitiesrec
         r = tzcapabilitiesrec.recommend(root)
-        return ('TOKEN ZOMBIE setup (first open, nothing changed): signals %s; keep %d skill(s), %d park candidate(s). '
-                'Details: tz capabilitiesrec %s' % (', '.join(r['signals']) or 'none', len(r['skills']), len(r['park']), root))
+        s = ('TOKEN ZOMBIE setup (first open, nothing changed): signals %s; keep %d skill(s), %d park candidate(s). '
+             'Details: tz capabilitiesrec %s' % (', '.join(r['signals']) or 'none', len(r['skills']), len(r['park']), root))
+        if r.get('cleanrules') and on('trig_cleanrules'):
+            s += ' ' + r['cleanrules']
+        return s
     except Exception:
         return ''
 
@@ -158,11 +164,103 @@ def brief_rules(data=None):
         return ''
 
 
+KEEP_RE = re.compile(r'\b(decid\w*|decision|lesson|learn\w*|rule|never|always|do not|don\'t|must|owner wants)\b', re.I)
+REM_MAX = 5
+
+
+def _handoff_files(cwd):
+    """Handoff/continuation files of this project: integrity HANDOFF + DECISIONS, today's daily handoff."""
+    return [os.path.join(cwd, 'docs', 'HANDOFF.md'), os.path.join(cwd, 'docs', 'DECISIONS.md'),
+            os.path.join(cwd, 'handoffs', time.strftime('%Y-%m-%d') + '.md')]
+
+
+def remember(data):
+    """Stop / handoff save: decision and lesson lines of a handoff file changed since the last run -> tzremember notes.
+    Extracts from existing text only (no model call); one note per line key, so a repeat replaces instead of duplicating."""
+    if not on('trig_remember') or data.get('agent_id'):
+        return 0
+    try:
+        cwd = os.path.realpath(data.get('cwd') or os.getcwd())
+        if cwd == os.path.realpath(os.path.expanduser('~')):
+            return 0
+        import tzremember
+        n, seen = 0, set()
+        for f in _handoff_files(cwd):
+            try:
+                st = os.stat(f)
+            except OSError:
+                continue
+            if st.st_size > 200000 or not _once('rem-%s-%d-%d' % (f, int(st.st_mtime), st.st_size)):
+                continue  # unchanged since the last run: no read
+            for line in open(f, encoding='utf-8', errors='ignore').read().splitlines()[-200:]:
+                t = re.sub(r'^[\s#>*|-]+|\s+$', '', line)
+                t = re.sub(r'^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?\s*', '', t)
+                if not (25 <= len(t) <= 300) or not KEEP_RE.search(t) or t.lower().startswith(('decisions:', 'next action')):
+                    continue
+                key = 'auto ' + ' '.join(re.findall(r'[a-z0-9]+', t.lower())[:8])
+                if key in seen:
+                    continue
+                seen.add(key)
+                p = os.path.join(tzremember.memory_dir(cwd), tzremember._slug(key) + '.md')
+                if os.path.isfile(p) and open(p, encoding='utf-8').read().startswith(t):
+                    continue  # same note already saved
+                if tzremember.remember(key, t, ('auto', 'handoff'), root=cwd).get('ok'):
+                    n += 1
+                if n >= REM_MAX:
+                    return n
+        return n
+    except Exception:
+        return 0
+
+
+def minimal(data):
+    """Easy prompt (tz classify QUICK + minimal_check fits) -> one short minimal-profile hint, once per session."""
+    if not on('trig_minimal'):
+        return ''
+    try:
+        p = data.get('prompt') or ''
+        if not p.strip() or len(p) > 400:
+            return ''
+        import tzopt
+        if tzopt.classify(p)[0] != 'QUICK':
+            return ''
+        import tzcapabilitiesrec
+        if not tzcapabilitiesrec.minimal_check(p)['fits'] or not _once('min-%s' % data.get('session_id', 'x')):
+            return ''
+        return 'TOKEN ZOMBIE minimal: easy task: one tool, read only what it needs, smallest edit, one check, short reply (tz minimal).'
+    except Exception:
+        return ''
+
+
+def cachealign(data):
+    """Project/user CLAUDE.md changed since the last check and holds volatile text -> one warning line (tzcachealign)."""
+    if not on('trig_cachealign'):
+        return ''
+    try:
+        import tzcachealign
+        cwd = data.get('cwd') or os.getcwd()
+        out = []
+        for f in (os.path.join(cwd, 'CLAUDE.md'), os.path.expanduser('~/.claude/CLAUDE.md')):
+            try:
+                st = os.stat(f)
+            except OSError:
+                continue
+            if st.st_size > 65536 or not _once('ca-%s-%d-%d' % (os.path.realpath(f), int(st.st_mtime), st.st_size)):
+                continue  # big or unchanged: skip (keeps the prompt hook cheap)
+            hits = tzcachealign.scan(open(f, encoding='utf-8', errors='ignore').read())
+            if hits:
+                out.append('%s line %s (%s)' % (f, ','.join(str(h['line']) for h in hits[:3]), hits[0]['kind']))
+        return ('TOKEN ZOMBIE cachealign: volatile text breaks the prompt cache in %s; move it below the stable text (tz cachealign FILE).'
+                % '; '.join(out)) if out else ''
+    except Exception:
+        return ''
+
+
 def prompt(data):
     """UserPromptSubmit: joined lines of the prompt-time triggers."""
-    return '\n'.join(x for x in (advisor(data), setup(data), fallback(data), memory(data)) if x)
+    return '\n'.join(x for x in (advisor(data), setup(data), fallback(data), memory(data), minimal(data), cachealign(data)) if x)
 
 
 if __name__ == '__main__':
     d = json.loads(sys.stdin.read() or '{}')
-    print({'Stop': verify, 'SubagentStart': brief_rules}.get(d.get('hook_event_name'), prompt)(d))
+    print({'Stop': lambda x: (remember(x), verify(x))[1], 'SubagentStart': brief_rules}.get(d.get('hook_event_name'), prompt)(d))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per-project capability recommender + minimal profile + opt-in clean-code rules (stdlib only, no network, no model call).
 API (importable by other parts):
-  recommend(project_dir, home=None) -> {"skills": [...], "park": [...], "hooks": [...], "mcp": [...], "signals": [...]}
+  recommend(project_dir, home=None) -> {"skills": [...], "park": [...], "hooks": [...], "mcp": [...], "signals": [...], "cleanrules": tip or ""}
       skills: installed skills this project needs; park: installed skills it does not need (park with `tz ondemand off`).
       Changes nothing. Protected essentials (tzondemand.PROTECT) are never listed in park.
   minimal_check(task) -> {"fits": bool, "reason": str};  MINIMAL_PROMPT: the short one-tool prompt.
@@ -32,6 +32,7 @@ SIGNALS = {
     '.mcp.json': 'mcp server tool',
     'index.html': 'website html css landing page design',
 }
+CODE = ('package.json', 'pyproject.toml', 'requirements.txt', 'Cargo.toml', 'go.mod', 'Package.swift')
 VIDEO = re.compile(r'\.(mp4|mov|prproj|wav|mp3)$', re.I)
 MINIMAL_PROMPT = ('You work in one bash tool. Think briefly, then act.\n'
                   'Read only what the task needs. Edit the smallest set of files.\n'
@@ -67,7 +68,10 @@ def recommend(project_dir, home=None):
     st = tzcap._json(os.path.join(home, '.claude', 'settings.json'))
     hooks = [f"{ev}: {h.get('command') or h.get('type', '?')}" for ev, gs in (st.get('hooks') or {}).items()
              for g in gs for h in g.get('hooks', [])]
-    return {'skills': keep, 'park': park, 'hooks': hooks, 'mcp': inv['mcp'], 'signals': found}
+    code = any(f in found for f in CODE)
+    tip = ('Code project: optional clean-code rules skill: tz cleanrules on (suggestion only).'
+           if code and not os.path.isdir(os.path.join(home, '.claude', 'skills', RULE)) else '')
+    return {'skills': keep, 'park': park, 'hooks': hooks, 'mcp': inv['mcp'], 'signals': found, 'cleanrules': tip}
 
 
 def minimal_check(task):
@@ -100,6 +104,7 @@ def _text_recommend(r):
             f'park candidates ({len(r["park"])}): {", ".join(r["park"][:15]) or "none"}'
             + (' ...' if len(r['park']) > 15 else ''),
             f'mcp servers configured: {", ".join(r["mcp"]) or "none"} (listed, not costed)',
+            *([r['cleanrules']] if r.get('cleanrules') else []),
             'nothing changed. Park with tz ondemand off NAME (verified step); a running chat keeps skills it already loaded.']
 
 

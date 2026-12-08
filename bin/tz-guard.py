@@ -299,6 +299,7 @@ try:
     if ev == 'Stop':  # verify-before-done: claimed files must exist (warn only; off: TZ_FEAT_TRIG_VERIFY=0)
         try:
             import tztriggers
+            tztriggers.remember(data)  # fresh handoff decisions/lessons -> project memory (off: TZ_FEAT_TRIG_REMEMBER=0)
             claim = (claim + '\n' + tztriggers.verify(data)).strip()
         except Exception:
             _diag('verify', ev)
