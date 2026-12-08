@@ -100,7 +100,7 @@ def item_hash(it):
             fs.update(f for f in files_for(c["p"]) if not f.startswith("handoffs/") and f != "catalog/ledger.lock.json")  # handoffs change every session
     h = hashlib.sha256()
     for f in sorted(fs):
-        h.update(f.encode() + b"\0" + read(f).encode(errors="replace"))
+        h.update(f.replace(os.sep, "/").encode() + b"\0" + read(f).replace("\r\n", "\n").encode(errors="replace"))  # same hash on a CRLF (Windows) checkout
     return h.hexdigest()[:16] if fs else ""
 
 

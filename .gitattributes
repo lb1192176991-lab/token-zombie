@@ -1,0 +1,5 @@
+# LF in every checkout, whatever core.autocrlf says: a CRLF sh/bash script (bin/tzpy, tests) fails in Git Bash
+# with "syntax error: unexpected end of file", which would stop every TZ hook on Windows.
+* text=auto eol=lf
+# Vendored code: check out exactly the bytes committed (its .cmd files need CRLF).
+/third_party/** -text

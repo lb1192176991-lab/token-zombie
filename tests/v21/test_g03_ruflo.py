@@ -72,6 +72,10 @@ add(other, reply('e', 200, days_ago=3) + reply('f', 5000, days_ago=9))
 ok('week sums all chats, drops old days', spent('week_tokens') == 500)
 ok('chat scope ignores other chats', spent() == 300)
 ok('cached log needs no read even past deadline', B.status(other, {'session_tokens': 10}, deadline=1, now=NOW)[0]['partial'] is False)
+fc = {}; B.scan([other], fc)  # same physical file, differently written path: one cache entry, no re-read
+alt = os.path.join(os.path.dirname(other), '.', os.path.basename(other)).replace(os.sep, '/')
+if os.name == 'nt': alt = alt.upper()  # Windows paths are case-insensitive
+ok('same file via another path spelling hits the cache', B.scan([alt], fc, deadline=1) is True and len(fc) == 1)
 os.remove(os.path.join(HOME, '.claude', 'token-zombie', 'budget.json'))
 r = B.status(log, {'session_tokens': 10}, deadline=1, now=NOW)[0]
 ok('cold scan past deadline is partial', r['partial'] and r['spent'] == 0 and 'partial' in B.line(r))

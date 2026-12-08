@@ -104,6 +104,11 @@ def _add(entry, line, fallback_ts):
         pass
 
 
+def _key(p):
+    """One cache key per physical file: absolute, normalised separators and, on Windows, case-folded."""
+    return os.path.normcase(os.path.abspath(p))
+
+
 def scan(paths, files, deadline=None):
     """Read only the new complete lines of each log into files[path]; False when the deadline cut the scan short."""
     for p in paths:
@@ -111,9 +116,10 @@ def scan(paths, files, deadline=None):
             size, mt = os.path.getsize(p), os.path.getmtime(p)
         except OSError:
             continue
-        e = files.get(p)
+        k = _key(p)
+        e = files.get(k)
         if not e or e['off'] > size:
-            e = files[p] = dict(off=0, ids=[], days={}, mt=mt)
+            e = files[k] = dict(off=0, ids=[], days={}, mt=mt)
         e['mt'] = mt
         if e['off'] >= size:
             continue
@@ -156,7 +162,7 @@ def week_logs(now):
 
 
 def _sum(files, paths, since=''):
-    rows = [v for p in paths for day, v in files.get(p, {}).get('days', {}).items() if day >= since]
+    rows = [v for p in paths for day, v in files.get(_key(p), {}).get('days', {}).items() if day >= since]
     return sum(r[0] for r in rows), sum(r[1] for r in rows)
 
 
@@ -179,7 +185,7 @@ def status(transcript, limits, deadline=None, now=None):
         if k in limits and known:  # no chat log => session spend unknown, so no row (never shown as zero)
             spent = tok if unit == 'tokens' else usd
             rows.append(dict(key=k, spent=spent, limit=limits[k], level=alert_level(spent / limits[k]), partial=not complete))
-    keep = set(mine)
+    keep = {_key(p) for p in mine}
     st['files'] = {p: e for p, e in files.items() if p in keep or now - e.get('mt', 0) <= (WEEK + 1) * 86400}
     _write(path, st)
     return rows

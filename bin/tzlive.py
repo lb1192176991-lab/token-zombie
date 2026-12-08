@@ -30,6 +30,8 @@ def pid_alive(pid):
     """True if the process exists. Windows: os.kill(pid, 0) is CTRL_C_EVENT there (it signals, not probes), so ask the kernel."""
     try:
         pid = int(pid)
+        if pid <= 0:  # POSIX kill(0|-1, 0) probes a process group, not one process
+            return False
         if os.name != 'nt':
             os.kill(pid, 0)
             return True

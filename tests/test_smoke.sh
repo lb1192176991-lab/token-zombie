@@ -2,8 +2,14 @@
 # Paid smoke S1-S4, run OFFLINE with tests/fake/claude.py (no tokens, no network): pass path, every failure path,
 # shared aggregate cap, live-config checksum, temp cleanup. TMPDIR is a test dir so leftovers are visible.
 Z="$(cd "$(dirname "$0")/.." && pwd)"; T="$(mktemp -d)"; pass=0; fail=0
-ok() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
+# On failure print the whole diagnostic: run output, exit code, summary JSON, leftover temp paths.
+ok() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"
+  echo "  --- last run exit=$r output:"; printf '%s\n' "$o" | sed 's/^/  | /'
+  [ -f "$S" ] && { echo "  --- summary:"; sed 's/^/  | /' "$S"; }
+  echo "  --- temp dir:"; ls -la "$T/tmp" 2>&1 | sed 's/^/  | /'; fi; }
 mkdir -p "$T/cfg" "$T/tmp"; echo '{"a":1}' > "$T/live.json"
+# Instrument how Windows Python sees TZ_AB_CLAUDE (Git Bash builds it as an MSYS /d/a/... path)
+TZ_AB_CLAUDE="$Z/tests/fake/claude.py" python3 -c "import os,sys;sys.path.insert(0,sys.argv[1]);import tzab;v=os.environ['TZ_AB_CLAUDE'];print('smoke diag: TZ_AB_CLAUDE=%r exists=%s launcher=%r' % (v, os.path.isfile(v), tzab._launcher(v)))" "$Z/bin"
 run() { o=$(TMPDIR="$T/tmp" TZ_PF_LIVE="$T/live.json" FAKE_LIVE="$T/live.json" TZ_AB_CLAUDE="$Z/tests/fake/claude.py" TZ_AB_CONFIG="$T/cfg" \
   FAKE_MODE="$1" TZ_PF_AGG="${2:-}" python3 "$Z/bin/tz" preflight --smoke --yes --evidence "$T/ev-$1$2" 2>&1); r=$?
   S="$T/ev-$1$2/smoke/smoke-summary.json"; }

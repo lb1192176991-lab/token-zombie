@@ -11,7 +11,7 @@ $env:USERPROFILE = $t   # Python's expanduser('~') reads USERPROFILE on Windows
 $script:fail = 0; $script:pass = 0
 $uni = 'caf' + [char]0xE9 + ' ' + [char]0x2192 + ' done'   # e-acute and an arrow: outside cp1252? arrow is.
 
-function Run($name, $stdin, [string[]]$pyargs, $expect) {
+function Run($name, $stdin, [string[]]$pyargs, $expect, [int[]]$codes = @(0)) {
   $psi = New-Object Diagnostics.ProcessStartInfo 'python'
   foreach ($a in $pyargs) { [void]$psi.ArgumentList.Add($a) }
   $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
@@ -20,8 +20,8 @@ function Run($name, $stdin, [string[]]$pyargs, $expect) {
   $p = [Diagnostics.Process]::Start($psi)
   if ($stdin) { $p.StandardInput.Write($stdin) }; $p.StandardInput.Close()
   $out = $p.StandardOutput.ReadToEnd(); $err = $p.StandardError.ReadToEnd(); $p.WaitForExit()
-  $ok = ($p.ExitCode -eq 0) -and ($err -notmatch 'Traceback') -and (-not $expect -or $out -match $expect)
-  if ($ok) { $script:pass++; "PASS $name" } else { $script:fail++; "FAIL $name (exit $($p.ExitCode))"; $err.Substring(0, [Math]::Min(800, $err.Length)) }
+  $ok = ($codes -contains $p.ExitCode) -and ($err -notmatch 'Traceback') -and (-not $expect -or $out -match $expect)
+  if ($ok) { $script:pass++; "PASS $name" } else { $script:fail++; "FAIL $name (exit $($p.ExitCode))"; $err.Substring(0, [Math]::Min(800, $err.Length)); "  stdout tail:"; ($out -split "`n" | Select-Object -Last 15) -join "`n" }
 }
 
 $ps = '{"hook_event_name":"UserPromptSubmit","session_id":"w1","cwd":"' + ($t -replace '\\','\\') + '","prompt":"' + $uni + '"}'
@@ -32,7 +32,7 @@ Run 'tz doctor' '' @((Join-Path $bin 'tz'), 'doctor') 'tz.db|ledger'
 $log = Join-Path $t 'chain.log'
 Run 'logchain append non-ASCII' '' @((Join-Path $bin 'tzlogchain.py'), 'append', $log, $uni) 'caf'
 Run 'logchain verify' '' @((Join-Path $bin 'tzlogchain.py'), 'verify', $log) 'chain ok'
-Run 'ledger check' '' @((Join-Path $bin 'tzledger.py')) 'evidence'
+Run 'ledger check (exit 1 = an item lacks evidence, e.g. proof in git-ignored handoffs/)' '' @((Join-Path $bin 'tzledger.py')) 'No/partial evidence' @(0, 1)
 
 Set-Location $root; Remove-Item -Recurse -Force $t -ErrorAction SilentlyContinue
 if (Test-Path $t) { $script:fail++; "FAIL temp dir left behind" } else { $script:pass++; "PASS temp dir removed" }
