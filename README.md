@@ -104,7 +104,7 @@ Find code and notes without reading whole files into the chat.
 ### 📊 Shows the numbers
 A small bar in Claude Code: chat size, tokens used and tokens saved. Measured values are always kept apart from estimates.
 
-> 🧟 **Try it: click the zombie in the bar.** It scratches, with sound.
+> 🧟 **Try it: click the TOKEN ZOMBIE name in the bar** (or type `/scratch`). The zombie scratches, with sound.
 
 </td>
 </tr>
