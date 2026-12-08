@@ -92,6 +92,15 @@ Memory notes for this project, read only when you ask (nothing added at startup)
 
 False alarms / misses in that session: 0 / 0. Tokens are estimated as characters ÷ 4. This is one session, not a promised saving, and full end-to-end savings are not yet measured. See [how we measure](docs/BENCHMARK-METHOD.md).
 
+### TZ's own added text, cut (measured 2026-12-08)
+
+| Period | TZ text before | TZ text after | Saved |
+|---|---:|---:|---:|
+| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **-34%** |
+| Last 2 days | 196,700 tokens | 75,304 tokens | **-62%** |
+
+This measures the text TOKEN ZOMBIE itself adds to a chat (notices and rules), replayed offline on the maintainer's real chats with no model calls (`tz hooktext --after`). Tokens are characters / 4. It is not the total saving of a chat.
+
 ## Privacy
 
 TOKEN ZOMBIE reads your Claude Code chats on your own computer and sends no analytics to its author. The daily check of GitHub for tool updates is off unless you turn it on. Some commands you run use the internet too. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and how to turn the daily check off.
