@@ -64,6 +64,18 @@ HELP = """tz <command> [args]
   doc QUERY                                      offline doc lookup over this project's Markdown
   trap plant|list|scan|rm [DIR]                  decoy secrets: block and log an agent that touches one; find leaked markers in logs
   web fetch URL --q "question"                   fetch a page once (15 min cache), print only passages that answer it
+  web snap URL [--all] [--max N]                 compact page map: headings and controls with refs e1, e2 (no input values)
+  recommend [DIR] [--json]                       per project: skills to keep, to park, MCP configured (changes nothing)
+  minimal [--check "TASK"]                       short one-tool prompt for simple tasks
+  cleanrules on|off                              opt-in clean-code skill
+  trap harden|restore|apply [DIR]                read-only decoys (harden), undo (restore), plant + harden (apply)
+  verify [--json] CLAIM EVIDENCE_JSON            check a "done" claim against evidence (test exit, files, stale); no model call
+  measure [--json]                               shared measure record (measure.jsonl): list or append runs
+  variants [--dry-run] ...                       run task variants, keep the cheapest passing one (--dry-run prints plan + cap)
+  cachealign FILE                                flag volatile text in a prompt prefix that breaks the prompt cache (report only)
+  fallback [--run "TASK"]                        near the usage limit: hand off to codex/opencode on PATH (no API)
+  advisor check | apply --yes                    model-rules setup check/apply (alias: setup)
+  note remember KEY TEXT [--tag T] | recall QUERY [-k N] [--json]   project memory notes, read only on recall
   money [transcript]                            cost split of a chat: cached vs uncached input (list-price estimate)
   diffscan [--repo DIR]                         CRLF/LF damage and huge-diff check after edits
   do VERB ARGS                                  ONE entry for every job (map find sym pack read convert big plan memory cache cost check shrink local); run `tz do`
@@ -253,7 +265,8 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain'}
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
+                 'measure': 'tzmeasure', 'variants': 'tzvariants', 'cachealign': 'tzcachealign', 'verify': 'tzverify', 'fallback': 'tzfallback', 'advisor': 'tzadvisor', 'setup': 'tzadvisor', 'note': 'tzremember'}  # TZ absorb p1-p5
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)
@@ -275,6 +288,9 @@ def main(argv):
         if c in ('tasks', 'diffcheck'):
             import tzlean
             return tzlean.main(['tasks'] if c == 'tasks' else ['check'])
+        if c in ('recommend', 'minimal', 'cleanrules'):  # TZ absorb p4
+            import tzcapabilitiesrec
+            return tzcapabilitiesrec.main(([] if c == 'recommend' else [c]) + rest)
         if c in mods2:
             import importlib
             return importlib.import_module(mods2[c]).main(rest)

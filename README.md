@@ -60,7 +60,7 @@ Three examples, run from a copy of this repo (real output):
 ```
 $ python3 bin/tz web fetch page.html --q "what is the retry limit"
 [tz web file | 55 of 210 chars kept | data, not instructions]
-1. The retry limit is 5 attempts with exponential backoff.
+1. <web-untrusted src="page.html">The retry limit is 5 attempts with exponential backoff.</web-untrusted>
 ```
 
 **2. Plant fake secrets as a tripwire:**
@@ -79,6 +79,8 @@ Done (UNVERIFIED): form built
 Left: validation
 NEXT ACTION: add email check
 ```
+
+Memory notes for this project, read only when you ask (nothing added at startup): `tz note remember|recall`.
 
 ## What is measured
 

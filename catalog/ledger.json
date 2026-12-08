@@ -3800,6 +3800,389 @@
      "lvl": "wired"
     }
    ]
+  },
+  {
+   "id": "ABS-P1-MEASURE",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Shared measure record writer/reader (measure.jsonl), tz measure; test tests/test_variants.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzmeasure.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzmeasure.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'measure': 'tzmeasure'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P1-VARIANTS",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Task variants, keep cheapest passing (tz variants; live runs need owner OK); test tests/test_variants.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzvariants.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzvariants.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'variants': 'tzvariants'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P1-CACHEALIGN",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Cache aligner: flag volatile prompt-prefix text (report only); test tests/test_cachealign.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcachealign.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzcachealign.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'cachealign': 'tzcachealign'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P2-CHOOSE",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Routing: choose_model (EST heuristic); test tests/v21/test_p2_routing.py",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzroute.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzroute.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'route': 'tzroute'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P2-FALLBACK",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Limit fallback to codex/opencode on PATH (no API); tz fallback",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzfallback.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzfallback.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'fallback': 'tzfallback'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P2-ADVISOR",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Advisor setup check/apply (manual Advisor Tool switch); tz advisor / tz setup",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzadvisor.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzadvisor.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'advisor': 'tzadvisor'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P3-TRAP",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "tz trap harden/apply/restore (idea from BLA); test tests/test_trap.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tztrap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tztrap.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'trap': 'tztrap'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P3-VERIFY",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "tz verify: claim vs evidence, no model call; test tests/test_verify.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzverify.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzverify.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'verify': 'tzverify'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P3-SHELLVARS",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Guard: variables and $(...) checked before secret check; test tests/test_shell_vars.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzshell.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzshell.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P3-AUTOTEST",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Auto-test approval per folder (autotest:<cwd>); test tests/test_lean.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzlean.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzlean.py",
+     "lvl": "built"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P4-RECOMMEND",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "recommend: per-project skills keep/park, MCP listed; test tests/test_p4.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcapabilitiesrec.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzcapabilitiesrec.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'recommend', 'minimal', 'cleanrules'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P4-MINIMAL",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Minimal profile prompt for simple tasks (tz minimal); test tests/test_p4.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzcapabilitiesrec.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzcapabilitiesrec.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'recommend', 'minimal', 'cleanrules'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P4-CLEANRULES",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Opt-in clean-code skill (tz cleanrules on|off); test tests/test_p4.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "catalog/optional/tz-clean-code/SKILL.md",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzcapabilitiesrec.py",
+     "re": "tz-clean-code",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P4-WEBSNAP",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "tz web snap: compact page map with refs, no input values; test tests/test_p4.sh",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzweb.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzweb.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'web': 'tzweb'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P5-NOTE",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Memory notes: remember/recall, project-scoped, no startup cost (tz note); test tests/v21/test_p5_remember.py",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzremember.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzremember.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tz",
+     "re": "'note': 'tzremember'",
+     "lvl": "wired"
+    }
+   ]
+  },
+  {
+   "id": "ABS-P5-BRIEFRULE",
+   "source": "owner 2026-12-08 TZ absorb",
+   "requirement": "Owner rules (never-cancel, no-paid) in generated briefs and subagent prompts; test tests/v21/test_p5_briefrule.py",
+   "kind": "feature",
+   "decision": "",
+   "check": [
+    {
+     "t": "file",
+     "p": "bin/tzbriefrule.py",
+     "lvl": "built"
+    },
+    {
+     "t": "pysyntax",
+     "p": "bin/tzbriefrule.py",
+     "lvl": "built"
+    },
+    {
+     "t": "grep",
+     "p": "bin/tzagent.py",
+     "re": "tzbriefrule",
+     "lvl": "wired"
+    }
+   ]
   }
  ]
 }

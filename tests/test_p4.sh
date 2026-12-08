@@ -9,7 +9,7 @@ mkdir -p "$C/skills/node-helper" "$C/skills/video-cutter" "$C/skills/token-zombi
 printf -- '---\nname: node-helper\ndescription: javascript typescript node npm package test build help\n---\nx\n' > "$C/skills/node-helper/SKILL.md"
 printf -- '---\nname: video-cutter\ndescription: video footage captions edit audio clip shorts\n---\nx\n' > "$C/skills/video-cutter/SKILL.md"
 printf -- '---\nname: token-zombie\ndescription: token saving cost\n---\nx\n' > "$C/skills/token-zombie/SKILL.md"
-echo '{"name":"app"}' > "$T/home/proj/package.json"
+echo '{"name":"app"}' > "$HOME/proj/package.json"
 echo '{"mcpServers":{"premiere-pro":{"command":"node"}}}' > "$HOME/.claude.json"
 
 # recommender: keeps the matching skill, parks the other, protects token-zombie, changes nothing
