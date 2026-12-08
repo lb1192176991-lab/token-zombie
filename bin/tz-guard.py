@@ -259,6 +259,11 @@ try:
                 LIVE[0] = (LIVE[0] + '\n' + _w).strip()
         except Exception:
             _diag('tzwarn', ev)
+        try:  # automatic triggers: memory recall, first-open setup, advisor once, near-limit fallback (off: TZ_TRIGGERS=0)
+            import tztriggers
+            LIVE[0] = (LIVE[0] + '\n' + tztriggers.prompt(data)).strip()
+        except Exception:
+            _diag('triggers', ev)
         try:  # url_queue (>=5 URLs saved as a product-sorted table) + product_router (cwd -> read-first line); own code, no network
             import tzauto
             if _tzl.feature('url_queue'):
@@ -291,6 +296,12 @@ try:
             tzlean.stop(data, claim, used_tokens(data))
         except Exception:
             _diag('lean', ev)
+    if ev == 'Stop':  # verify-before-done: claimed files must exist (warn only; off: TZ_FEAT_TRIG_VERIFY=0)
+        try:
+            import tztriggers
+            claim = (claim + '\n' + tztriggers.verify(data)).strip()
+        except Exception:
+            _diag('verify', ev)
     if ev == 'Stop' and claim and not advice('next_task'):
         emit({'systemMessage': claim})
     if ev == 'UserPromptSubmit':  # v2.1 spend budget: opt-in hard stop, then one warning line per level
@@ -371,8 +382,15 @@ try:
             tzcont.release_claims(data.get('session_id', ''))
         except Exception:
             _diag('ondemand', ev)
-    if ev == 'SubagentStart' and advice('pack_hints'):  # subagent report is re-sent every later call: cap it (advice, fail open)
-        emit({'hookSpecificOutput': {'hookEventName': ev, 'additionalContext': 'TOKEN ZOMBIE: final report <= 300 words: verdict, evidence as file:line paths, no pasted file contents or history.'}})
+    if ev == 'SubagentStart':  # subagent report is re-sent every later call: cap it; plus owner rules (advice, fail open)
+        _sa = 'TOKEN ZOMBIE: final report <= 300 words: verdict, evidence as file:line paths, no pasted file contents or history.' if advice('pack_hints') else ''
+        try:
+            import tztriggers
+            _sa = (_sa + ' ' + tztriggers.brief_rules(data)).strip()
+        except Exception:
+            _diag('briefrules', ev)
+        if _sa:
+            emit({'hookSpecificOutput': {'hookEventName': ev, 'additionalContext': _sa}})
         sys.exit(0)
     if ev in ('PreCompact', 'PostCompact'):  # earlier reads leave the context: forget their snapshots
         try:

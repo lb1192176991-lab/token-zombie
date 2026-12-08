@@ -6,9 +6,9 @@ import shutil, subprocess, sys
 
 def main(argv):
     op = lambda k, d: argv[argv.index(k) + 1] if k in argv else d
-    ds, n = op('--dataset', 'terminal-bench@2.0'), op('--n', '5')
-    cmds = ['harbor run -d %s -a claude-code -m claude-sonnet-5-5 -n %s   # control' % (ds, n),
-            'CLAUDE_CONFIG_DIR=~/tzab/treatment harbor run -d %s -a claude-code -m claude-sonnet-5-5 -n %s   # treatment (tz installed)' % (ds, n)]
+    ds, n, m = op('--dataset', 'terminal-bench@2.0'), op('--n', '5'), op('--model', 'sonnet')  # alias: new releases picked up
+    cmds = ['harbor run -d %s -a claude-code -m %s -n %s   # control' % (ds, m, n),
+            'CLAUDE_CONFIG_DIR=~/tzab/treatment harbor run -d %s -a claude-code -m %s -n %s   # treatment (tz installed)' % (ds, m, n)]
     if not shutil.which('harbor'):
         print('harbor not installed (nothing downloaded). Install: pipx install harbor-framework  (or uv tool install harbor). Then:')
         print('\n'.join('  ' + c for c in cmds)); return 1
