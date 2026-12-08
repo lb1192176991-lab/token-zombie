@@ -25,7 +25,7 @@ and saves your place so a fresh chat picks up exactly where you stopped.
 <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 39 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, measured savings, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
+<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 46 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, the bar above your prompt, measured savings, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
 
 <br>
 
@@ -107,6 +107,8 @@ A small bar in Claude Code: chat size, tokens used and tokens saved. Measured va
 </td>
 </tr>
 </table>
+
+<p align="center"><img src="docs/img/toolbar-new.png" width="900" alt="The TOKEN ZOMBIE bar above the Claude Code prompt: chat size, tokens without TZ, tokens used, tokens saved, handoff saved or not, and the warning mode (example numbers)"></p>
 
 🧟 **Try it:** click the **TOKEN ZOMBIE** name in the bar. The zombie scratches, with sound.
 
