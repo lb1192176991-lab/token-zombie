@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """tz do remember [TRANSCRIPT.jsonl]: clean-room replacement for claude-mem's auto-capture. No daemon, no LLM, no network, no telemetry.
-Reads a chat transcript on demand, writes handoffs/capture/<session>.md (asks, files edited, commands, failures) that `tz mem search` indexes.
+Reads a chat transcript on demand and saves the capture (asks, files edited, commands, failures) as one note in the project
+memory store (tzremember: handoffs/memory/capture-<session>.md, found by `tz note recall`). Old handoffs/capture/*.md stay readable there.
 Deterministic extraction only (no summary model), so it costs nothing and never changes model-visible text unless you search it."""
 import glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 CAP = 40  # max asks and max files listed
 
@@ -41,12 +43,13 @@ def main(a):
         print('no transcript found; pass a .jsonl path', file=sys.stderr); return 2
     asks, files, cmds, fails = extract(p)
     sid = os.path.basename(p)[:-6]
-    out = os.path.join('handoffs', 'capture'); os.makedirs(out, exist_ok=True)
-    f = os.path.join(out, sid[:12] + '.md')
-    L = [f'# Capture {sid[:12]} (auto, deterministic, no model)', '', f'bash commands: {cmds}; failed tool calls: {len(fails)}', '', '## Asked']
+    L = [f'Capture {sid[:12]} (auto, deterministic, no model). bash commands: {cmds}; failed tool calls: {len(fails)}', '', '## Asked']
     L += [f'- {x}' for x in asks[:CAP]] + ['', '## Files edited'] + [f'- {x}' for x in files[:CAP]] + ['', '## Failures'] + [f'- {x}' for x in fails[:10]]
-    open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
-    print(f'wrote {f}: {len(asks)} asks, {len(files)} files, {len(fails)} failures. Search: tz mem index && tz mem search "words"')
+    import tzremember
+    r = tzremember.remember('capture ' + sid[:12], '\n'.join(L), ('capture', 'auto'), root=os.getcwd())
+    if not r.get('ok'):
+        print('capture failed: ' + r.get('reason', ''), file=sys.stderr); return 1
+    print(f"wrote {os.path.relpath(r['path'])}: {len(asks)} asks, {len(files)} files, {len(fails)} failures. Search: tz note recall \"words\"")
     return 0
 
 

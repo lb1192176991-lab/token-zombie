@@ -11,7 +11,7 @@ P="$H/.claude/token-zombie/policy.json"
 o=$(ev p1 Read "{\"file_path\":\"$T/long.txt\"}" | g); ok "read_cap_lines" '[[ $o == *read_cap_lines* ]]'
 o=$(ev p1 Read "{\"file_path\":\"$T/long.txt\",\"limit\":20}" | g); ok "ranged read no cap" '[[ $o != *read_cap_lines* ]]'
 o=$(ev p2 Bash '{"command":"git log"}' | g); ok "bash git log" '[[ $o == *bash_output_cap* ]]'
-o=$(ev p2 Bash '{"command":"find / -name x"}' | g); ok "bash find /" '[[ $o == *bash_output_cap* ]]'
+o=$(ev p2b Bash '{"command":"find / -name x"}' | g); ok "bash find /" '[[ $o == *bash_output_cap* ]]'
 o=$(ev p2 Bash '{"command":"git log -n 5"}' | g); ok "bash git log -n ok" '[[ $o != *bash_output_cap* ]]'
 o=$(ev p2 Bash '{"command":"git log | head -5"}' | g); ok "bash piped head ok" '[[ $o != *bash_output_cap* ]]'
 o=$(ev p3 Read "{\"file_path\":\"$T/short.txt\"}" | g); ok "first read silent" '[ -z "$o" ]'
@@ -20,7 +20,8 @@ for i in 1 2 3 4 5; do o=$(ev p4 Edit "{\"file_path\":\"$T/a.txt\"}" | g); done
 ok "no churn at 5" '[[ $o != *churn* ]]'
 o=$(ev p4 Edit "{\"file_path\":\"$T/a.txt\"}" | g); ok "churn at 6" '[[ $o == *churn* ]]'
 o=$(ev p5 Bash '{"command":"git push origin main"}' | g); ok "gate push" '[[ $o == *gate* && $o == *approval* ]]'
-o=$(ev p5 Bash '{"command":"npm publish"}' | g); ok "gate npm publish" '[[ $o == *gate* ]]'
+o=$(ev p5b Bash '{"command":"npm publish"}' | g)
+o2=$(ev p5 Bash '{"command":"npm publish"}' | g); ok "same advice again in one session: said once (tzslim)" '[[ $o2 != *gate* ]]'; ok "gate npm publish" '[[ $o == *gate* ]]'
 o=$(ev p5 Bash '{"command":"ls"}' | g); ok "plain ls silent" '[ -z "$o" ]'
 # context_pct via check
 echo '{"context_pct":86}' > "$T/c.json"

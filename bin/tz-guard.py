@@ -135,6 +135,14 @@ def emit(obj):
     hs = obj.get('hookSpecificOutput') or {}
     if LIVE[0] and 'permissionDecision' not in hs:
         hs['additionalContext'] = (hs.get('additionalContext', '') + '\n' + LIVE[0]).strip()
+    if hs.get('additionalContext'):  # repeated notices only on a state change, short wording, one merged line (tzslim)
+        try:
+            import tzslim
+            hs['additionalContext'] = tzslim.live(data, hs.get('hookEventName') or ev, hs['additionalContext'])
+            if not hs['additionalContext']:
+                del hs['additionalContext']
+        except Exception:
+            pass
     if hs.get('additionalContext'):  # v2.1: never exceed the hook output cap (head+tail kept)
         try:
             import tzfit

@@ -75,7 +75,8 @@ HELP = """tz <command> [args]
   cachealign FILE                                flag volatile text in a prompt prefix that breaks the prompt cache (report only)
   fallback [--run "TASK"]                        near the usage limit: hand off to codex/opencode on PATH (no API)
   advisor check | apply --yes                    model-rules setup check/apply (alias: setup)
-  note remember KEY TEXT [--tag T] | recall QUERY [-k N] [--json]   project memory notes, read only on recall
+  note remember KEY TEXT [--tag T] | recall QUERY [-k N] [--json]   project memory (single store; old MASTER.md/capture/learnings read too)
+  hooktext [--days N] [--after] [--json]       measure TZ's own injected hook text in recorded chats (free replay)
   money [transcript]                            cost split of a chat: cached vs uncached input (list-price estimate)
   diffscan [--repo DIR]                         CRLF/LF damage and huge-diff check after edits
   do VERB ARGS                                  ONE entry for every job (map find sym pack read convert big plan memory cache cost check shrink local); run `tz do`
@@ -266,7 +267,7 @@ def main(argv):
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
         mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
-                 'measure': 'tzmeasure', 'variants': 'tzvariants', 'cachealign': 'tzcachealign', 'verify': 'tzverify', 'fallback': 'tzfallback', 'advisor': 'tzadvisor', 'setup': 'tzadvisor', 'note': 'tzremember'}  # TZ absorb p1-p5
+                 'measure': 'tzmeasure', 'variants': 'tzvariants', 'cachealign': 'tzcachealign', 'verify': 'tzverify', 'fallback': 'tzfallback', 'advisor': 'tzadvisor', 'setup': 'tzadvisor', 'note': 'tzremember', 'hooktext': 'tzhooktext'}  # TZ absorb p1-p5
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild
             return tzbuild.main([c] + rest)
