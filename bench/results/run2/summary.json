@@ -1,0 +1,229 @@
+{
+ "token_note": "ESTIMATE: tokens = ceil(chars/4), a heuristic, not the Claude tokenizer",
+ "err_note": "error lines: independent regex oracle, lines containing '-Wno-error=' excluded; err_lines/err_kept count distinct lines per input, err_occ/err_occ_kept count every occurrence (headline)",
+ "pct_note": "nearest rank: sorted[round(p*(n-1))], Python round-half-to-even; n=100: P50 = 51st smallest, P95 = 95th",
+ "workloads": {
+  "logc": {
+   "inputs": 409,
+   "changed": 267,
+   "chars_in": 5697003,
+   "chars_out": 3912602,
+   "est_tok_in": 1424413,
+   "est_tok_out": 978312,
+   "saved_pct_all": 31.32,
+   "ratio_changed_median": 0.4554,
+   "err_lines": 4093,
+   "err_kept": 4093,
+   "err_occ": 6236,
+   "err_occ_kept": 6236,
+   "err_lines_changed_only": 2514,
+   "err_kept_changed_only": 2514,
+   "recall_checked": 267,
+   "recall_exact": 147,
+   "store_exact": 267,
+   "inputs_with_cr": 190,
+   "wall_ms": {
+    "n": 409,
+    "p50": 69.22,
+    "p95": 97.12,
+    "mean": 73.54
+   },
+   "cpu_ms": {
+    "n": 409,
+    "p50": 37.58,
+    "p95": 51.29,
+    "mean": 39.12
+   },
+   "rss_mib_max": 21.0
+  },
+  "posttool_bash": {
+   "inputs": 409,
+   "changed": 212,
+   "chars_in": 5697003,
+   "chars_out": 3341083,
+   "est_tok_in": 1424413,
+   "est_tok_out": 835429,
+   "saved_pct_all": 41.35,
+   "ratio_changed_median": 0.4821,
+   "err_lines": 4093,
+   "err_kept": 3820,
+   "err_occ": 6236,
+   "err_occ_kept": 5296,
+   "err_lines_changed_only": 2812,
+   "err_kept_changed_only": 2539,
+   "recall_checked": 212,
+   "recall_exact": 81,
+   "store_exact": 212,
+   "inputs_with_cr": 190,
+   "wall_ms": {
+    "n": 409,
+    "p50": 116.09,
+    "p95": 157.44,
+    "mean": 120.7
+   },
+   "cpu_ms": {
+    "n": 409,
+    "p50": 82.0,
+    "p95": 110.27,
+    "mean": 84.03
+   },
+   "rss_mib_max": 32.0
+  },
+  "posttool_read": {
+   "inputs": 4,
+   "changed": 3,
+   "chars_in": 118371,
+   "chars_out": 69364,
+   "est_tok_in": 29595,
+   "est_tok_out": 17343,
+   "saved_pct_all": 41.4,
+   "ratio_changed_median": 0.5429,
+   "err_lines": 36,
+   "err_kept": 19,
+   "err_occ": 104,
+   "err_occ_kept": 54,
+   "err_lines_changed_only": 35,
+   "err_kept_changed_only": 18,
+   "recall_checked": 3,
+   "recall_exact": 3,
+   "store_exact": 3,
+   "inputs_with_cr": 0,
+   "wall_ms": {
+    "n": 4,
+    "p50": 102.07,
+    "p95": 111.53,
+    "mean": 99.82
+   },
+   "cpu_ms": {
+    "n": 4,
+    "p50": 63.76,
+    "p95": 72.74,
+    "mean": 65.05
+   },
+   "rss_mib_max": 25.8
+  }
+ },
+ "hooks": {
+  "floor: sh -c :": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 6.07,
+    "p95": 10.43,
+    "mean": 7.15
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 3.77,
+    "p95": 5.85,
+    "mean": 4.08
+   },
+   "rss_mib_max": 2.3
+  },
+  "floor: python3 -c pass": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 18.99,
+    "p95": 30.13,
+    "mean": 20.57
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 16.02,
+    "p95": 22.18,
+    "mean": 16.88
+   },
+   "rss_mib_max": 12.72
+  },
+  "SessionStart tz-start.py": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 187.41,
+    "p95": 270.1,
+    "mean": 197.27
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 141.4,
+    "p95": 198.39,
+    "mean": 147.44
+   },
+   "rss_mib_max": 22.89
+  },
+  "UserPromptSubmit tz-guard": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 120.16,
+    "p95": 183.16,
+    "mean": 127.13
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 89.17,
+    "p95": 129.45,
+    "mean": 94.01
+   },
+   "rss_mib_max": 30.88
+  },
+  "PreToolUse Bash tz-guard": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 81.36,
+    "p95": 119.47,
+    "mean": 87.83
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 53.5,
+    "p95": 74.21,
+    "mean": 56.55
+   },
+   "rss_mib_max": 25.55
+  },
+  "PostToolUse Bash small tz-guard": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 92.02,
+    "p95": 158.28,
+    "mean": 106.34
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 63.45,
+    "p95": 91.21,
+    "mean": 66.5
+   },
+   "rss_mib_max": 25.36
+  },
+  "PostToolUse Bash 10k-line tz-guard": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 226.17,
+    "p95": 328.62,
+    "mean": 243.1
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 193.14,
+    "p95": 252.14,
+    "mean": 199.24
+   },
+   "rss_mib_max": 33.38
+  },
+  "PostToolUse Bash small te-hook": {
+   "wall_ms": {
+    "n": 100,
+    "p50": 100.81,
+    "p95": 154.34,
+    "mean": 108.99
+   },
+   "cpu_ms": {
+    "n": 100,
+    "p50": 77.81,
+    "p95": 111.2,
+    "mean": 80.67
+   },
+   "rss_mib_max": 27.14
+  }
+ },
+ "deterministic_sha256": "72fc8846175c915fc74888a746d25e288fe07c024c36b3fd7a87abaf2f72ae4b"
+}

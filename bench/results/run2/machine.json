@@ -1,0 +1,24 @@
+{
+ "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "cpu": "Apple M3",
+ "cores": 8,
+ "mem_bytes": 17179869184,
+ "python": "3.15.2",
+ "load_avg_start": [
+  5.55322265625,
+  5.166015625,
+  4.3779296875
+ ],
+ "git_commit": "20bd2518e543405c1fe756db191ccfbb5e1f18ee",
+ "git_dirty": true,
+ "started_utc": "2026-12-08T16:14:19Z",
+ "seconds_total": 211.0,
+ "load_avg_end": [
+  6.66845703125,
+  5.2783203125,
+  4.5517578125
+ ],
+ "corpus": "bench/make_corpus.py (generated, deterministic)",
+ "corpus_sha256": "62d0abf9ed70baee23b4e3a4a3f87d074fd6d7cc926938e75aa455b3292ee683"
+}

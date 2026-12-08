@@ -1,0 +1,4 @@
+cd <repo root>
+python3 bench/run.py --out bench/results/run1
+# hook env: {"HOME": "<temp HOME>", "LANG": "en_US.UTF-8", "CLAUDE_PLUGIN_ROOT": ".", "TZ_FRESH_BG": "0"}
+# hook commands: sh bin/tzpy bin/tz-guard.py | sh bin/tzpy bin/tz-start.py | third_party/tokeneconomizer/scripts/te-hook | sh bin/tzpy bin/tzlogc.py FILE | sh bin/tzpy bin/tz recall ID

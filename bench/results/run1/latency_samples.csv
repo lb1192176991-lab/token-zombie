@@ -1,0 +1,801 @@
+case,round,wall_ms,cpu_ms,rss_mib
+floor: sh -c :,0,6.199,3.871,2.27
+floor: python3 -c pass,0,18.065,15.095,12.61
+SessionStart tz-start.py,0,179.937,136.615,22.61
+UserPromptSubmit tz-guard,0,116.487,87.999,30.05
+PreToolUse Bash tz-guard,0,83.369,55.082,24.94
+PostToolUse Bash small tz-guard,0,93.804,64.829,25.09
+PostToolUse Bash 10k-line tz-guard,0,216.64,187.236,31.33
+PostToolUse Bash small te-hook,0,101.47,75.776,26.61
+floor: sh -c :,1,6.059,3.554,2.27
+floor: python3 -c pass,1,18.135,15.48,12.62
+SessionStart tz-start.py,1,181.876,143.075,22.38
+UserPromptSubmit tz-guard,1,120.836,92.505,30.83
+PreToolUse Bash tz-guard,1,79.861,53.44,24.94
+PostToolUse Bash small tz-guard,1,98.997,62.718,25.66
+PostToolUse Bash 10k-line tz-guard,1,219.999,190.256,32.09
+PostToolUse Bash small te-hook,1,98.525,75.164,26.61
+floor: sh -c :,2,6.229,3.962,2.27
+floor: python3 -c pass,2,17.331,14.597,12.67
+SessionStart tz-start.py,2,172.699,132.744,22.67
+UserPromptSubmit tz-guard,2,119.57,92.595,30.45
+PreToolUse Bash tz-guard,2,78.353,51.189,24.88
+PostToolUse Bash small tz-guard,2,86.073,59.511,25.0
+PostToolUse Bash 10k-line tz-guard,2,221.287,189.495,31.5
+PostToolUse Bash small te-hook,2,92.62,71.676,26.61
+floor: sh -c :,3,6.144,3.879,2.27
+floor: python3 -c pass,3,17.957,15.163,12.61
+SessionStart tz-start.py,3,177.075,139.941,22.83
+UserPromptSubmit tz-guard,3,112.371,86.72,30.11
+PreToolUse Bash tz-guard,3,75.457,50.844,24.91
+PostToolUse Bash small tz-guard,3,82.109,57.287,25.06
+PostToolUse Bash 10k-line tz-guard,3,233.912,202.644,31.88
+PostToolUse Bash small te-hook,3,98.509,76.119,26.58
+floor: sh -c :,4,5.835,3.467,2.27
+floor: python3 -c pass,4,18.047,15.167,12.59
+SessionStart tz-start.py,4,208.503,165.812,22.56
+UserPromptSubmit tz-guard,4,121.034,91.359,30.61
+PreToolUse Bash tz-guard,4,91.438,60.054,25.05
+PostToolUse Bash small tz-guard,4,104.233,70.077,25.08
+PostToolUse Bash 10k-line tz-guard,4,238.741,201.488,31.56
+PostToolUse Bash small te-hook,4,114.018,86.122,26.61
+floor: sh -c :,5,7.822,4.901,2.27
+floor: python3 -c pass,5,30.17,23.899,12.66
+SessionStart tz-start.py,5,222.62,176.128,22.89
+UserPromptSubmit tz-guard,5,310.87,139.102,30.8
+PreToolUse Bash tz-guard,5,94.031,60.087,25.38
+PostToolUse Bash small tz-guard,5,108.64,74.228,25.03
+PostToolUse Bash 10k-line tz-guard,5,224.686,192.468,31.58
+PostToolUse Bash small te-hook,5,109.909,82.954,26.47
+floor: sh -c :,6,6.51,3.849,2.27
+floor: python3 -c pass,6,20.691,17.732,12.44
+SessionStart tz-start.py,6,199.208,155.978,22.53
+UserPromptSubmit tz-guard,6,130.356,98.968,30.03
+PreToolUse Bash tz-guard,6,100.865,65.258,25.09
+PostToolUse Bash small tz-guard,6,99.075,68.659,25.34
+PostToolUse Bash 10k-line tz-guard,6,219.333,187.854,31.56
+PostToolUse Bash small te-hook,6,120.787,87.44,26.7
+floor: sh -c :,7,8.811,5.65,2.27
+floor: python3 -c pass,7,41.112,27.436,12.69
+SessionStart tz-start.py,7,260.602,191.211,22.91
+UserPromptSubmit tz-guard,7,185.583,126.219,29.92
+PreToolUse Bash tz-guard,7,107.741,69.446,25.25
+PostToolUse Bash small tz-guard,7,114.789,78.305,25.39
+PostToolUse Bash 10k-line tz-guard,7,412.103,241.12,31.75
+PostToolUse Bash small te-hook,7,109.844,83.9,26.56
+floor: sh -c :,8,7.568,4.794,2.27
+floor: python3 -c pass,8,21.521,18.054,12.64
+SessionStart tz-start.py,8,219.478,172.25,22.59
+UserPromptSubmit tz-guard,8,147.66,111.64,30.06
+PreToolUse Bash tz-guard,8,118.074,79.279,25.56
+PostToolUse Bash small tz-guard,8,123.923,79.569,25.08
+PostToolUse Bash 10k-line tz-guard,8,226.948,191.554,31.58
+PostToolUse Bash small te-hook,8,108.475,83.52,26.58
+floor: sh -c :,9,6.857,4.567,2.27
+floor: python3 -c pass,9,20.167,16.888,12.66
+SessionStart tz-start.py,9,188.135,148.427,22.48
+UserPromptSubmit tz-guard,9,135.501,101.631,29.97
+PreToolUse Bash tz-guard,9,90.93,59.89,24.89
+PostToolUse Bash small tz-guard,9,114.105,75.251,25.02
+PostToolUse Bash 10k-line tz-guard,9,235.032,201.954,31.56
+PostToolUse Bash small te-hook,9,113.311,87.05,26.62
+floor: sh -c :,10,6.134,3.719,2.27
+floor: python3 -c pass,10,21.617,18.176,12.44
+SessionStart tz-start.py,10,203.814,154.926,22.94
+UserPromptSubmit tz-guard,10,116.061,88.16,30.02
+PreToolUse Bash tz-guard,10,77.966,49.683,24.86
+PostToolUse Bash small tz-guard,10,84.91,60.156,25.0
+PostToolUse Bash 10k-line tz-guard,10,230.571,195.903,31.58
+PostToolUse Bash small te-hook,10,129.731,99.989,26.56
+floor: sh -c :,11,9.042,6.158,2.25
+floor: python3 -c pass,11,27.166,23.328,12.66
+SessionStart tz-start.py,11,286.428,207.93,22.62
+UserPromptSubmit tz-guard,11,147.924,111.479,30.16
+PreToolUse Bash tz-guard,11,94.847,59.488,24.77
+PostToolUse Bash small tz-guard,11,96.102,66.424,25.03
+PostToolUse Bash 10k-line tz-guard,11,267.335,215.542,31.56
+PostToolUse Bash small te-hook,11,116.157,88.641,26.59
+floor: sh -c :,12,9.499,5.936,2.28
+floor: python3 -c pass,12,23.52,18.734,12.64
+SessionStart tz-start.py,12,218.198,172.539,22.86
+UserPromptSubmit tz-guard,12,143.665,104.148,29.95
+PreToolUse Bash tz-guard,12,98.793,64.199,25.3
+PostToolUse Bash small tz-guard,12,109.748,75.377,25.17
+PostToolUse Bash 10k-line tz-guard,12,250.5,211.037,31.86
+PostToolUse Bash small te-hook,12,105.724,80.236,26.59
+floor: sh -c :,13,6.469,3.955,2.27
+floor: python3 -c pass,13,20.47,17.349,12.64
+SessionStart tz-start.py,13,263.486,209.692,22.88
+UserPromptSubmit tz-guard,13,239.151,160.604,30.28
+PreToolUse Bash tz-guard,13,164.745,101.73,25.41
+PostToolUse Bash small tz-guard,13,178.757,112.294,25.39
+PostToolUse Bash 10k-line tz-guard,13,258.424,216.093,31.33
+PostToolUse Bash small te-hook,13,122.437,94.07,26.64
+floor: sh -c :,14,6.852,4.207,2.27
+floor: python3 -c pass,14,21.716,18.31,12.66
+SessionStart tz-start.py,14,207.772,161.401,22.83
+UserPromptSubmit tz-guard,14,129.764,96.075,30.55
+PreToolUse Bash tz-guard,14,87.855,57.556,24.95
+PostToolUse Bash small tz-guard,14,96.978,66.028,24.75
+PostToolUse Bash 10k-line tz-guard,14,253.27,201.181,31.97
+PostToolUse Bash small te-hook,14,118.563,91.748,26.95
+floor: sh -c :,15,8.417,5.536,2.3
+floor: python3 -c pass,15,29.566,24.37,12.62
+SessionStart tz-start.py,15,270.067,196.579,22.56
+UserPromptSubmit tz-guard,15,134.953,100.58,30.22
+PreToolUse Bash tz-guard,15,255.82,85.987,25.03
+PostToolUse Bash small tz-guard,15,192.213,104.391,25.5
+PostToolUse Bash 10k-line tz-guard,15,281.955,223.943,31.83
+PostToolUse Bash small te-hook,15,107.712,82.914,26.98
+floor: sh -c :,16,6.337,3.743,2.27
+floor: python3 -c pass,16,19.897,16.878,12.66
+SessionStart tz-start.py,16,206.518,164.352,22.94
+UserPromptSubmit tz-guard,16,135.572,99.428,30.11
+PreToolUse Bash tz-guard,16,110.671,67.613,24.94
+PostToolUse Bash small tz-guard,16,106.033,72.355,25.27
+PostToolUse Bash 10k-line tz-guard,16,270.304,222.192,31.84
+PostToolUse Bash small te-hook,16,182.083,125.555,26.44
+floor: sh -c :,17,10.238,6.692,2.27
+floor: python3 -c pass,17,27.142,21.247,12.62
+SessionStart tz-start.py,17,281.126,217.718,22.69
+UserPromptSubmit tz-guard,17,191.446,146.755,30.8
+PreToolUse Bash tz-guard,17,142.44,91.267,25.03
+PostToolUse Bash small tz-guard,17,145.01,98.178,24.97
+PostToolUse Bash 10k-line tz-guard,17,278.234,231.233,31.58
+PostToolUse Bash small te-hook,17,124.32,96.806,26.67
+floor: sh -c :,18,7.673,4.679,2.28
+floor: python3 -c pass,18,27.24,22.166,12.64
+SessionStart tz-start.py,18,272.657,203.867,22.58
+UserPromptSubmit tz-guard,18,181.392,129.174,30.09
+PreToolUse Bash tz-guard,18,97.522,61.393,24.83
+PostToolUse Bash small tz-guard,18,103.044,71.309,24.98
+PostToolUse Bash 10k-line tz-guard,18,255.356,213.139,31.56
+PostToolUse Bash small te-hook,18,137.948,103.961,26.55
+floor: sh -c :,19,6.775,4.295,2.27
+floor: python3 -c pass,19,21.338,18.152,12.66
+SessionStart tz-start.py,19,226.203,176.085,22.84
+UserPromptSubmit tz-guard,19,164.099,115.026,30.83
+PreToolUse Bash tz-guard,19,135.714,81.398,25.11
+PostToolUse Bash small tz-guard,19,109.202,72.799,24.97
+PostToolUse Bash 10k-line tz-guard,19,238.62,201.412,31.97
+PostToolUse Bash small te-hook,19,129.606,100.601,26.78
+floor: sh -c :,20,9.528,6.202,2.27
+floor: python3 -c pass,20,36.546,27.612,12.64
+SessionStart tz-start.py,20,358.567,251.238,22.72
+UserPromptSubmit tz-guard,20,174.529,131.565,30.91
+PreToolUse Bash tz-guard,20,106.446,69.557,25.06
+PostToolUse Bash small tz-guard,20,130.512,87.046,24.95
+PostToolUse Bash 10k-line tz-guard,20,273.834,226.346,32.11
+PostToolUse Bash small te-hook,20,117.512,90.52,26.58
+floor: sh -c :,21,6.694,4.119,2.27
+floor: python3 -c pass,21,22.463,19.125,12.42
+SessionStart tz-start.py,21,227.556,178.489,22.84
+UserPromptSubmit tz-guard,21,179.113,125.614,30.28
+PreToolUse Bash tz-guard,21,110.694,71.15,25.5
+PostToolUse Bash small tz-guard,21,142.369,96.282,25.16
+PostToolUse Bash 10k-line tz-guard,21,537.952,319.413,33.45
+PostToolUse Bash small te-hook,21,258.058,161.112,26.69
+floor: sh -c :,22,11.571,7.217,2.27
+floor: python3 -c pass,22,50.312,34.416,12.67
+SessionStart tz-start.py,22,385.901,267.577,22.7
+UserPromptSubmit tz-guard,22,235.267,169.723,30.78
+PreToolUse Bash tz-guard,22,163.388,101.534,25.14
+PostToolUse Bash small tz-guard,22,279.045,139.542,25.16
+PostToolUse Bash 10k-line tz-guard,22,442.446,342.547,32.81
+PostToolUse Bash small te-hook,22,186.997,147.281,26.84
+floor: sh -c :,23,15.404,8.738,2.27
+floor: python3 -c pass,23,29.768,26.136,12.66
+SessionStart tz-start.py,23,230.675,179.772,22.59
+UserPromptSubmit tz-guard,23,173.45,134.451,30.23
+PreToolUse Bash tz-guard,23,105.006,65.55,25.08
+PostToolUse Bash small tz-guard,23,126.101,82.949,25.09
+PostToolUse Bash 10k-line tz-guard,23,292.17,242.205,31.48
+PostToolUse Bash small te-hook,23,126.818,99.921,26.66
+floor: sh -c :,24,10.277,6.6,2.27
+floor: python3 -c pass,24,24.8,21.488,12.42
+SessionStart tz-start.py,24,225.775,175.982,22.5
+UserPromptSubmit tz-guard,24,136.526,102.199,30.0
+PreToolUse Bash tz-guard,24,114.265,70.558,25.22
+PostToolUse Bash small tz-guard,24,118.688,84.221,25.17
+PostToolUse Bash 10k-line tz-guard,24,233.329,198.586,31.78
+PostToolUse Bash small te-hook,24,131.432,100.156,27.06
+floor: sh -c :,25,8.165,5.722,2.27
+floor: python3 -c pass,25,21.23,17.76,12.66
+SessionStart tz-start.py,25,228.435,175.969,22.64
+UserPromptSubmit tz-guard,25,147.871,106.655,30.31
+PreToolUse Bash tz-guard,25,92.489,58.535,24.98
+PostToolUse Bash small tz-guard,25,117.931,75.874,25.11
+PostToolUse Bash 10k-line tz-guard,25,242.991,207.538,31.52
+PostToolUse Bash small te-hook,25,116.583,89.116,26.58
+floor: sh -c :,26,7.889,5.309,2.27
+floor: python3 -c pass,26,21.412,17.844,12.62
+SessionStart tz-start.py,26,303.797,224.701,23.12
+UserPromptSubmit tz-guard,26,148.141,108.373,30.56
+PreToolUse Bash tz-guard,26,94.626,60.789,25.25
+PostToolUse Bash small tz-guard,26,111.092,75.042,25.06
+PostToolUse Bash 10k-line tz-guard,26,257.51,221.298,32.16
+PostToolUse Bash small te-hook,26,115.43,87.563,26.55
+floor: sh -c :,27,7.663,4.764,2.27
+floor: python3 -c pass,27,19.746,16.958,12.61
+SessionStart tz-start.py,27,209.458,158.862,22.45
+UserPromptSubmit tz-guard,27,127.533,96.435,30.34
+PreToolUse Bash tz-guard,27,83.015,55.127,24.94
+PostToolUse Bash small tz-guard,27,112.63,77.379,25.25
+PostToolUse Bash 10k-line tz-guard,27,305.145,246.146,33.28
+PostToolUse Bash small te-hook,27,145.43,109.072,26.58
+floor: sh -c :,28,8.857,5.307,2.3
+floor: python3 -c pass,28,27.864,23.408,12.67
+SessionStart tz-start.py,28,345.366,234.649,22.77
+UserPromptSubmit tz-guard,28,534.158,167.792,30.42
+PreToolUse Bash tz-guard,28,131.828,80.491,24.98
+PostToolUse Bash small tz-guard,28,379.284,123.203,25.16
+PostToolUse Bash 10k-line tz-guard,28,421.981,297.973,32.33
+PostToolUse Bash small te-hook,28,155.744,109.987,27.05
+floor: sh -c :,29,7.525,4.536,2.27
+floor: python3 -c pass,29,24.388,20.497,12.62
+SessionStart tz-start.py,29,304.707,221.766,22.83
+UserPromptSubmit tz-guard,29,184.471,135.074,30.14
+PreToolUse Bash tz-guard,29,124.382,70.733,25.03
+PostToolUse Bash small tz-guard,29,118.592,80.342,25.08
+PostToolUse Bash 10k-line tz-guard,29,273.43,226.142,31.73
+PostToolUse Bash small te-hook,29,156.328,107.362,27.02
+floor: sh -c :,30,7.088,4.405,2.27
+floor: python3 -c pass,30,25.591,21.657,12.67
+SessionStart tz-start.py,30,244.302,182.66,22.59
+UserPromptSubmit tz-guard,30,149.695,106.604,30.03
+PreToolUse Bash tz-guard,30,109.235,66.363,24.97
+PostToolUse Bash small tz-guard,30,150.34,94.526,25.41
+PostToolUse Bash 10k-line tz-guard,30,307.668,254.664,32.22
+PostToolUse Bash small te-hook,30,153.589,117.384,26.67
+floor: sh -c :,31,9.281,5.871,2.27
+floor: python3 -c pass,31,31.443,24.774,12.45
+SessionStart tz-start.py,31,325.566,236.679,22.77
+UserPromptSubmit tz-guard,31,177.77,126.157,30.19
+PreToolUse Bash tz-guard,31,118.701,72.35,25.17
+PostToolUse Bash small tz-guard,31,161.016,96.568,25.42
+PostToolUse Bash 10k-line tz-guard,31,261.069,213.694,31.61
+PostToolUse Bash small te-hook,31,107.662,81.056,26.58
+floor: sh -c :,32,7.263,4.896,2.27
+floor: python3 -c pass,32,19.713,16.767,12.59
+SessionStart tz-start.py,32,239.82,186.906,22.53
+UserPromptSubmit tz-guard,32,156.728,115.055,30.03
+PreToolUse Bash tz-guard,32,102.057,65.639,25.41
+PostToolUse Bash small tz-guard,32,122.685,79.704,25.42
+PostToolUse Bash 10k-line tz-guard,32,297.685,239.121,32.23
+PostToolUse Bash small te-hook,32,118.985,91.735,26.64
+floor: sh -c :,33,6.405,4.072,2.27
+floor: python3 -c pass,33,24.809,20.871,12.58
+SessionStart tz-start.py,33,303.327,225.925,22.72
+UserPromptSubmit tz-guard,33,165.15,122.824,30.64
+PreToolUse Bash tz-guard,33,111.781,72.775,24.98
+PostToolUse Bash small tz-guard,33,111.547,75.35,25.03
+PostToolUse Bash 10k-line tz-guard,33,242.907,205.822,32.34
+PostToolUse Bash small te-hook,33,114.312,86.442,26.91
+floor: sh -c :,34,6.761,3.97,2.27
+floor: python3 -c pass,34,24.415,20.737,12.48
+SessionStart tz-start.py,34,252.689,193.595,22.53
+UserPromptSubmit tz-guard,34,165.788,120.491,30.08
+PreToolUse Bash tz-guard,34,136.637,90.454,25.39
+PostToolUse Bash small tz-guard,34,159.496,102.027,25.14
+PostToolUse Bash 10k-line tz-guard,34,339.174,276.731,33.42
+PostToolUse Bash small te-hook,34,134.612,102.144,26.78
+floor: sh -c :,35,8.979,6.126,2.3
+floor: python3 -c pass,35,23.985,20.329,12.47
+SessionStart tz-start.py,35,268.685,200.814,22.5
+UserPromptSubmit tz-guard,35,160.465,119.014,30.05
+PreToolUse Bash tz-guard,35,112.302,73.374,25.45
+PostToolUse Bash small tz-guard,35,107.675,74.813,24.97
+PostToolUse Bash 10k-line tz-guard,35,260.013,219.586,31.73
+PostToolUse Bash small te-hook,35,111.435,87.039,26.59
+floor: sh -c :,36,7.824,5.173,2.27
+floor: python3 -c pass,36,21.115,17.763,12.64
+SessionStart tz-start.py,36,226.018,174.718,22.52
+UserPromptSubmit tz-guard,36,155.166,110.687,30.2
+PreToolUse Bash tz-guard,36,94.34,60.486,24.97
+PostToolUse Bash small tz-guard,36,99.923,67.107,25.09
+PostToolUse Bash 10k-line tz-guard,36,271.297,222.223,31.95
+PostToolUse Bash small te-hook,36,114.079,88.632,26.98
+floor: sh -c :,37,7.053,4.533,2.27
+floor: python3 -c pass,37,23.242,19.519,12.64
+SessionStart tz-start.py,37,206.008,162.142,22.44
+UserPromptSubmit tz-guard,37,126.53,95.151,29.98
+PreToolUse Bash tz-guard,37,95.87,65.513,24.84
+PostToolUse Bash small tz-guard,37,103.436,71.25,25.06
+PostToolUse Bash 10k-line tz-guard,37,236.446,203.153,31.5
+PostToolUse Bash small te-hook,37,112.654,84.86,26.59
+floor: sh -c :,38,5.896,3.713,2.27
+floor: python3 -c pass,38,20.28,17.54,12.44
+SessionStart tz-start.py,38,222.158,174.053,22.89
+UserPromptSubmit tz-guard,38,388.389,143.078,30.33
+PreToolUse Bash tz-guard,38,133.423,78.104,24.72
+PostToolUse Bash small tz-guard,38,127.081,83.987,24.77
+PostToolUse Bash 10k-line tz-guard,38,322.201,252.911,31.91
+PostToolUse Bash small te-hook,38,165.452,118.949,26.58
+floor: sh -c :,39,8.202,5.292,2.28
+floor: python3 -c pass,39,25.176,21.191,12.61
+SessionStart tz-start.py,39,243.993,182.742,22.83
+UserPromptSubmit tz-guard,39,159.842,115.233,30.44
+PreToolUse Bash tz-guard,39,90.518,58.727,25.25
+PostToolUse Bash small tz-guard,39,94.498,64.54,25.03
+PostToolUse Bash 10k-line tz-guard,39,225.49,190.869,31.28
+PostToolUse Bash small te-hook,39,95.003,73.46,26.59
+floor: sh -c :,40,5.998,3.778,2.27
+floor: python3 -c pass,40,17.993,15.284,12.58
+SessionStart tz-start.py,40,196.998,148.031,22.81
+UserPromptSubmit tz-guard,40,133.7,96.853,30.67
+PreToolUse Bash tz-guard,40,87.745,56.701,24.83
+PostToolUse Bash small tz-guard,40,147.161,98.715,25.23
+PostToolUse Bash 10k-line tz-guard,40,231.285,199.163,31.42
+PostToolUse Bash small te-hook,40,97.401,74.941,26.59
+floor: sh -c :,41,5.838,3.574,2.27
+floor: python3 -c pass,41,21.78,17.905,12.67
+SessionStart tz-start.py,41,204.466,152.056,22.67
+UserPromptSubmit tz-guard,41,112.673,85.977,29.98
+PreToolUse Bash tz-guard,41,73.089,48.756,24.78
+PostToolUse Bash small tz-guard,41,93.697,65.78,24.98
+PostToolUse Bash 10k-line tz-guard,41,251.415,212.425,32.0
+PostToolUse Bash small te-hook,41,115.23,87.004,26.56
+floor: sh -c :,42,7.134,4.568,2.27
+floor: python3 -c pass,42,21.063,18.256,12.59
+SessionStart tz-start.py,42,177.058,138.076,22.44
+UserPromptSubmit tz-guard,42,108.824,85.671,30.08
+PreToolUse Bash tz-guard,42,74.741,50.047,25.25
+PostToolUse Bash small tz-guard,42,92.957,66.659,25.03
+PostToolUse Bash 10k-line tz-guard,42,225.806,189.216,31.61
+PostToolUse Bash small te-hook,42,87.578,68.332,27.02
+floor: sh -c :,43,5.376,3.279,2.27
+floor: python3 -c pass,43,18.589,15.835,12.42
+SessionStart tz-start.py,43,208.529,159.654,22.48
+UserPromptSubmit tz-guard,43,132.153,97.53,30.67
+PreToolUse Bash tz-guard,43,85.73,56.161,24.84
+PostToolUse Bash small tz-guard,43,340.112,115.477,25.19
+PostToolUse Bash 10k-line tz-guard,43,260.597,213.356,31.7
+PostToolUse Bash small te-hook,43,117.299,89.119,26.62
+floor: sh -c :,44,7.27,4.793,2.27
+floor: python3 -c pass,44,20.584,17.251,12.64
+SessionStart tz-start.py,44,226.161,161.62,22.5
+UserPromptSubmit tz-guard,44,123.804,93.605,30.06
+PreToolUse Bash tz-guard,44,95.602,60.021,25.34
+PostToolUse Bash small tz-guard,44,91.209,62.308,25.02
+PostToolUse Bash 10k-line tz-guard,44,236.71,206.913,31.78
+PostToolUse Bash small te-hook,44,98.939,74.701,27.02
+floor: sh -c :,45,5.357,3.327,2.27
+floor: python3 -c pass,45,17.954,15.329,12.61
+SessionStart tz-start.py,45,168.418,130.389,22.45
+UserPromptSubmit tz-guard,45,107.596,83.028,30.28
+PreToolUse Bash tz-guard,45,71.544,47.438,24.78
+PostToolUse Bash small tz-guard,45,88.919,60.471,25.27
+PostToolUse Bash 10k-line tz-guard,45,216.235,188.283,31.69
+PostToolUse Bash small te-hook,45,123.376,95.743,26.73
+floor: sh -c :,46,6.035,3.644,2.27
+floor: python3 -c pass,46,23.281,20.204,12.59
+SessionStart tz-start.py,46,278.362,195.471,22.61
+UserPromptSubmit tz-guard,46,132.009,97.116,30.0
+PreToolUse Bash tz-guard,46,86.947,57.458,24.91
+PostToolUse Bash small tz-guard,46,100.312,68.615,25.08
+PostToolUse Bash 10k-line tz-guard,46,235.342,199.168,31.55
+PostToolUse Bash small te-hook,46,113.285,88.653,26.62
+floor: sh -c :,47,7.97,4.678,2.27
+floor: python3 -c pass,47,24.296,20.914,12.44
+SessionStart tz-start.py,47,255.928,182.123,22.52
+UserPromptSubmit tz-guard,47,128.274,95.155,30.17
+PreToolUse Bash tz-guard,47,78.543,51.47,24.98
+PostToolUse Bash small tz-guard,47,100.33,69.166,25.31
+PostToolUse Bash 10k-line tz-guard,47,256.041,215.443,32.06
+PostToolUse Bash small te-hook,47,99.119,76.717,26.97
+floor: sh -c :,48,5.852,3.6,2.27
+floor: python3 -c pass,48,17.881,15.193,12.58
+SessionStart tz-start.py,48,218.127,173.528,22.48
+UserPromptSubmit tz-guard,48,133.379,99.336,30.09
+PreToolUse Bash tz-guard,48,98.453,62.312,25.16
+PostToolUse Bash small tz-guard,48,111.966,77.973,25.36
+PostToolUse Bash 10k-line tz-guard,48,292.351,237.514,31.59
+PostToolUse Bash small te-hook,48,119.021,88.736,26.77
+floor: sh -c :,49,6.978,4.657,2.27
+floor: python3 -c pass,49,23.765,20.342,12.61
+SessionStart tz-start.py,49,312.147,234.391,22.53
+UserPromptSubmit tz-guard,49,307.1,204.414,30.73
+PreToolUse Bash tz-guard,49,149.531,98.6,24.95
+PostToolUse Bash small tz-guard,49,125.798,85.042,25.12
+PostToolUse Bash 10k-line tz-guard,49,294.928,247.199,31.89
+PostToolUse Bash small te-hook,49,137.354,104.99,26.67
+floor: sh -c :,50,11.161,7.69,2.27
+floor: python3 -c pass,50,29.014,24.542,12.66
+SessionStart tz-start.py,50,220.283,167.586,22.81
+UserPromptSubmit tz-guard,50,132.182,100.033,30.0
+PreToolUse Bash tz-guard,50,96.892,63.615,25.02
+PostToolUse Bash small tz-guard,50,102.616,69.875,25.03
+PostToolUse Bash 10k-line tz-guard,50,243.184,206.299,31.7
+PostToolUse Bash small te-hook,50,103.684,79.22,26.58
+floor: sh -c :,51,6.345,3.931,2.27
+floor: python3 -c pass,51,20.86,17.685,12.58
+SessionStart tz-start.py,51,193.815,151.553,22.5
+UserPromptSubmit tz-guard,51,132.703,98.54,30.02
+PreToolUse Bash tz-guard,51,93.279,61.631,25.27
+PostToolUse Bash small tz-guard,51,97.087,66.499,25.0
+PostToolUse Bash 10k-line tz-guard,51,217.133,186.137,31.62
+PostToolUse Bash small te-hook,51,98.124,75.623,26.58
+floor: sh -c :,52,6.082,3.78,2.27
+floor: python3 -c pass,52,24.163,20.378,12.45
+SessionStart tz-start.py,52,234.008,188.601,22.62
+UserPromptSubmit tz-guard,52,128.964,99.33,30.25
+PreToolUse Bash tz-guard,52,96.679,64.652,25.09
+PostToolUse Bash small tz-guard,52,112.62,73.404,25.06
+PostToolUse Bash 10k-line tz-guard,52,222.662,189.1,31.66
+PostToolUse Bash small te-hook,52,104.508,79.481,27.06
+floor: sh -c :,53,5.718,3.767,2.27
+floor: python3 -c pass,53,18.647,16.165,12.42
+SessionStart tz-start.py,53,176.536,138.64,22.52
+UserPromptSubmit tz-guard,53,235.306,146.612,30.2
+PreToolUse Bash tz-guard,53,236.249,102.219,25.28
+PostToolUse Bash small tz-guard,53,114.181,75.368,25.0
+PostToolUse Bash 10k-line tz-guard,53,234.911,201.753,32.31
+PostToolUse Bash small te-hook,53,105.776,79.367,26.61
+floor: sh -c :,54,5.912,3.657,2.27
+floor: python3 -c pass,54,18.765,15.893,12.62
+SessionStart tz-start.py,54,204.367,153.211,22.89
+UserPromptSubmit tz-guard,54,141.178,103.773,29.92
+PreToolUse Bash tz-guard,54,107.294,73.369,25.11
+PostToolUse Bash small tz-guard,54,136.317,87.567,25.09
+PostToolUse Bash 10k-line tz-guard,54,244.674,206.977,31.64
+PostToolUse Bash small te-hook,54,107.701,82.521,26.61
+floor: sh -c :,55,7.528,4.855,2.28
+floor: python3 -c pass,55,24.136,19.443,12.64
+SessionStart tz-start.py,55,206.288,162.849,22.75
+UserPromptSubmit tz-guard,55,177.584,135.092,30.45
+PreToolUse Bash tz-guard,55,127.367,80.593,25.02
+PostToolUse Bash small tz-guard,55,153.249,112.147,25.47
+PostToolUse Bash 10k-line tz-guard,55,303.763,255.627,31.83
+PostToolUse Bash small te-hook,55,224.197,152.822,26.58
+floor: sh -c :,56,10.01,6.183,2.27
+floor: python3 -c pass,56,35.104,30.478,12.52
+SessionStart tz-start.py,56,284.159,209.902,22.64
+UserPromptSubmit tz-guard,56,131.458,100.581,30.06
+PreToolUse Bash tz-guard,56,360.098,77.833,24.97
+PostToolUse Bash small tz-guard,56,136.934,87.397,25.14
+PostToolUse Bash 10k-line tz-guard,56,253.083,212.017,31.69
+PostToolUse Bash small te-hook,56,107.495,82.322,26.88
+floor: sh -c :,57,6.252,3.87,2.27
+floor: python3 -c pass,57,20.415,17.665,12.59
+SessionStart tz-start.py,57,194.998,154.421,22.45
+UserPromptSubmit tz-guard,57,131.514,98.358,30.19
+PreToolUse Bash tz-guard,57,116.494,70.266,25.12
+PostToolUse Bash small tz-guard,57,105.266,72.394,25.11
+PostToolUse Bash 10k-line tz-guard,57,793.543,244.51,33.17
+PostToolUse Bash small te-hook,57,396.768,183.877,26.73
+floor: sh -c :,58,11.782,7.588,2.3
+floor: python3 -c pass,58,49.683,35.42,12.67
+SessionStart tz-start.py,58,326.335,232.635,22.7
+UserPromptSubmit tz-guard,58,237.619,164.423,30.36
+PreToolUse Bash tz-guard,58,126.213,82.028,24.83
+PostToolUse Bash small tz-guard,58,136.144,92.411,24.81
+PostToolUse Bash 10k-line tz-guard,58,397.183,306.434,32.36
+PostToolUse Bash small te-hook,58,158.385,111.967,26.7
+floor: sh -c :,59,14.304,8.707,2.27
+floor: python3 -c pass,59,26.962,22.888,12.64
+SessionStart tz-start.py,59,304.657,214.424,22.94
+UserPromptSubmit tz-guard,59,137.974,100.302,30.59
+PreToolUse Bash tz-guard,59,101.283,64.78,25.02
+PostToolUse Bash small tz-guard,59,102.228,70.122,24.97
+PostToolUse Bash 10k-line tz-guard,59,276.767,217.291,31.8
+PostToolUse Bash small te-hook,59,104.611,78.471,27.0
+floor: sh -c :,60,6.271,3.836,2.27
+floor: python3 -c pass,60,18.985,16.202,12.61
+SessionStart tz-start.py,60,190.07,144.771,22.83
+UserPromptSubmit tz-guard,60,124.879,92.849,30.02
+PreToolUse Bash tz-guard,60,88.695,55.631,25.38
+PostToolUse Bash small tz-guard,60,93.708,62.012,25.08
+PostToolUse Bash 10k-line tz-guard,60,229.911,195.053,31.83
+PostToolUse Bash small te-hook,60,105.136,78.183,26.62
+floor: sh -c :,61,5.244,3.307,2.27
+floor: python3 -c pass,61,16.992,14.94,12.61
+SessionStart tz-start.py,61,163.18,128.094,22.86
+UserPromptSubmit tz-guard,61,113.7,87.187,30.34
+PreToolUse Bash tz-guard,61,79.579,53.306,24.8
+PostToolUse Bash small tz-guard,61,101.081,69.603,25.06
+PostToolUse Bash 10k-line tz-guard,61,240.605,198.413,31.45
+PostToolUse Bash small te-hook,61,101.823,78.674,26.7
+floor: sh -c :,62,5.935,3.997,2.27
+floor: python3 -c pass,62,17.477,15.102,12.62
+SessionStart tz-start.py,62,155.07,121.949,22.81
+UserPromptSubmit tz-guard,62,113.997,87.134,30.61
+PreToolUse Bash tz-guard,62,76.261,50.354,24.92
+PostToolUse Bash small tz-guard,62,84.88,59.38,24.97
+PostToolUse Bash 10k-line tz-guard,62,206.22,180.025,31.44
+PostToolUse Bash small te-hook,62,100.386,77.606,26.61
+floor: sh -c :,63,5.558,3.421,2.27
+floor: python3 -c pass,63,17.63,14.957,12.62
+SessionStart tz-start.py,63,174.506,135.683,22.45
+UserPromptSubmit tz-guard,63,116.235,88.279,30.61
+PreToolUse Bash tz-guard,63,75.945,51.908,25.02
+PostToolUse Bash small tz-guard,63,90.622,63.624,25.06
+PostToolUse Bash 10k-line tz-guard,63,223.096,195.448,31.5
+PostToolUse Bash small te-hook,63,96.142,72.273,26.59
+floor: sh -c :,64,5.776,3.524,2.27
+floor: python3 -c pass,64,18.324,15.749,12.59
+SessionStart tz-start.py,64,209.655,158.047,22.56
+UserPromptSubmit tz-guard,64,162.484,117.731,30.59
+PreToolUse Bash tz-guard,64,104.001,72.754,25.12
+PostToolUse Bash small tz-guard,64,112.489,78.678,25.3
+PostToolUse Bash 10k-line tz-guard,64,242.27,207.944,32.05
+PostToolUse Bash small te-hook,64,97.344,75.063,26.59
+floor: sh -c :,65,6.069,3.718,2.27
+floor: python3 -c pass,65,17.978,15.302,12.62
+SessionStart tz-start.py,65,160.835,122.213,22.53
+UserPromptSubmit tz-guard,65,112.478,87.162,30.02
+PreToolUse Bash tz-guard,65,78.37,50.447,24.92
+PostToolUse Bash small tz-guard,65,87.953,62.184,25.28
+PostToolUse Bash 10k-line tz-guard,65,212.134,184.657,31.36
+PostToolUse Bash small te-hook,65,101.452,79.378,26.64
+floor: sh -c :,66,6.262,4.035,2.27
+floor: python3 -c pass,66,21.531,18.182,12.58
+SessionStart tz-start.py,66,217.756,155.681,22.59
+UserPromptSubmit tz-guard,66,132.218,94.189,30.14
+PreToolUse Bash tz-guard,66,77.706,51.453,24.84
+PostToolUse Bash small tz-guard,66,82.682,58.004,24.73
+PostToolUse Bash 10k-line tz-guard,66,299.764,218.93,31.58
+PostToolUse Bash small te-hook,66,99.118,76.615,27.08
+floor: sh -c :,67,5.713,3.502,2.27
+floor: python3 -c pass,67,19.336,16.371,12.56
+SessionStart tz-start.py,67,178.725,139.549,22.48
+UserPromptSubmit tz-guard,67,129.748,99.446,30.3
+PreToolUse Bash tz-guard,67,84.795,57.332,25.0
+PostToolUse Bash small tz-guard,67,98.958,69.063,25.08
+PostToolUse Bash 10k-line tz-guard,67,228.17,192.794,31.67
+PostToolUse Bash small te-hook,67,93.493,72.728,26.59
+floor: sh -c :,68,5.411,3.327,2.27
+floor: python3 -c pass,68,16.522,13.986,12.62
+SessionStart tz-start.py,68,177.087,141.215,22.5
+UserPromptSubmit tz-guard,68,119.946,89.204,30.03
+PreToolUse Bash tz-guard,68,87.11,60.116,25.28
+PostToolUse Bash small tz-guard,68,107.063,71.195,25.06
+PostToolUse Bash 10k-line tz-guard,68,227.088,193.167,31.7
+PostToolUse Bash small te-hook,68,99.408,74.361,26.67
+floor: sh -c :,69,6.174,3.867,2.27
+floor: python3 -c pass,69,17.915,15.051,12.66
+SessionStart tz-start.py,69,182.179,143.076,22.7
+UserPromptSubmit tz-guard,69,119.685,92.752,30.11
+PreToolUse Bash tz-guard,69,85.342,57.109,25.02
+PostToolUse Bash small tz-guard,69,91.605,64.202,24.98
+PostToolUse Bash 10k-line tz-guard,69,214.095,185.199,31.66
+PostToolUse Bash small te-hook,69,96.237,75.222,26.58
+floor: sh -c :,70,5.442,3.383,2.27
+floor: python3 -c pass,70,17.438,14.784,12.67
+SessionStart tz-start.py,70,181.366,143.804,22.55
+UserPromptSubmit tz-guard,70,118.945,92.397,30.2
+PreToolUse Bash tz-guard,70,81.564,53.413,24.94
+PostToolUse Bash small tz-guard,70,89.383,63.734,24.97
+PostToolUse Bash 10k-line tz-guard,70,229.572,198.696,31.34
+PostToolUse Bash small te-hook,70,89.436,69.501,26.53
+floor: sh -c :,71,5.573,3.305,2.27
+floor: python3 -c pass,71,16.69,14.562,12.61
+SessionStart tz-start.py,71,149.638,116.135,22.73
+UserPromptSubmit tz-guard,71,107.753,83.67,30.02
+PreToolUse Bash tz-guard,71,75.033,50.956,24.92
+PostToolUse Bash small tz-guard,71,105.084,68.68,25.03
+PostToolUse Bash 10k-line tz-guard,71,211.272,180.997,31.33
+PostToolUse Bash small te-hook,71,89.622,70.658,26.98
+floor: sh -c :,72,5.332,3.216,2.27
+floor: python3 -c pass,72,16.56,13.953,12.58
+SessionStart tz-start.py,72,200.334,149.938,22.58
+UserPromptSubmit tz-guard,72,112.467,86.845,30.08
+PreToolUse Bash tz-guard,72,76.017,50.958,25.36
+PostToolUse Bash small tz-guard,72,80.304,56.371,25.03
+PostToolUse Bash 10k-line tz-guard,72,209.167,182.432,31.73
+PostToolUse Bash small te-hook,72,89.373,70.55,26.58
+floor: sh -c :,73,4.986,3.114,2.27
+floor: python3 -c pass,73,15.699,13.509,12.61
+SessionStart tz-start.py,73,149.7,117.962,22.53
+UserPromptSubmit tz-guard,73,102.492,78.884,30.09
+PreToolUse Bash tz-guard,73,72.976,48.579,24.89
+PostToolUse Bash small tz-guard,73,78.221,54.884,25.28
+PostToolUse Bash 10k-line tz-guard,73,212.326,186.247,31.48
+PostToolUse Bash small te-hook,73,118.389,85.24,26.66
+floor: sh -c :,74,5.543,3.362,2.27
+floor: python3 -c pass,74,16.683,14.065,12.59
+SessionStart tz-start.py,74,162.997,125.157,22.52
+UserPromptSubmit tz-guard,74,107.2,82.67,29.92
+PreToolUse Bash tz-guard,74,71.89,48.618,24.97
+PostToolUse Bash small tz-guard,74,77.307,53.589,24.94
+PostToolUse Bash 10k-line tz-guard,74,215.927,186.508,31.33
+PostToolUse Bash small te-hook,74,90.603,70.301,26.72
+floor: sh -c :,75,5.197,3.203,2.27
+floor: python3 -c pass,75,17.889,15.392,12.62
+SessionStart tz-start.py,75,179.967,139.364,22.61
+UserPromptSubmit tz-guard,75,109.885,86.132,30.16
+PreToolUse Bash tz-guard,75,76.444,50.765,25.3
+PostToolUse Bash small tz-guard,75,78.071,54.48,25.02
+PostToolUse Bash 10k-line tz-guard,75,204.219,180.055,31.62
+PostToolUse Bash small te-hook,75,86.104,65.334,26.61
+floor: sh -c :,76,4.911,3.069,2.27
+floor: python3 -c pass,76,15.791,13.383,12.62
+SessionStart tz-start.py,76,153.856,121.518,22.44
+UserPromptSubmit tz-guard,76,106.041,81.63,30.56
+PreToolUse Bash tz-guard,76,68.544,45.492,25.31
+PostToolUse Bash small tz-guard,76,81.639,57.489,25.0
+PostToolUse Bash 10k-line tz-guard,76,200.278,175.921,31.55
+PostToolUse Bash small te-hook,76,84.953,66.239,26.98
+floor: sh -c :,77,5.807,3.924,2.27
+floor: python3 -c pass,77,18.074,14.147,12.62
+SessionStart tz-start.py,77,155.539,121.578,22.45
+UserPromptSubmit tz-guard,77,122.572,94.405,30.22
+PreToolUse Bash tz-guard,77,97.947,64.283,25.06
+PostToolUse Bash small tz-guard,77,90.32,60.027,25.0
+PostToolUse Bash 10k-line tz-guard,77,225.671,194.163,31.73
+PostToolUse Bash small te-hook,77,121.156,89.78,26.61
+floor: sh -c :,78,7.725,4.346,2.27
+floor: python3 -c pass,78,20.649,17.67,12.62
+SessionStart tz-start.py,78,281.413,145.439,22.66
+UserPromptSubmit tz-guard,78,275.104,117.503,30.31
+PreToolUse Bash tz-guard,78,91.373,61.118,25.0
+PostToolUse Bash small tz-guard,78,137.013,89.913,25.05
+PostToolUse Bash 10k-line tz-guard,78,290.091,240.853,32.31
+PostToolUse Bash small te-hook,78,123.55,94.651,27.02
+floor: sh -c :,79,6.019,3.636,2.27
+floor: python3 -c pass,79,18.97,15.777,12.62
+SessionStart tz-start.py,79,189.47,143.238,22.92
+UserPromptSubmit tz-guard,79,131.716,95.908,30.48
+PreToolUse Bash tz-guard,79,76.996,51.327,24.95
+PostToolUse Bash small tz-guard,79,100.371,63.029,25.06
+PostToolUse Bash 10k-line tz-guard,79,223.766,194.77,31.92
+PostToolUse Bash small te-hook,79,104.332,79.417,26.66
+floor: sh -c :,80,6.591,3.968,2.27
+floor: python3 -c pass,80,20.196,16.77,12.62
+SessionStart tz-start.py,80,165.347,124.512,22.42
+UserPromptSubmit tz-guard,80,108.341,83.95,30.05
+PreToolUse Bash tz-guard,80,93.286,60.099,24.8
+PostToolUse Bash small tz-guard,80,95.983,66.113,24.98
+PostToolUse Bash 10k-line tz-guard,80,234.638,201.785,32.75
+PostToolUse Bash small te-hook,80,94.349,72.266,26.56
+floor: sh -c :,81,5.24,3.324,2.27
+floor: python3 -c pass,81,17.586,15.031,12.58
+SessionStart tz-start.py,81,206.796,156.842,22.48
+UserPromptSubmit tz-guard,81,115.708,89.496,30.08
+PreToolUse Bash tz-guard,81,84.554,54.726,25.38
+PostToolUse Bash small tz-guard,81,100.18,68.195,25.27
+PostToolUse Bash 10k-line tz-guard,81,231.988,196.816,31.53
+PostToolUse Bash small te-hook,81,100.182,74.535,26.58
+floor: sh -c :,82,5.401,3.347,2.27
+floor: python3 -c pass,82,16.147,13.928,12.66
+SessionStart tz-start.py,82,158.466,125.372,22.48
+UserPromptSubmit tz-guard,82,124.707,95.888,30.58
+PreToolUse Bash tz-guard,82,80.063,51.518,24.95
+PostToolUse Bash small tz-guard,82,95.251,63.677,25.09
+PostToolUse Bash 10k-line tz-guard,82,256.207,203.873,32.16
+PostToolUse Bash small te-hook,82,105.14,77.943,26.64
+floor: sh -c :,83,5.327,3.296,2.27
+floor: python3 -c pass,83,17.595,15.349,12.61
+SessionStart tz-start.py,83,188.496,149.358,22.47
+UserPromptSubmit tz-guard,83,116.488,87.58,30.22
+PreToolUse Bash tz-guard,83,102.575,66.58,25.41
+PostToolUse Bash small tz-guard,83,139.548,91.807,25.17
+PostToolUse Bash 10k-line tz-guard,83,268.726,218.881,32.0
+PostToolUse Bash small te-hook,83,132.215,92.961,26.64
+floor: sh -c :,84,7.02,4.485,2.27
+floor: python3 -c pass,84,17.784,14.984,12.62
+SessionStart tz-start.py,84,161.278,125.79,22.47
+UserPromptSubmit tz-guard,84,129.219,93.176,30.61
+PreToolUse Bash tz-guard,84,79.102,51.927,24.72
+PostToolUse Bash small tz-guard,84,81.857,57.458,25.25
+PostToolUse Bash 10k-line tz-guard,84,220.087,189.097,31.48
+PostToolUse Bash small te-hook,84,119.485,87.22,26.77
+floor: sh -c :,85,5.227,3.301,2.27
+floor: python3 -c pass,85,17.933,15.092,12.61
+SessionStart tz-start.py,85,194.321,155.461,22.47
+UserPromptSubmit tz-guard,85,131.42,92.137,30.11
+PreToolUse Bash tz-guard,85,93.481,58.474,25.11
+PostToolUse Bash small tz-guard,85,93.542,65.527,24.94
+PostToolUse Bash 10k-line tz-guard,85,209.923,182.758,31.61
+PostToolUse Bash small te-hook,85,89.063,69.977,26.98
+floor: sh -c :,86,5.226,3.478,2.27
+floor: python3 -c pass,86,16.162,13.661,12.44
+SessionStart tz-start.py,86,160.494,124.824,22.81
+UserPromptSubmit tz-guard,86,136.153,102.419,30.34
+PreToolUse Bash tz-guard,86,199.151,79.263,24.89
+PostToolUse Bash small tz-guard,86,166.833,81.758,25.17
+PostToolUse Bash 10k-line tz-guard,86,255.412,219.572,31.83
+PostToolUse Bash small te-hook,86,104.165,82.214,26.73
+floor: sh -c :,87,6.931,4.506,2.28
+floor: python3 -c pass,87,25.436,19.632,12.66
+SessionStart tz-start.py,87,187.172,144.967,22.81
+UserPromptSubmit tz-guard,87,123.21,96.456,30.3
+PreToolUse Bash tz-guard,87,81.183,53.062,25.28
+PostToolUse Bash small tz-guard,87,108.43,73.189,25.16
+PostToolUse Bash 10k-line tz-guard,87,240.065,203.818,31.58
+PostToolUse Bash small te-hook,87,93.588,73.355,26.97
+floor: sh -c :,88,6.128,3.676,2.27
+floor: python3 -c pass,88,16.449,14.002,12.62
+SessionStart tz-start.py,88,252.439,196.043,22.48
+UserPromptSubmit tz-guard,88,123.067,90.758,30.06
+PreToolUse Bash tz-guard,88,76.697,51.652,24.89
+PostToolUse Bash small tz-guard,88,86.692,60.436,25.25
+PostToolUse Bash 10k-line tz-guard,88,232.395,200.66,31.48
+PostToolUse Bash small te-hook,88,96.966,75.634,26.94
+floor: sh -c :,89,7.828,5.187,2.27
+floor: python3 -c pass,89,19.943,16.929,12.61
+SessionStart tz-start.py,89,176.252,137.971,22.41
+UserPromptSubmit tz-guard,89,127.199,96.389,30.08
+PreToolUse Bash tz-guard,89,140.748,83.458,24.95
+PostToolUse Bash small tz-guard,89,120.234,83.089,25.28
+PostToolUse Bash 10k-line tz-guard,89,231.478,198.61,31.67
+PostToolUse Bash small te-hook,89,97.408,76.065,26.53
+floor: sh -c :,90,6.36,4.272,2.27
+floor: python3 -c pass,90,17.491,14.967,12.62
+SessionStart tz-start.py,90,179.748,134.868,22.53
+UserPromptSubmit tz-guard,90,124.995,90.017,30.22
+PreToolUse Bash tz-guard,90,79.552,55.619,25.06
+PostToolUse Bash small tz-guard,90,89.197,59.7,25.02
+PostToolUse Bash 10k-line tz-guard,90,224.238,190.283,31.78
+PostToolUse Bash small te-hook,90,83.798,64.618,27.0
+floor: sh -c :,91,5.443,3.374,2.27
+floor: python3 -c pass,91,20.601,16.622,12.61
+SessionStart tz-start.py,91,163.315,126.852,22.77
+UserPromptSubmit tz-guard,91,105.334,80.938,30.22
+PreToolUse Bash tz-guard,91,78.172,53.789,24.95
+PostToolUse Bash small tz-guard,91,80.594,55.459,25.03
+PostToolUse Bash 10k-line tz-guard,91,207.804,180.927,31.59
+PostToolUse Bash small te-hook,91,86.154,66.364,26.55
+floor: sh -c :,92,5.882,3.467,2.27
+floor: python3 -c pass,92,20.99,16.954,12.59
+SessionStart tz-start.py,92,176.145,136.416,22.78
+UserPromptSubmit tz-guard,92,123.111,92.743,30.09
+PreToolUse Bash tz-guard,92,73.563,48.822,24.94
+PostToolUse Bash small tz-guard,92,95.573,65.648,25.02
+PostToolUse Bash 10k-line tz-guard,92,212.84,184.615,31.38
+PostToolUse Bash small te-hook,92,104.903,77.578,26.61
+floor: sh -c :,93,5.359,3.416,2.27
+floor: python3 -c pass,93,16.502,14.028,12.66
+SessionStart tz-start.py,93,162.255,126.753,22.48
+UserPromptSubmit tz-guard,93,112.365,86.468,30.2
+PreToolUse Bash tz-guard,93,85.154,57.07,24.91
+PostToolUse Bash small tz-guard,93,80.404,55.361,25.33
+PostToolUse Bash 10k-line tz-guard,93,214.869,186.387,31.66
+PostToolUse Bash small te-hook,93,98.115,74.824,26.77
+floor: sh -c :,94,5.956,3.712,2.27
+floor: python3 -c pass,94,20.184,16.982,12.58
+SessionStart tz-start.py,94,169.006,128.28,22.64
+UserPromptSubmit tz-guard,94,146.178,96.64,30.7
+PreToolUse Bash tz-guard,94,80.206,54.583,24.95
+PostToolUse Bash small tz-guard,94,90.535,61.714,25.06
+PostToolUse Bash 10k-line tz-guard,94,235.224,197.092,31.77
+PostToolUse Bash small te-hook,94,105.674,78.031,26.62
+floor: sh -c :,95,5.195,3.234,2.27
+floor: python3 -c pass,95,16.281,14.095,12.62
+SessionStart tz-start.py,95,169.756,131.915,22.45
+UserPromptSubmit tz-guard,95,124.074,94.342,30.12
+PreToolUse Bash tz-guard,95,79.996,50.876,25.25
+PostToolUse Bash small tz-guard,95,101.083,67.902,25.25
+PostToolUse Bash 10k-line tz-guard,95,215.135,188.139,31.34
+PostToolUse Bash small te-hook,95,140.499,88.973,26.64
+floor: sh -c :,96,8.253,5.366,2.27
+floor: python3 -c pass,96,23.12,18.607,12.58
+SessionStart tz-start.py,96,180.975,134.066,22.77
+UserPromptSubmit tz-guard,96,336.948,111.476,30.58
+PreToolUse Bash tz-guard,96,79.51,55.028,24.78
+PostToolUse Bash small tz-guard,96,94.866,63.523,24.97
+PostToolUse Bash 10k-line tz-guard,96,226.956,196.259,32.03
+PostToolUse Bash small te-hook,96,103.721,77.72,26.61
+floor: sh -c :,97,5.401,3.275,2.27
+floor: python3 -c pass,97,16.974,14.464,12.61
+SessionStart tz-start.py,97,161.883,128.709,22.48
+UserPromptSubmit tz-guard,97,115.811,85.925,30.47
+PreToolUse Bash tz-guard,97,79.544,52.282,24.77
+PostToolUse Bash small tz-guard,97,82.527,57.374,25.11
+PostToolUse Bash 10k-line tz-guard,97,215.115,188.286,31.69
+PostToolUse Bash small te-hook,97,93.152,71.179,26.56
+floor: sh -c :,98,5.482,3.375,2.27
+floor: python3 -c pass,98,15.813,13.782,12.64
+SessionStart tz-start.py,98,184.781,140.601,22.5
+UserPromptSubmit tz-guard,98,104.808,80.816,30.06
+PreToolUse Bash tz-guard,98,84.262,53.299,24.98
+PostToolUse Bash small tz-guard,98,86.676,61.196,25.19
+PostToolUse Bash 10k-line tz-guard,98,225.599,195.59,31.78
+PostToolUse Bash small te-hook,98,90.246,70.867,26.62
+floor: sh -c :,99,7.123,4.608,2.27
+floor: python3 -c pass,99,20.448,17.221,12.61
+SessionStart tz-start.py,99,158.596,121.424,22.47
+UserPromptSubmit tz-guard,99,107.538,82.666,30.03
+PreToolUse Bash tz-guard,99,93.712,55.678,25.03
+PostToolUse Bash small tz-guard,99,84.865,59.4,25.14
+PostToolUse Bash 10k-line tz-guard,99,216.451,186.334,32.11
+PostToolUse Bash small te-hook,99,117.294,82.762,26.55
