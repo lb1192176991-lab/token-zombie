@@ -20,7 +20,7 @@ and saves your place so a fresh chat picks up exactly where you stopped.
 <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
 <a href="#features">Features</a> &nbsp;·&nbsp;
 <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
-<a href="#commands">Commands</a> &nbsp;·&nbsp;
+<a href="#automatic-vs-optional">Automatic vs optional</a> &nbsp;·&nbsp;
 <a href="https://rishavm713-create.github.io/token-zombie/">Website</a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -124,16 +124,29 @@ Everything runs on your computer through Claude Code's plugin hooks. Nothing is 
 
 <br>
 
-## Commands
+## Automatic vs optional
 
-| In Claude Code | What it does |
+**You don't need to run anything.** Once installed, TOKEN ZOMBIE works on its own through Claude Code's hooks:
+
+| Happens automatically | When |
+|---|---|
+| Long output trimmed, full text saved | Every tool call |
+| Full text brought back (`tz recall`) | Claude runs it itself when it needs the detail |
+| Risky commands and secret-file reads blocked | Before every tool call |
+| "Chat is getting big" and "cache going cold" warnings | As the chat grows or sits idle |
+| Continuation note saved, then loaded back | Before and after Claude compacts a chat |
+| Note for the next chat if this one ended unfinished | When a new chat starts in the same folder |
+| Your yes/no decisions saved to project memory | When Claude finishes a reply |
+
+**Optional commands**, for when you (or Claude) want something specific:
+
+| Command | What it does |
 |---|---|
 | `/token-zombie:tz status` | Chat size and usage; anything it can't measure is marked unknown |
-| `tz recall <id>` | Bring back the full text of a trimmed output |
-| `tz handoff --task … --done … --left … --next …` | Save your place for a fresh chat |
+| `tz handoff --task … --done … --left … --next …` | Write a handoff note yourself, any time |
 | `tz web fetch <url> --q "question"` | Read only the part of a page that answers your question |
-| `tz note remember` · `tz note recall` | Project notes, read only when you ask |
-| `tz trap plant .` | Plant decoy "secrets" as a tripwire for leaks |
+| `tz note remember` · `tz note recall` | Add or look up a project note by hand |
+| `tz trap plant .` | Plant decoy "secrets" as a leak tripwire (manual on purpose: it adds files to your project) |
 | `tz doctor` | One-screen health check, with a fix line for every warning |
 | `tz do <job>` | One entry point for every TZ job (`tz do` lists them) |
 
