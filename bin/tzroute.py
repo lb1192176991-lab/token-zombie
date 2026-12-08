@@ -53,6 +53,11 @@ def route(prompt, override=None):
         open(os.path.join(d, 'routing.jsonl'), 'a', encoding='utf-8').write(json.dumps(r) + '\n')
     except OSError:
         pass
+    try:
+        import tzmeasure  # P1 shared measure record
+        tzmeasure.append(ts=r['ts'], task_id='route', variant=mode, model=model)
+    except Exception:
+        pass
     return r
 
 

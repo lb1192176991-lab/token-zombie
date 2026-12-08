@@ -42,6 +42,8 @@ def apply(claude_md=CLAUDE_MD, yes=False):
 
 
 def main(argv):
+    if '--help' in argv or '-h' in argv:
+        print('usage: tz advisor check | apply --yes   model-rules setup check/apply (alias: setup)'); return 0
     if argv[:1] == ['apply']:
         print(apply(yes='--yes' in argv)); return 0
     for name, ok, detail in check():

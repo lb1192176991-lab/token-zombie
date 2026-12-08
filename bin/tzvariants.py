@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 # tz variants: run 2-4 harness variants of one task under hard caps, score each by its locked check, keep the cheapest that passes.
 # Pure logic: the paid run is injected as runner(variant) -> result dict, so nothing here calls a model.
-# Every result is recorded with tzmeasure; the winner's lesson goes to lessons.jsonl (read on demand, never loaded at startup).
+# Every result is recorded with tzmeasure. When a result carries 'evidence', P3 tzverify.verify(claim, evidence) decides success.
+# The winner's lesson is saved through P5 tzremember.remember (and still appended to lessons.jsonl; lessons() reads the old file).
 # Usage: tzvariants.py TASK_ID --variants A,B[,C,D] --results RESULTS.json [--json]   (dry run: --dry-run, no model call)
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tzmeasure
+try:
+    from tzverify import verify
+except ImportError:
+    verify = None
+try:
+    from tzremember import remember
+except ImportError:
+    remember = None
 
 MIN_V, MAX_V = 2, 4
 DEFAULT_CAPS = {'tokens_per_variant': 300_000}
@@ -34,6 +43,9 @@ def run(task_id, variants, runner, caps=None):
     for v in variants:
         r = dict(runner(v))
         r['variant'] = v
+        if verify and isinstance(r.get('evidence'), dict):
+            r['verify'] = verify(r.get('claim') or f'{task_id}/{v} passes', r['evidence'])
+            r['success'] = r['verify']['ok'] and r.get('success', True) is not False
         r['over_cap'] = _tokens(r) > caps['tokens_per_variant']
         if r['over_cap']:
             r['success'] = False
@@ -49,7 +61,30 @@ def run(task_id, variants, runner, caps=None):
                 f.write(json.dumps(lesson) + '\n')
         except OSError:
             pass  # fail open: the measured results above are already saved
+        if remember:
+            try:
+                remember(f'variants-{task_id}', f"variant {p['winner']} won {task_id} (passing: {', '.join(p['passing'])})",
+                         ('variants', 'lesson'), root=os.path.dirname(tzmeasure.path()))
+            except Exception:
+                pass  # fail open: lessons.jsonl above still holds the lesson
     return {'results': results, 'pick': p}
+
+
+def lessons(task_id=None):
+    """Old lessons.jsonl records (kept readable for backward compatibility)."""
+    out = []
+    try:
+        with open(os.path.join(os.path.dirname(tzmeasure.path()), 'lessons.jsonl'), encoding='utf-8') as f:
+            for line in f:
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue
+                if task_id is None or d.get('task_id') == task_id:
+                    out.append(d)
+    except OSError:
+        pass
+    return out
 
 
 def main(argv):

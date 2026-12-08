@@ -37,6 +37,8 @@ def run(worker, prompt, cwd=None, timeout=900):
 def main(argv):
     run_it = '--run' in argv
     words = [a for a in argv if a != '--run']
+    if '--help' in argv or '-h' in argv:
+        print('usage: tz fallback [--run] TASK   near the usage limit: hand off to codex/opencode on PATH (no API)'); return 0
     if not words:
         print(__doc__ or 'usage: tz fallback [--run] TASK'); return 2
     prompt = ' '.join(words)

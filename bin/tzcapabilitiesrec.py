@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per-project capability recommender + minimal profile + opt-in clean-code rules (stdlib only, no network, no model call).
 API (importable by other parts):
-  recommend(project_dir, home=None) -> {"skills": [...], "park": [...], "hooks": int, "mcp": [...], "signals": [...]}
+  recommend(project_dir, home=None) -> {"skills": [...], "park": [...], "hooks": [...], "mcp": [...], "signals": [...]}
       skills: installed skills this project needs; park: installed skills it does not need (park with `tz ondemand off`).
       Changes nothing. Protected essentials (tzondemand.PROTECT) are never listed in park.
   minimal_check(task) -> {"fits": bool, "reason": str};  MINIMAL_PROMPT: the short one-tool prompt.
@@ -64,7 +64,10 @@ def recommend(project_dir, home=None):
     skills = [s for s in inv['skills'] if s['name'] not in tzondemand.PROTECT and not s.get('hidden')]
     keep = sorted({s['name'] for s in skills if s['name'] in matched})
     park = sorted({s['name'] for s in skills if s['name'] not in matched})
-    return {'skills': keep, 'park': park, 'hooks': inv['hooks'], 'mcp': inv['mcp'], 'signals': found}
+    st = tzcap._json(os.path.join(home, '.claude', 'settings.json'))
+    hooks = [f"{ev}: {h.get('command') or h.get('type', '?')}" for ev, gs in (st.get('hooks') or {}).items()
+             for g in gs for h in g.get('hooks', [])]
+    return {'skills': keep, 'park': park, 'hooks': hooks, 'mcp': inv['mcp'], 'signals': found}
 
 
 def minimal_check(task):
@@ -100,7 +103,15 @@ def _text_recommend(r):
             'nothing changed. Park with tz ondemand off NAME (verified step); a running chat keeps skills it already loaded.']
 
 
+USAGE = ('usage: tz recommend [DIR] [--json]   skills to keep/park, hooks, MCP (changes nothing)\n'
+         '       tz minimal [--check "TASK"] [--json]   short one-tool prompt for simple tasks\n'
+         '       tz cleanrules on|off')
+
+
 def main(argv):
+    if '--help' in argv or '-h' in argv:
+        print(USAGE)
+        return 0
     as_json = '--json' in argv
     argv = [a for a in argv if a != '--json']
     if argv[:1] == ['minimal']:
