@@ -9,21 +9,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:  # Windows is ~5x slower per process start, so its suite runs as 3 parallel shards (TZ_SHARD in tests/run_all.sh)
+          - {os: ubuntu-latest, shard: ''}
+          - {os: macos-latest, shard: ''}
+          - {os: windows-latest, shard: '1/3'}
+          - {os: windows-latest, shard: '2/3'}
+          - {os: windows-latest, shard: '3/3'}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # tests/v21/test_matrix.py extracts the v0.4.0 baseline with git archive; a shallow clone has no tags
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: native Windows checks (PowerShell, no Git Bash, no PYTHONUTF8, before the test shim)
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && matrix.shard == '1/3'
         shell: pwsh
         run: ./tests/win_native.ps1
       - name: python3 alias (Windows ships python only; TZ itself uses bin/tzpy)
@@ -42,11 +47,12 @@ jobs:
           python -I -c "import os;print('USERPROFILE follows HOME:', os.environ.get('USERPROFILE'))"
       - run: bash tests/run_all.sh
         env:
+          TZ_SHARD: ${{ matrix.shard }}
           TZ_SUITE_VERBOSE: '1'  # print the tail of each failing test file's output
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck (errors only; dev tool, not shipped)
         run: |
           mapfile -t files < <(grep -rlE '^#!(/usr/bin/env |/bin/)(ba)?sh' bin hooks install.sh 2>/dev/null | grep -v third_party || true)

@@ -101,6 +101,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'obs_record': 0,          # record prompts/tool observations in the local ledger (tz obs)
             'obs_file_context': 0,    # inject earlier work on a file before it is read
             'obs_inject': 0,          # inject the recent-work index at session start
+            'hook_slim': 1,           # TZ notices in hook context: once per state change, short wording, merged (tzslim)
             'line_custom_command': 0}
 
 

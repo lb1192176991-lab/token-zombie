@@ -21,7 +21,7 @@ EVENTS = [('UserPromptSubmit', 'tz-guard.py', {'prompt': 'fix the bug'}),
           ('PostCompact', 'tz-guard.py', {'compact_summary': 'summary'}),
           ('PostToolUseFailure', 'tz-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': 'false'}, 'error': 'exit 1'}),
           ('PostToolBatch', 'tz-guard.py', {}),
-          ('PreModelSwitch', 'tz-guard.py', {'model': 'claude-sonnet-5-5'}), ('PostModelSwitch', 'tz-guard.py', {'model': 'claude-opus-5-5'}),
+          ('PreModelSwitch', 'tz-guard.py', {'model': 'sonnet'}), ('PostModelSwitch', 'tz-guard.py', {'model': 'opus'}),
           ('WorktreeCreate', 'tz-guard.py', {'name': 'w1'}), ('WorktreeRemove', 'tz-guard.py', {'name': 'w1'}),
           ('FileChanged', 'tz-guard.py', {'file_path': '/tmp/x.py'})]
 

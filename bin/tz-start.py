@@ -9,19 +9,19 @@ TOP, DAILY, CAP = 15, 30, 2080  # lines, lines, chars
 # TZ core rules: one compact block merging the useful caveman, ponytail and Karpathy rules plus the owner's CLAUDE.md
 # rules (caveman+ponytail cost ~7.7k chars each chat, ~2k tok per subagent [measured]). Specialist skills stay on demand.
 # Injected only when neither plugin is enabled, so nothing is said twice. Off: config "lean_rules": false.
-LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no greeting, recap, filler or offers. Keep every '
-        'fact, negation (not/never/only), code, command, path, number and error exact. Full sentences for security warnings, '
-        'irreversible steps and questions to the owner. Work: match effort to the task; state assumptions when unclear; '
-        'read code before editing it; never re-read a file or re-run a call whose result you have; batch independent calls; '
-        'keep decisions already made. Code: smallest complete change; show changed lines only, not whole files; reuse the codebase, stdlib and installed deps before '
-        'new code (`tz graph dup NAME`); write less: no dead code, unused imports, speculative helpers or comments that restate code; prefer deleting to adding; no unasked features, options or abstractions; touch only what the task needs, match the style, fix root '
-        'causes; check security and correctness of what you change; test real changes (one small test for new logic) and '
-        'loop until it passes. Review, audit and commit skills only on demand. '
-        'Reading, searching and bulk-scanning go to a cheap subagent (Agent with model haiku for search, sonnet for analysis); the main chat only wires and checks. '
-        'Advisor (only if "Advisor Tool" is on): consult it only for hard work: a design choice between approaches, the same error twice, '
-        'a multi-file build, or before declaring a big task done. Never for small edits, questions or lookups. Looks impossible: never answer "impossible"; list workarounds and ask via `tz findway ask "TASK" "BLOCKER"`. Big build: `tz buildflow plan`; build all parts (syntax check only), test once at the end, parallel sessions never share a file. Never stop a task until the owner says stop or overrides it; /compact only after it is done. Big task: suggest new sessions for its parts. '
-        'Mark a deliberate shortcut in a code comment as `shortcut: <limit>, <when to upgrade>`; never cut input '
-        'validation or data-loss error handling. '
+LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no greeting, recap or filler. Keep facts, negations, '
+        'code, commands, paths, numbers and errors exact; full sentences for security warnings, irreversible steps '
+        'and owner questions. Work: read code before editing it; never re-read a file or re-run a call whose result you have; batch '
+        'independent calls; keep decisions made. Code: smallest complete change; reuse the codebase, stdlib and installed deps '
+        '(`tz graph dup NAME`); no dead code, unused imports, unasked features or abstractions; match the style; fix root causes; '
+        'check security; test real changes until they pass. Bulk reading goes to a cheap subagent '
+        '(haiku search, sonnet analysis). Advisor only for hard choices or repeated errors. Never answer '
+        '"impossible": list workarounds (`tz findway ask "TASK" "BLOCKER"`). Big build: `tz buildflow plan`, build all, test once; '
+        'parallel sessions never share a file. '
+        'Mark a deliberate shortcut in a code comment as `shortcut: <limit>, <when to upgrade>`; never cut input validation or data-loss error handling. '
+        'Owner rules, all session: a new message adds to earlier work, never cancels it; finish all of it; '
+        'after an interruption resume without asking. Never stop a task for size; /compact only after it is done. No paid tests '
+        '(model calls, plan usage, paid APIs): free local tests, ESTIMATED numbers. '
         'End with one line: what you skipped or did not check.')
 
 
@@ -224,6 +224,11 @@ try:
         txt = (('TOKEN ZOMBIE start context. Use this; do not read the full HANDOFF.md unless the step needs a detail.\n'
                + '\n\n'.join(parts))[:CAP] if parts else '') + ('\n\n' + pk if pk else '')
         txt = _fit('\n\n'.join(x for x in (L, txt.strip(), tips, facts, _plan(d)) if x))
+        try:  # new chat / compaction: what was said is gone, so slim state resets; core rules wording stays short
+            import tzslim
+            txt = tzslim.live(d, 'SessionStart', txt)
+        except Exception:
+            pass
         _o = {'hookSpecificOutput': {'hookEventName': 'SessionStart', 'additionalContext': txt}}
         if _vis():
             _o['systemMessage'] = _vis()

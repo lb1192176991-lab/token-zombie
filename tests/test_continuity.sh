@@ -10,7 +10,7 @@ echo b >> "$P/a.txt"; echo new > "$P/n.txt"          # work: 1 edited, 1 new fil
 
 o=$(hf handoff --cwd "$P" --task demo --done "edit a" --left "docs" --next "write docs" --test "bash t.sh" --yes --remember "use bash t.sh to test")
 ok "handoff md has next action + verified + git" '[[ $o == *"NEXT ACTION: write docs"* && $o == *"verified by test"* && $o == *"2 uncommitted"* ]]'
-ok "handoff files written" '[ -f "$P/handoffs/tasks/demo.json" ] && ls "$P"/handoffs/*-tz.md >/dev/null && grep -q "bash t.sh" "$P/handoffs/MASTER.md"'
+ok "handoff files written" '[ -f "$P/handoffs/tasks/demo.json" ] && ls "$P"/handoffs/*-tz.md >/dev/null && grep -rq "bash t.sh" "$P/handoffs/memory"'
 ok "handoff <= 30 lines" '[ $(wc -l < "$P"/handoffs/*-tz.md) -le 30 ]'
 o=$(hf handoff --cwd "$P" --task demo --done x --test "false" --yes); ok "failed test => UNVERIFIED + FAILED" '[[ $o == *UNVERIFIED* && $o == *"tests FAILED"* ]]'
 o=$(hf handoff --cwd "$P" --task demo --done x); ok "no test => tests not run, UNVERIFIED" '[[ $o == *"tests not run"* && $o == *UNVERIFIED* ]]'
@@ -31,7 +31,7 @@ mkdir "$T/empty"; o=$(hf resume --cwd "$T/empty"); r=$?; ok "no state => message
 for f in "$P"/handoffs/tasks/*.json; do echo '{bad' > "$f"; done; o=$(hf resume --cwd "$P"); ok "corrupt state => message, no crash" '[[ $o == *"no valid task state"* ]]'
 mkdir "$T/ng"; hf handoff --cwd "$T/ng" --task x --next y >/dev/null; o=$(hf resume --cwd "$T/ng"); ok "non-git dir works" '[[ $o == *CLEAN* ]]'
 # memory dedupe
-hf handoff --cwd "$P" --remember "fact1" --remember "fact1" >/dev/null; ok "memory dedupe" '[ $(grep -c "fact1" "$P/handoffs/MASTER.md") = 1 ]'
+hf handoff --cwd "$P" --remember "fact1" --remember "fact1" >/dev/null; ok "memory dedupe" '[ $(grep -rl "fact1" "$P/handoffs/memory" | wc -l) = 1 ]'
 # tz-start still reads the handoff dir (back-compat)
 PJ="$P"; command -v cygpath >/dev/null && PJ=$(cygpath -m "$P")  # Windows: python cannot resolve an MSYS /tmp path inside JSON
 o=$(echo "{\"cwd\":\"$PJ\"}" | HOME="$H" python3 "$Z/bin/tz-start.py"); ok "tz-start injects tz handoff" '[[ $o == *"NEXT ACTION"* ]] || { echo "tz-start said: ${o:0:200}"; echo "tz-start handoff part: $(printf %s "$o" | grep -o "newest handoff.\{0,600\}")"; false; }'
@@ -43,7 +43,7 @@ o=$(hf resume --cwd "$W"); ok "resume after checkpoint is clean" '[[ $o == *CLEA
 o=$(hf task-wrap --cwd "$W" 2>&1); r=$?; ok "wrap without passing test stays open" '[ $r = 1 ] && [[ $o == *"not closed"* ]]'
 o=$(hf task-wrap --cwd "$W" --test "false" --yes 2>&1); r=$?; ok "wrap with failing test stays open" '[ $r = 1 ]'
 o=$(hf task-wrap --cwd "$W" --test "bash t.sh" --yes --summary "all good" --remember "decision: use json state"); r=$?
-ok "wrap with passing test closes, logs DAILY, MASTER, never commits" '[ $r = 0 ] && [[ $o == *"done"* ]] && grep -q "DONE: life - all good" "$W/handoffs/DAILY.md" && grep -q "use json state" "$W/handoffs/MASTER.md" && [ -z "$(git -C $W log --oneline 2>/dev/null)" ]'
+ok "wrap with passing test closes, logs DAILY, MASTER, never commits" '[ $r = 0 ] && [[ $o == *"done"* ]] && grep -q "DONE: life - all good" "$W/handoffs/DAILY.md" && grep -rq "use json state" "$W/handoffs/memory" && [ -z "$(git -C $W log --oneline 2>/dev/null)" ]'
 o=$(hf task-wrap --cwd "$W" --force --task x 2>&1); ok "force => done-unverified" '[[ $o == *done-unverified* ]]'
 mkdir "$T/nw"; hf task-wrap --cwd "$T/nw" >/dev/null 2>&1; ok "wrap with no state => exit 1" '[ $? = 1 ]'
 hf checkpoint --cwd "$T/nw" >/dev/null; ok "checkpoint with no state => exit 1" '[ $? = 1 ]'

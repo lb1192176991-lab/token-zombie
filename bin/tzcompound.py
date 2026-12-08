@@ -158,6 +158,12 @@ def capture(repo, f, diff_lines=None, apply=False, today=None):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(text)
+        try:  # one memory store: a short pointer note in tzremember, so `tz note recall` finds the learning too
+            import tzremember
+            tzremember.remember('learning ' + os.path.basename(path)[:-3], '%s: %s Fix: %s (full: %s)' % (
+                f.get('title', ''), f.get('symptom', ''), f.get('fix', ''), os.path.relpath(path, repo)), ('learning', 'compound'), root=repo)
+        except Exception:
+            pass
     return ('update' if old else 'create'), path, text
 
 

@@ -21,14 +21,31 @@ def complexity(prompt):
     return max(1, min(5, sc))
 
 
+EASY_RE = r'\b(find|search|grep|list|count|locate|rename|summari[sz]e|show|where)\b'  # mirrored in mods/tz-subagent-model (parity test)
+HARD_RE = r'\b(architect|security|migrat|refactor|debug|design|race condition|implement)\b'
+
+
+def choose_model(task_text, context=None):
+    """Cheapest capable model: {'model', 'reason'}. context: {'subagent': bool, 'override': name}. Keyword rules (EST), not a promise."""
+    context = context or {}
+    override = context.get('override') or os.environ.get('TZ_MODEL')
+    if override:
+        return {'model': override.lower(), 'reason': 'override'}
+    p = task_text.lower()
+    if context.get('subagent'):
+        if len(p) <= 300 and re.search(EASY_RE, p) and not re.search(HARD_RE, p):
+            return {'model': 'haiku', 'reason': 'easy subagent task (search/list/rename)'}
+        return {'model': 'sonnet', 'reason': 'subagent task not clearly easy'}
+    c, mode = complexity(task_text), tzopt.classify(task_text)[0]
+    return {'model': 'haiku' if c <= 1 else 'sonnet' if c <= 4 else 'opus', 'reason': f'complexity {c}/5 ({mode})'}
+
+
 def route(prompt, override=None):
     override = override or os.environ.get('TZ_MODEL')
     mode, advice, sub = tzopt.classify(prompt)
     c = complexity(prompt)
-    model = 'haiku' if c <= 1 else 'sonnet' if c <= 4 else 'opus'
-    src = 'rule'
-    if override:
-        model, src = override.lower(), 'override'
+    ch = choose_model(prompt, {'override': override})
+    model, src = ch['model'], 'override' if override else 'rule'
     r = dict(ts=int(time.time()), mode=mode, complexity=c, model=model, source=src, subagent_model='haiku' if sub else None,
              cost_per_mtok_est=COST.get(model), basis='EST keyword heuristic; cannot switch the running chat model', advice=advice)
     try:
@@ -36,6 +53,11 @@ def route(prompt, override=None):
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'routing.jsonl'), 'a', encoding='utf-8').write(json.dumps(r) + '\n')
     except OSError:
+        pass
+    try:
+        import tzmeasure  # P1 shared measure record
+        tzmeasure.append(ts=r['ts'], task_id='route', variant=mode, model=model)
+    except Exception:
         pass
     return r
 

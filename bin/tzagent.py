@@ -145,6 +145,7 @@ def call(prompt, model, cwd, turns, worker=None, timeout=1800, edits=False):
     'claude' (default, unless TZ_WORKER or `tz worker default` says otherwise) keeps the original host path with MEASURED usage.
     cli workers edit files themselves; http workers return text, so for edit phases whole-file blocks are requested and written inside the project;
     the offline worker has no model and only reports that. Tokens for non-claude workers are EST (chars/4)."""
+    import tzbriefrule; prompt = tzbriefrule.with_rule(prompt)  # owner rules 7+8 in every subagent prompt (TZ absorb p5)
     import tzworkers
     w = worker or os.environ.get('TZ_WORKER') or tzworkers.default()
     if w == 'claude':

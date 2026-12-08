@@ -243,3 +243,11 @@ ggml-org/llama.cpp, (c) 2023-2026 The ggml authors, MIT: optional local-model ad
 harness2 (Google Research, Apache-2.0): idea only. headroom (Apache-2.0): evaluated, status adapter only (third_party/headroom).
 - 100x (MIT, DeadInternetStudios/100x-engineer-skill): optional adapter only, not vendored; runs the user-installed CLI.
 - assets/sounds/zombie.wav: clip (0:09-0:15, Track 2) of "Zombie sound effect copyright free ... SBM No Copyright Music" (youtube.com/watch?v=tgmLsdTZPu0); owner states it is free to use. Played when the zombie scratches.
+
+TZ absorb 2026-12-08 (part 4: setup + lean agent)
+ciembor/agent-rules-books, MIT: catalog/optional/tz-clean-code/SKILL.md is a condensed rewrite of its clean-code nano/mini rules (not vendored).
+microsoft/FreeHand, MIT: idea only (one bash tool, short prompt); MINIMAL_PROMPT in bin/tzcapabilitiesrec.py is our own text.
+vercel-labs/agent-browser, Apache-2.0: idea only (compact page snapshot with refs); `tz web snap` in bin/tzweb.py is our own stdlib code.
+claude-code-setup, Apache-2.0: idea only; `tz recommend` (bin/tzcapabilitiesrec.py) is our own code.
+TZ absorb 2026-12-08 (part 3: verify + security), ideas only, no code copied:
+qybaihe/bla, MIT: read-only decoys with restore (`tz trap harden|restore|apply`). cloudflare/security-audit-skill, MIT: disprove pass for findings.

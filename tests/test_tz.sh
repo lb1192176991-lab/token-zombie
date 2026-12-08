@@ -24,7 +24,7 @@ p() { echo "{\"hook_event_name\":\"UserPromptSubmit\",\"session_id\":\"$1\",\"pr
 o=$(p s4 "add captions to my shorts"); ok "video pack suggested" '[[ $o == *video* && ( $o == *suggestion* || $o == *"turned on"* ) ]]'
 o=$(p s4 "more captions please"); ok "not repeated" '[ -z "$o" ]'
 o=$(p s5 "write a linkedin post"); ok "no hint for pack without parked skills" '[ -z "$o" ]'
-o=$(p s6 "fix typo in readme"); ok "quiet on unrelated prompt" '[ -z "$o" ]'
+o=$(p s6 "fix typo in readme"); ok "quiet on unrelated prompt (no pack hint; minimal hint allowed)" '[ -z "$o" ] || [[ $o == *"TOKEN ZOMBIE minimal"* && $o != *pack* && $o != *suggestion* ]]'
 
 # 3. growth thresholds from a fake chat log (baseline = first reply)
 mk() { printf '{"message":{"usage":{"input_tokens":%s}}}\n{"x":1}\n{"message":{"usage":{"input_tokens":%s}}}\n' "$1" "$2" > "$T/chat.jsonl"; }

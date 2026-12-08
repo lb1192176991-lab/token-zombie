@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Token-zombie task continuity: `handoff` writes a verified state file, `resume` checks it against reality.
 # Files in <project>/handoffs/: YYYY-MM-DD-tz.md (DAILY note, <=30 lines, read by tz-start.py),
-# tasks/<slug>.json (active task state, evidence = paths), MASTER.md (stable project facts). resume never writes to the work tree.
-import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
+# tasks/<slug>.json (active task state, evidence = paths), project facts in handoffs/memory/ via tzremember (old MASTER.md still read). resume never writes to the work tree.
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)import hashlib, json, os, subprocess, sys, time
 import hashlib, json, os, subprocess, sys, time
 
 MEM_TAIL = 10
@@ -59,17 +59,9 @@ def hdir(cwd):
 
 
 def remember(cwd, fact):
-    """Append one dated fact to MEMORY.md unless the same text is already there. True if added."""
-    fact = ' '.join(fact.split())[:300]
-    if not fact:
-        return False
-    os.makedirs(hdir(cwd), exist_ok=True)
-    p = os.path.join(hdir(cwd), 'MASTER.md')
-    old = open(p, encoding='utf-8', errors='ignore').read() if os.path.exists(p) else '# Project master memory (tz): stable facts only\n'
-    if any(l[13:] == fact for l in old.splitlines() if l.startswith('- ')):
-        return False
-    open(p, 'w', encoding='utf-8').write(old.rstrip('\n') + f"\n- {time.strftime('%Y-%m-%d')} {fact}\n")
-    return True
+    """Save one stable fact in the project memory store (tzremember; old MASTER.md lines still count). True if added."""
+    import tzremember
+    return tzremember.fact(cwd, fact)
 
 
 def task_path(cwd, task=''):
@@ -99,13 +91,11 @@ def tail_lines(data, n):
 
 
 def memory_tail(cwd, n=MEM_TAIL):
-    p = os.path.join(hdir(cwd), 'MASTER.md')
+    """Newest N facts: old handoffs/MASTER.md lines, then facts in the memory store (tzremember)."""
     try:
-        with open(p, 'rb') as f:  # bound the work: only the last ~64 KB of a long memory file is ever decoded
-            f.seek(0, 2); sz = f.tell(); f.seek(max(0, sz - 65536)); raw = f.read()
-        txt = tail_lines(raw, 400).decode('utf-8', 'ignore')
-        return [l for l in txt.splitlines() if l.startswith('- ')][-n:]
-    except OSError:
+        import tzremember
+        return tzremember.facts(cwd, n)
+    except Exception:
         return []
 
 
@@ -291,7 +281,7 @@ def checkpoint(cwd):
 
 def wrap(cwd, summary='', decisions=(), test_cmd='', force=False):
     """Close the active task. 'done' only if the given test passed; otherwise status stays open (force => done-unverified).
-    Decisions go to MASTER.md, one line to DAILY.md. Returns (status, message)."""
+    Decisions go to project memory (tzremember), one line to DAILY.md. Returns (status, message)."""
     tp = newest_task(cwd)
     try:
         s = json.load(open(tp or '', encoding='utf-8'))
@@ -314,7 +304,7 @@ def wrap(cwd, summary='', decisions=(), test_cmd='', force=False):
     for d in decisions:
         remember(cwd, d)
     daily(cwd, f"{status.upper()}: {s.get('task') or 'task'}" + (f" - {summary}" if summary else '') + f" ({len(snap['changed'])} uncommitted files left for you to commit)")
-    return status, f"tz task-wrap: {status}. Logged to handoffs/DAILY.md; {len(decisions)} decision(s) to MASTER.md. Next independent task: start a fresh session (nothing was committed)."
+    return status, f"tz task-wrap: {status}. Logged to handoffs/DAILY.md; {len(decisions)} decision(s) to project memory (tz note recall). Next independent task: start a fresh session (nothing was committed)."
 
 
 def _interactive():
@@ -392,7 +382,8 @@ def main(argv):
         if not confirm(rec, a.yes):
             return 2
     text, drift = resume(cwd, a.run_test)
-    print(text)
+    import tzbriefrule
+    print(tzbriefrule.with_rule(text))
     return 1 if 'no-state' in drift else 0
 
 
