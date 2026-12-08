@@ -1,96 +1,62 @@
 # TOKEN ZOMBIE Roadmap
 
-This roadmap separates shipped capabilities from validation work and future plans. Status is based on the repository's implementation and audit documents, not marketing intent.
+Last reviewed: **2026-12-08**. This is the one public roadmap. It merges the still-true parts of the internal build log [MASTER-BUILD-ROADMAP.md](MASTER-BUILD-ROADMAP.md) (2026-11-24) and the 2026-12-08 compatibility and community audit. Status words: **shipped** = code and tests in this repo; **open** = not built; **owner-only** = needs the owner's own paid or plan usage, or a live host session.
 
-Last reviewed: 2026-11-25 (only the orchestration section is new; the rest was last reviewed 2026-11-22/23). v2.1 status: [LEDGER](LEDGER.md).
+Nothing here is a promise. End-to-end savings (same task with and without TZ) are not measured yet, so no total saving is claimed; see [Measured, not promised](../README.md#measured-not-promised).
 
-## Orchestration ideas after v2.1 (added 2026-11-25; ideas, not built)
-Aim: fewer re-sent tokens for the same task result. Each ships only after a with/without comparison with a quality check.
+## Now (next few weeks)
 
-| Idea | What it would do | Starting point | Limit |
+| Item | Why | Status | Help wanted |
 |---|---|---|---|
-| Task classification | Sort a request: quick answer, small edit, search, hard build | `tz route`, keyword heuristics | Heuristic; a wrong class must cost little. |
-| Model and effort selection | Suggest model / effort per class; set subagent defaults after a yes | `tztips.model_advice`, `defaults` (wired as advice / opt-in) | A hook cannot switch the main model. |
-| Context budgeting | Per-task budget with one warning per step (50/75/90/100%) | `tz agent --budget`, `tzusage`; ladder not built | The context window size is partly an estimate. |
-| Delegation | Send bulk reading and independent parts to cheaper subagents or sessions | bulk-read rule (`tztips`), claim leases | Subagents have their own startup cost; measure net. |
-| Memory | Load only what the next task needs: handoff head, FTS hits, saved facts after repeated failures | `tz mem`, handoffs; repeat-failure facts not built | Stale memory misleads; keep it short and dated. |
+| Fix stale compatibility claims ([COMPAT.md](COMPAT.md)) | Codex now has hooks; TZ's `tz_*` tools are not MCP | done 2026-12-08 | no |
+| Cursor rules file gets `.mdc` front matter (`alwaysApply: true`) | Per Cursor docs a rule with no front matter loads only when @-mentioned | open | **yes** (small, offline test) |
+| Strip Claude-only text from non-Claude rules (`tz adapters --rules`) | Codex/Cursor/Gemini copies mention `~/.claude/...` and `/compact` | open | **yes** |
+| Codex usage parser reads the model from `session_meta` | Model shows `-` on Codex Desktop logs | open | **yes** |
+| Safety guard: fail closed on argv-list commands | A list-shaped `command` passes the guard silently today (local fixture) | open | **yes** |
+| SECURITY.md: update check is weekly and off by default (not "daily") | Stale text | open | **yes** |
+| Compatibility-report issue form (`.github/ISSUE_TEMPLATE/`) | Structured host reports | open | **yes** |
+| Date the v2.4.0 CHANGELOG entry; move `## Unreleased` above releases | Order and dates | open | yes |
 
-Evaluate first: a repeatable task set with pass / fail checks, tokens per passed task, 5 or more trials per arm (`tz bench quality`; paid runs need the owner's OK).
+## Next
 
-## Available in the repository
+| Item | Why | Status | Help wanted |
+|---|---|---|---|
+| `tz trim` CLI (stdin in, trimmed text + recall id out) | Host-neutral base for every non-Claude adapter; reuses `bin/tzout.py` | open | **yes** |
+| stdio MCP server for the 9 `tz_*` tools | Gives recall/map/checkpoint to any MCP host; can be tested offline over a pipe. Cannot give auto-trim, warnings or the guard (MCP has no hook for that) | open | yes |
+| Codex hook install (guard + warnings + handoff on Stop) | Codex hook events follow Claude Code's shape (Codex docs). Must disable or map the trimmer: Codex does not document `updatedToolOutput`. Codex asks the user to trust new hooks | open; live Codex session **UNTESTED** | yes (fixture tests); live run owner-only |
+| Guard for Gemini `run_shell_command` and Cursor `Shell` | The guard matches only the tool name `Bash` today | open | **yes** |
+| OpenCode adapter (rules via AGENTS.md; later a TS plugin) | No OpenCode adapter exists; its plugin API is partly experimental | open | yes |
+| Uninstall section: what `/plugin uninstall` removes and what stays | Not verified yet; must be checked in a throwaway HOME | open | **yes** |
+| Real end-to-end A/B trial (same tasks, with and without TZ, quality checks) | The only way to claim a total saving | open | owner-only (spends usage) |
 
-These capabilities have implementation and test coverage in the current codebase. Some still need real-host verification.
+## Later (from the 2026-11-24 build log, still open)
 
-- Hook ledger across 18 registered Claude Code events.
-- Local SQLite ledger, alerts, outcomes and Context Vault index.
-- Agent lifecycle signals, ROI flags and estimated stalled-agent detection.
-- Incremental transcript scanning and cache-window accounting.
-- Token/resource labels that distinguish measured, estimated, mixed and unavailable data.
-- Handoffs, checkpoints, project state and resume verification.
-- Output trimming in supported paths, with recoverable originals through `tz recall`.
-- Python AST skeleton compression with validation and fail-open behaviour.
-- Shadow-mode output optimisation advice.
-- Dashboard, toolbar components and CLI modes.
-- Install, check, dry-run, restore and uninstall workflows.
+| Item | Status | Help wanted |
+|---|---|---|
+| Parallel worktree coordination (A9) | listed open 2026-11-24, not re-checked since | ask first |
+| Tree-sitter symbol map with regex fallback (B5) | open | ask first |
+| JS/TS public-API drift check (Python only today) | open | yes |
+| Gate runs real lint / type / audit tools (only stub-tested today) | partial | yes |
+| Local models beyond one tested model (Qwen3-4B on llama-server) | partial | yes |
+| Semantic/vector retrieval, only if keyword retrieval proves too weak | idea | no |
+| AST-aware compression for languages beyond Python | idea | ask first |
 
-See [Implementation Matrix](IMPLEMENTATION-MATRIX.md) and [Audit](AUDIT.md) for evidence and test references.
+## Shipped (code and tests in this repo)
 
-## In development / validation priorities
+Output trimming with full text kept for `tz recall`; safety guard for risky commands and secret-file reads; context-size and cache warnings; handoff notes, checkpoints and resume; local SQLite ledger with MEASURED / EST labels; `tz gain`; `tz do` entry point; Python AST skeletons; optional open-source tools (all off by default). Claude Code integration was verified live on 2026-11-24. Details: [CHANGELOG](../CHANGELOG.md), [All features](ALL-FEATURES.md).
 
-These are areas where code exists but the complete real-world behaviour or measurement is not yet established.
+## Compatibility
 
-1. **Real-host verification:** verify hook payloads and toolbar behaviour against the supported Claude Code host.
-2. **Real A/B measurement:** run controlled with/without trials, recording resource use, TOKEN ZOMBIE overhead and task-quality checks. No real trials are currently recorded.
-3. **Resource attribution:** improve model pricing coverage and subagent/MCP cost attribution.
-4. **Agent intelligence:** improve idle, overlap, interruption and outcome signals where the host exposes reliable evidence.
-5. **Measurement quality:** make reported savings distinguish verified avoided consumption from estimates and overhead.
-6. **Onboarding and documentation:** make install, first-run verification and recovery straightforward.
-
-These are priorities, not claims that every item is already implemented.
-
-## Planned capabilities
-
-The following are future directions, not shipped features:
-
-- Semantic/vector retrieval if keyword retrieval proves insufficient.
-- AST-aware compression for languages beyond Python.
-- A task-level Context Vault index.
-- Deeper task-aware resource and context selection.
-- More complete orchestration and intervention, subject to host capabilities and explicit user control.
-
-## Experimental compatibility
-
-Claude Code is the supported integration. Other adapters (Codex, Cursor, Windsurf, Gemini, Cline, Roo and Antigravity) are experimental rules-file outputs only; they do not currently provide equivalent hooks or statusline integration.
-
-See [Compatibility](COMPAT.md).
+Claude Code is the only tested host. Other hosts get a generated rules file and are experimental; Codex usage reading is real. See [Compatibility](COMPAT.md).
 
 ## Deliberately out of scope
 
-- A nine-tab UI.
-- A clone of RTK or a full replacement for Claude-Mem.
-- Automatic agent spawning.
-- Vector memory before keyword retrieval demonstrates a real limitation.
-- Lossy source-code compression.
-- Blocking developer tools merely to reduce token usage.
+A nine-tab UI; a clone of RTK or a replacement for Claude-Mem; automatic agent spawning; vector memory before keyword retrieval shows a real limit; lossy source-code compression; blocking developer tools only to save tokens; any paid product or tier.
 
+## How to help
 
-## Feature-by-feature status at a glance
+Pick a row marked **yes**, comment on its issue (or open one), and follow [CONTRIBUTING](../.github/CONTRIBUTING.md). Every fix needs a test that runs offline with a fake HOME. "Ask first" means open an issue before writing code.
 
-| Area | Available in repository | Validation / gap |
-|---|---|---|
-| Resource accounting | SQLite ledger, incremental scan, cache split, labelled usage states | Pricing and agent/MCP attribution remain partial |
-| Agent intelligence | Lifecycle signals, ROI flags and heuristic stall/duplicate signals | Idle, overlap, interruption and outcome confidence need more validation |
-| Context optimisation | Supported output trim + recall, Python AST skeleton, shadow advice, keyword index | Other languages and task-level indexing not built |
-| Workflow continuity | Project state, handoffs, checkpoints and resume verification | Host-specific compaction and resume paths need real-session checks |
-| Developer control | CLI, dashboard and toolbar/pane components | Public live-toolbar capture and some host UI checks pending |
-| Measurement | Ledger, overhead accounting and A/B harness code | No real end-to-end A/B trials recorded |
+## How items move
 
-
-## How priorities change
-
-A capability moves from planned to in-development only when implementation work starts. It moves to available only when the code and relevant tests support the claim. Host-dependent features remain marked unverified until tested on the actual host. Savings claims require real A/B evidence and quality checks.
-
-For known gaps, consult [Limitations](LIMITATIONS.md) and [Host Verification](HOST-VERIFY.md).
-
-## Competitive-audit priorities (added 2026-11-23)
-Order from `COMPETITIVE-GAP-ANALYSIS.md`: P0 real A/B trial and live-host verification (owner-run); P1 MCP/tool-schema cost signal, real-toolbar demo GIF, handoff chain id; P2 official usage view, JS/TS skeletons, rework scoring, CI-failing startup audit; P3 non-Claude adapters. Rejected: nine-tab UI, RTK clone, Claude-Mem replacement, auto agent spawning, early vector memory, lossy compression, blocking tools.
+An item becomes **shipped** only when code and tests support it. Host-dependent behaviour stays UNTESTED until someone runs that host. Savings claims need a real A/B trial with quality checks.
