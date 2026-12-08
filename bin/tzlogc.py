@@ -52,10 +52,21 @@ def detect(lines):
     return 'generic' if sum(1 for l in sample if _LEVEL.search(l)) * 2 >= len(sample) else None
 
 
+# Every _ERR alternative contains one of these (lowercased) or starts with "E": a line with none of them cannot match
+# _ERR, so is_error() skips _PASS/_ERR for it. Measured 1.7-2x faster, same output on 410 logs (Rust B2 study, 2026-12-08).
+# Keep in sync with _ERR: a new _ERR word needs its key here, or failures on such lines are missed.
+_ERR_KEYS = ('err', 'fail', 'fatal', 'critical', 'exception', 'traceback', 'panic', 'denied', 'out', 'fault', 'abort',
+             'killed', 'refused', 'unhandled', 'undefined', 'dumped', 'found', 'cannot', "can't", 'could', 'noent',
+             'acces', 'perm', 'addrinuse', 'connreset', 'mfile', 'not ok', '***', '✕', '✖', '✗', '✘', '●')
+
+
 def is_error(line):
     """True for a line that reports a failure."""
     if _PY_PROGRESS_FAIL.match(line) and line.strip():
         return True
+    low = line.casefold()  # casefold, like re.I
+    if low.lstrip()[:1] != 'e' and not any(k in low for k in _ERR_KEYS):
+        return False
     if _PASS.search(line):
         return False
     if _COMPILER.match(line):  # -Werror and friends are flags, not failures
