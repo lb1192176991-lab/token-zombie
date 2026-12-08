@@ -2819,7 +2819,7 @@
    "id": "SWEEP",
    "source": "BUILD-FROM-LINKS/TZ-CORE-CHECKLIST",
    "requirement": "Research sweep result saved",
-   "kind": "rule",
+   "kind": "owner-only",
    "decision": "",
    "check": [
     {
@@ -2827,7 +2827,8 @@
      "p": "handoffs/parts/research-result.md",
      "lvl": "built"
     }
-   ]
+   ],
+   "note": "Proof is the owner's private research note in git-ignored handoffs/parts/research-result.md; checked on the owner's machine only (owner decision 2026-12-08)."
   },
   {
    "id": "INTEGRATION",
