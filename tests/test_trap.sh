@@ -20,4 +20,12 @@ echo changed > "$D/.tz-internal-api.txt"
 ok "list shows a changed decoy" 'python3 "$R/bin/tztrap.py" list "$D" | grep -q "internal-api.txt (changed)"'
 python3 "$R/bin/tztrap.py" rm "$D" >/dev/null
 ok "rm deletes only unchanged decoys" '[ ! -e "$D/config/prod-master-key.old" ] && [ -e "$D/.tz-internal-api.txt" ] && [ -e "$D/admin-credentials.backup.txt" ]'
+D2="$T/proj2"; mkdir -p "$D2"; echo keep > "$D2/admin-credentials.backup.txt"
+MODE() { python3 -c "import os,sys;print(oct(os.stat(sys.argv[1]).st_mode)[-3:])" "$1"; }
+python3 "$R/bin/tztrap.py" apply "$D2" >/dev/null
+ok "apply plants and hardens decoys read-only" '[ "$(MODE "$D2/config/prod-master-key.old")" = 400 ]'
+ok "apply never touches a real file" '[ "$(MODE "$D2/admin-credentials.backup.txt")" = 644 ]'
+python3 "$R/bin/tztrap.py" restore "$D2" >/dev/null
+ok "restore puts the original mode back" '[ "$(MODE "$D2/config/prod-master-key.old")" = 644 ]'
+ok "restore deletes harden.json" '[ ! -e "$D2/.tz/harden.json" ]'
 rm -rf "$T"; echo "trap: pass $P fail $F"; [ $F = 0 ]
