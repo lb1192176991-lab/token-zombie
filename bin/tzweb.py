@@ -214,7 +214,8 @@ def load(url, fresh=False):
 
 def main(argv):
     # cheap snapshot by default: `tz web URL` and `tz web fetch URL` without --q give the snap (off: TZ_WEB_SNAP=0)
-    if os.environ.get('TZ_WEB_SNAP', '1') != '0' and argv and (argv[0] not in ('fetch', 'snap') or (argv[0] == 'fetch' and '--q' not in argv)):
+    snap_on = os.environ.get('TZ_WEB_SNAP', '1') != '0'
+    if snap_on and argv and (argv[0] not in ('fetch', 'snap') or (argv[0] == 'fetch' and '--q' not in argv)):
         argv = ['snap'] + (argv[1:] if argv[0] == 'fetch' else argv)
     if argv[:1] == ['snap'] and len(argv) >= 2:
         a = argv[2:]
