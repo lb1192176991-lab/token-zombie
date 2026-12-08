@@ -3,8 +3,8 @@
 <h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
 
 <p align="center">
-A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy tool output without hiding errors, warns before a chat gets expensive,<br>
-and saves your place so a fresh chat picks up exactly where you stopped.
+A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy output without hiding errors,<br>
+warns before a chat gets expensive, and saves your place for the next chat.
 </p>
 
 <p align="center">
