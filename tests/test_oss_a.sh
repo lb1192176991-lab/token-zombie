@@ -15,10 +15,10 @@ python3 bin/tzoss_ponytail.py rules | grep -q . && ok ponytail-rules || bad pony
 python3 bin/tzoss_ponytail.py map bin | grep -q . && ok ponytail-map || bad ponytail-map
 python3 bin/tzoss_repomix.py pack github/repo >/dev/null 2>&1 && bad repomix-refuses-remote || ok repomix-refuses-remote
 mkdir "$T/d"; echo 'def f(): pass' > "$T/d/a.py"
-python3 bin/tzoss_repomix.py pack "$T/d" --max-kb 5 | grep -q "a.py" && ok repomix-pack || bad repomix-pack
+o=$(python3 bin/tzoss_repomix.py pack "$T/d" --max-kb 5 2>&1); case "$o" in *"not installed"*|*"not found"*) echo "SKIP repomix-pack (tool not installed)";; *) printf "%s" "$o" | grep -q "a.py" && ok repomix-pack || bad repomix-pack;; esac
 printf '<h1>Hi</h1><p>x</p>' > "$T/a.html"
-python3 bin/tzoss_markitdown.py convert "$T/a.html" | grep -q "# Hi" && ok markitdown || bad markitdown
-python3 bin/tzoss_llmlingua.py check | grep -q "import ok" && ok llmlingua-import || bad llmlingua-import
+o=$(python3 bin/tzoss_markitdown.py convert "$T/a.html" 2>&1); case "$o" in *"not installed"*|*"not found"*) echo "SKIP markitdown (tool not installed)";; *) printf "%s" "$o" | grep -q "# Hi" && ok markitdown || bad markitdown;; esac
+o=$(python3 bin/tzoss_llmlingua.py check 2>&1); case "$o" in *"not installed"*|*"not found"*) echo "SKIP llmlingua-import (tool not installed)";; *) printf "%s" "$o" | grep -q "import ok" && ok llmlingua-import || bad llmlingua-import;; esac
 python3 bin/tzoss_loopkit.py smoke | grep -q "0 harness errors" && ok loopkit-smoke || bad loopkit-smoke
 grep -qi "fail open" skills/tz-tool-eval/SKILL.md && grep -qi "merge subagents" skills/tz-delegate/SKILL.md && ok skill-text || bad skill-text
 echo "oss_a: pass $np fail $fail"; exit $fail

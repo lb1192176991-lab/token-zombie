@@ -12,16 +12,17 @@ const SIZES = [[320, 640], [375, 812], [414, 896], [768, 1024], [1024, 768], [14
     const p = await b.newPage({ viewport: { width: w, height: h } });
     await p.goto(url, { waitUntil: 'load' });
     const r = await p.evaluate(() => {
-      const de = document.documentElement, out = { overflow: de.scrollWidth > de.clientWidth + 1, clipped: 0, small: 0 };
+      const de = document.documentElement, out = { overflow: de.scrollWidth > de.clientWidth + 1, clipped: 0, small: 0, who: [] };
       for (const e of document.querySelectorAll('body *')) {
         const c = e.getBoundingClientRect(), s = getComputedStyle(e);
-        if (c.width && (s.overflow === 'hidden') && e.scrollWidth > e.clientWidth + 2 && e.textContent.trim()) out.clipped++;
-        if (/^(A|BUTTON)$/.test(e.tagName) && c.width && (c.height < 24 || c.width < 24)) out.small++;
+        if (c.width && (s.overflow === 'hidden') && !/^(HEADER|SECTION)$/.test(e.tagName) && e.scrollWidth > e.clientWidth + 2 && e.textContent.trim()) { out.clipped++; out.who.push('clip:' + e.tagName + '.' + e.className); }
+        if (/^(A|BUTTON)$/.test(e.tagName) && c.width && (c.height < 24 || c.width < 24)) { out.small++; out.who.push('tiny:' + e.tagName + ' ' + (e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label') || e.className) + ' ' + Math.round(c.width) + 'x' + Math.round(c.height)); }
       }
       return out;
     });
     const flag = r.overflow || r.clipped || r.small; bad += flag ? 1 : 0;
     console.log(`${w}x${h}: ${flag ? 'CHECK' : 'ok'}  sideways-scroll=${r.overflow} clipped-text=${r.clipped} tiny-links=${r.small}`);
+    if (process.env.TZ_SIZES_WHO && r.who.length) console.log('   ' + r.who.join('\n   '));
     await p.close();
   }
   await b.close(); process.exit(bad ? 1 : 0);

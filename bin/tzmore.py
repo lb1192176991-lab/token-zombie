@@ -303,8 +303,12 @@ def main(argv):
                 pass
         return 0
     if c == 'doctor':
+        fx = (('tz.db', 'fix: tz go (records savings as you work)'), ('unreadable', 'fix: tz reconcile, or reinstall: ./install.sh'),
+              ('savings records', 'fix: tz reconcile'), ('hook(s)', 'fix: run ./install.sh, then /reload-plugins'))
         for stt, tx in doctor():
             print(f'  [{stt}] {tx}')
+            if stt == 'WARN':
+                print('         ' + next((h for k, h in fx if k in tx), 'fix: tz doctor --help, or see docs/COMPAT.md'))
         return 0
     if c == 'workflow':
         print(workflow(a[0] if a else None)); return 0

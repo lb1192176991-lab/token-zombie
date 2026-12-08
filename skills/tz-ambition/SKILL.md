@@ -29,5 +29,10 @@ Turn the noun into a verb ("a quarterly review" -> "make busy people believe a c
 - Is there a safe place to test its own fixes, and can it install what it needs?
 If any answer is no, fix that first or say what is missing.
 
+## 5. Check and risk (idea from 100x, MIT)
+- For each ask, write one line: how it will be checked (a command or a file to look at).
+- Name the riskiest part and build or test it first.
+- A quick build with no review is labelled UNREVIEWED in the final message.
+
 ## Output
 End with one line: which of the 4 steps changed the plan, and what is still unverified.
