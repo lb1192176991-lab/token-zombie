@@ -9,7 +9,9 @@ ok "filter keeps the error and shrinks >80%" 'python3 -c "import json,sys;d=json
 ok "resume small (<2k tok)" 'python3 -c "import json,sys;assert json.loads(sys.argv[1])[\"resume\"][\"resume_tok\"]<2000" "$j"'
 ok "saved arithmetic: chat - resume" 'python3 -c "import json,sys;r=json.loads(sys.argv[1])[\"resume\"];assert r[\"saved_tok\"]==r[\"carried_chat_tok\"]-r[\"resume_tok\"]" "$j"'
 ok "chat-tokens param changes result" '[[ $o == *"carrying 50000"* ]]'
-ok "hooks fast (<1500 ms each)" 'python3 -c "import json,sys;assert json.loads(sys.argv[1])[\"overhead\"][\"hook_ms_max\"]<1500" "$j"'
+# Windows CI runners start Python much slower and one cold start can pass 1.5 s (seen 2026-12-08), so Windows gets 3 s.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) HMAX=3000;; *) HMAX=1500;; esac
+ok "hooks fast (<$HMAX ms each)" 'python3 -c "import json,sys;assert json.loads(sys.argv[1])[\"overhead\"][\"hook_ms_max\"]<int(sys.argv[2])" "$j" "$HMAX"'
 ok "net measured-only <= net with estimates" 'python3 -c "import json,sys;n=json.loads(sys.argv[1])[\"net\"];assert n[\"measured_only_tok\"]<=n[\"with_estimates_tok\"]" "$j"'
 ok "state dir untouched" '[ "$B0" = "$(ls ~/.claude/token-zombie 2>/dev/null | md5)" ]'
 # real A/B compare from two chat logs
