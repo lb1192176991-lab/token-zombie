@@ -1,0 +1,4 @@
+cd /Users/mac/tz-bench-ws2
+python3 bench/run.py --out bench/results/run2
+# hook env: {"HOME": "/var/folders/r7/smw88kb12mv824s7jxn6db7c0000gn/T/tzbench-bh076pgx/home", "LANG": "en_US.UTF-8", "CLAUDE_PLUGIN_ROOT": "/Users/mac/tz-bench-ws2", "TZ_FRESH_BG": "0"}
+# hook commands: sh /Users/mac/tz-bench-ws2/bin/tzpy /Users/mac/tz-bench-ws2/bin/tz-guard.py | sh /Users/mac/tz-bench-ws2/bin/tzpy bin/tz-start.py | third_party/tokeneconomizer/scripts/te-hook | sh /Users/mac/tz-bench-ws2/bin/tzpy bin/tzlogc.py FILE | sh /Users/mac/tz-bench-ws2/bin/tzpy bin/tz recall ID

@@ -1,0 +1,221 @@
+{
+ "token_note": "ESTIMATE: tokens = ceil(chars/4), a heuristic, not the Claude tokenizer",
+ "workloads": {
+  "logc": {
+   "inputs": 409,
+   "changed": 267,
+   "chars_in": 5697003,
+   "chars_out": 3912602,
+   "est_tok_in": 1424413,
+   "est_tok_out": 978312,
+   "saved_pct_all": 31.32,
+   "ratio_changed_median": 0.4554,
+   "err_lines": 4289,
+   "err_kept": 4209,
+   "err_lines_changed_only": 2638,
+   "err_kept_changed_only": 2558,
+   "recall_checked": 267,
+   "recall_exact": 147,
+   "store_exact": 267,
+   "inputs_with_cr": 190,
+   "wall_ms": {
+    "n": 409,
+    "p50": 60.78,
+    "p95": 76.34,
+    "mean": 63.56
+   },
+   "cpu_ms": {
+    "n": 409,
+    "p50": 35.44,
+    "p95": 43.84,
+    "mean": 36.68
+   },
+   "rss_mib_max": 21.1
+  },
+  "posttool_bash": {
+   "inputs": 409,
+   "changed": 212,
+   "chars_in": 5697003,
+   "chars_out": 3341083,
+   "est_tok_in": 1424413,
+   "est_tok_out": 835429,
+   "saved_pct_all": 41.35,
+   "ratio_changed_median": 0.4821,
+   "err_lines": 4289,
+   "err_kept": 3953,
+   "err_lines_changed_only": 2949,
+   "err_kept_changed_only": 2613,
+   "recall_checked": 212,
+   "recall_exact": 81,
+   "store_exact": 212,
+   "inputs_with_cr": 190,
+   "wall_ms": {
+    "n": 409,
+    "p50": 100.38,
+    "p95": 132.33,
+    "mean": 102.68
+   },
+   "cpu_ms": {
+    "n": 409,
+    "p50": 74.05,
+    "p95": 96.15,
+    "mean": 73.4
+   },
+   "rss_mib_max": 31.9
+  },
+  "posttool_read": {
+   "inputs": 4,
+   "changed": 3,
+   "chars_in": 118371,
+   "chars_out": 69364,
+   "est_tok_in": 29595,
+   "est_tok_out": 17343,
+   "saved_pct_all": 41.4,
+   "ratio_changed_median": 0.5429,
+   "err_lines": 36,
+   "err_kept": 19,
+   "err_lines_changed_only": 35,
+   "err_kept_changed_only": 18,
+   "recall_checked": 3,
+   "recall_exact": 3,
+   "store_exact": 3,
+   "inputs_with_cr": 0,
+   "wall_ms": {
+    "n": 4,
+    "p50": 84.69,
+    "p95": 87.09,
+    "mean": 82.63
+   },
+   "cpu_ms": {
+    "n": 4,
+    "p50": 58.11,
+    "p95": 60.66,
+    "mean": 56.69
+   },
+   "rss_mib_max": 26.0
+  }
+ },
+ "hooks": {
+  "floor: sh -c :": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 5.2,
+    "p95": 5.62,
+    "mean": 5.24
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 3.1,
+    "p95": 3.55,
+    "mean": 3.18
+   },
+   "rss_mib_max": 2.3
+  },
+  "floor: python3 -c pass": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 15.93,
+    "p95": 17.03,
+    "mean": 16.13
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 13.59,
+    "p95": 14.39,
+    "mean": 13.68
+   },
+   "rss_mib_max": 12.69
+  },
+  "SessionStart tz-start.py": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 148.76,
+    "p95": 160.16,
+    "mean": 150.69
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 116.95,
+    "p95": 124.88,
+    "mean": 117.67
+   },
+   "rss_mib_max": 22.88
+  },
+  "UserPromptSubmit tz-guard": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 101.19,
+    "p95": 119.25,
+    "mean": 106.98
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 77.62,
+    "p95": 93.24,
+    "mean": 79.21
+   },
+   "rss_mib_max": 30.8
+  },
+  "PreToolUse Bash tz-guard": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 71.27,
+    "p95": 83.55,
+    "mean": 71.83
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 46.41,
+    "p95": 50.81,
+    "mean": 46.92
+   },
+   "rss_mib_max": 25.27
+  },
+  "PostToolUse Bash small tz-guard": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 79.05,
+    "p95": 87.44,
+    "mean": 79.76
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 54.37,
+    "p95": 58.78,
+    "mean": 55.02
+   },
+   "rss_mib_max": 25.42
+  },
+  "PostToolUse Bash 10k-line tz-guard": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 262.23,
+    "p95": 277.67,
+    "mean": 267.61
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 236.15,
+    "p95": 251.01,
+    "mean": 238.55
+   },
+   "rss_mib_max": 32.28
+  },
+  "PostToolUse Bash small te-hook": {
+   "wall_ms": {
+    "n": 30,
+    "p50": 83.12,
+    "p95": 90.11,
+    "mean": 83.88
+   },
+   "cpu_ms": {
+    "n": 30,
+    "p50": 64.44,
+    "p95": 69.59,
+    "mean": 64.95
+   },
+   "rss_mib_max": 27.03
+  }
+ },
+ "deterministic_sha256": "8f014781ce89d3eec13ed0d37471a7ecf9f789caa954a3ce2ea1da5249bb8d9e"
+}
