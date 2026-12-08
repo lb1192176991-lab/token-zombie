@@ -188,6 +188,8 @@ TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on rea
 > [!NOTE]
 > This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
 
+**Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks (size, errors kept, exact recall, hook time, CPU and memory) with one command, no model and no account. Raw results are in [`bench/results/`](bench/results/).
+
 <br>
 
 ## FAQ
@@ -215,6 +217,8 @@ Open source under the **Apache License 2.0**. The design and glue that make its 
 If TOKEN ZOMBIE saved you tokens, a ⭐ star helps other Claude Code users find it.
 
 Issues and pull requests are welcome: read [CONTRIBUTING](.github/CONTRIBUTING.md) first. Security problems go to the private channel in [SECURITY](.github/SECURITY.md), not to public issues.
+
+New here? Start with the [tutorial](docs/TUTORIAL.md), the [roadmap](docs/ROADMAP.md) (with a help-wanted column) and the [good first issues](https://github.com/rishavm713-create/token-zombie/labels/good%20first%20issue). Compatibility reports and savings numbers go in [Discussions](https://github.com/rishavm713-create/token-zombie/discussions).
 
 <br>
 
